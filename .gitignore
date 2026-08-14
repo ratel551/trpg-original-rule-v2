@@ -6,6 +6,7 @@
 # Exported builds and temporary work products
 game/builds/
 **/.codex_tmp/
+game/tmp/
 session-logs/
 *.tmp
 *.log
@@ -30,4 +31,3 @@ game/docs/screenshots/**
 .DS_Store
 Thumbs.db
 desktop.ini
-
