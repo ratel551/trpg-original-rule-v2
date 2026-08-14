@@ -1,0 +1,14 @@
+{
+  "pool_version": "1.0",
+  "schema_major": 2,
+  "entries": [
+    {
+      "scenario_id": "SCN_002",
+      "schema_major": 2,
+      "rarity": "R",
+      "danger": "中",
+      "tendency": "調査 / 記録 / 異常空間",
+      "reward_tendency": "成長・頁片・遺物"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "schema_version": "0.2-draft",
+  "source_schema_version": "0.1-draft",
+  "note": "暫定スキーマ。正本はMarkdown。矛盾時はMarkdownを優先し本ファイルを修正する。v0.2でCodex統合の確定事項のみ反映（本文・構造・既存ID・真相・分岐・エンディング内容は不変）。変更点は integration_manifest.md §19。",
+  "id": "SCN_001",
+  "title": "空室の灯",
+  "title_kana": "うつろのあかり",
+  "category": "初心者向け現代怪事件",
+  "setting": { "place": "現代日本・地方都市の賃貸マンション「陽和荘」三〇五号室", "era": "2020s", "span": "一夜が中心" },
+  "format": "location_investigation",
+  "playtime_min": 60,
+  "playtime_max": 90,
+  "difficulty": "入門",
+  "lost_risk": 1,
+  "themes": ["不在なのに続く生活", "灯りと気配", "終わらなかった日常", "認識のずれ"],
+  "no_monster_combat": true,
+  "survivable_without_full_resolution": true,
+
+  "flags": [
+    { "id": "f_has_key", "desc": "三〇五号室に入れる（合鍵所持＝安全な玄関入室）" },
+    { "id": "f_lock_picked", "desc": "鍵開けで入室手段を得た（合鍵なしの入室）" },
+    { "id": "f_neighbor_help", "desc": "立花の協力で入室手段を得た（合鍵なしの入室）" },
+    { "id": "f_clue_routine", "desc": "生活リズムを把握" },
+    { "id": "f_clue_promise", "desc": "果たされなかった約束を把握" },
+    { "id": "f_clue_absence", "desc": "不在の証拠を把握" },
+    { "id": "f_clue_closure", "desc": "終わらせ方を把握", "requires": ["f_clue_routine", "f_clue_promise"] },
+    { "id": "f_saw_light", "desc": "灯りが点く現象を目撃" },
+    { "id": "f_saw_pawprints", "desc": "廊下の足跡を目撃（伏線）" },
+    { "id": "f_cleanup_done", "desc": "片付け作業を一応終えた" },
+    { "id": "f_sync_once", "desc": "灯りに一度同調した" },
+    { "id": "f_night_deep", "desc": "夜が深まった（climax解放条件）" }
+  ],
+
+  "npcs": [
+    { "id": "npc_mori", "name": "森 敬三", "role": "管理人", "gives": ["f_has_key"], "clue_paths": ["clue_routine", "clue_absence"] },
+    { "id": "npc_tachibana", "name": "立花 綾乃", "role": "隣人(304)", "clue_paths": ["clue_routine", "clue_promise"], "unlocks": ["s_phone_sister"], "gives": ["f_neighbor_help"] },
+    { "id": "npc_fukase", "name": "深瀬 累", "role": "失踪者(不在・記録越し)", "present": false },
+    { "id": "npc_chizuru", "name": "深瀬 千鶴", "role": "姉(電話・任意)", "clue_paths": ["clue_promise", "clue_closure"] }
+  ],
+
+  "locations": [
+    { "id": "loc_entrance", "name": "エントランスと郵便受け", "scene_ids": ["s_entrance"] },
+    { "id": "loc_manager", "name": "管理人室", "scene_ids": ["s_manager"] },
+    { "id": "loc_hallway_3f", "name": "三階廊下", "scene_ids": ["s_hallway_3f", "s_neighbor"] },
+    { "id": "loc_room_living", "name": "三〇五号室 居室", "scene_ids": ["s_room_living"] },
+    { "id": "loc_room_kitchen", "name": "三〇五号室 台所・浴室", "scene_ids": ["s_room_kitchen"] }
+  ],
+
+  "items": [
+    { "id": "item_flashlight", "name": "懐中電灯", "category": "tool", "start_owned": true },
+    { "id": "item_bandage", "name": "包帯", "category": "consumable", "start_owned": true, "consumed_by": ["s_room_kitchen_k3"] },
+    {
+      "id": "item_key", "name": "三〇五号室の合鍵", "category": "key_item", "start_owned": false,
+      "grants_flag": "f_has_key",
+      "acquisition": {
+        "primary": { "scene": "s_manager", "check": "s_manager_k1", "type": "skill_any", "reason_required": "依頼（部屋の片付け）という正当な理由を森へ説明する" },
+        "alternatives_for_entry_without_key": ["f_lock_picked", "f_neighbor_help"],
+        "single_failure_not_permanent": true
+      },
+      "note": "合鍵所持中のみ『安全な玄関入室』経路を選択可能。合鍵が無くてもシナリオ進行は可能（鍵開け／立花協力）。"
+    },
+    { "id": "item_techou", "name": "深瀬の手帳", "category": "document", "source": "s_room_living_k1", "also_grants": ["item_phone_number"] },
+    { "id": "item_notebook_household", "name": "家計簿・カレンダー", "category": "document", "source": "s_room_living_k1" },
+    { "id": "item_phone_number", "name": "千鶴の連絡先", "category": "document", "source": ["s_neighbor_k1", "item_techou"], "note": "立花の証言、または手帳の連絡先欄（手帳入手時に自動取得）。" }
+  ],
+
+  "clues": [
+    {
+      "id": "clue_routine", "flag": "f_clue_routine", "required": true,
+      "paths": [
+        { "scene": "s_room_living", "check": "s_room_living_k1", "skill": "spot" },
+        { "scene": "s_neighbor", "check": "s_neighbor_k1", "skill": "persuade|psychology" },
+        { "scene": "s_manager", "check": "s_manager_k2", "skill": "library" },
+        { "scene": "s_hallway_3f", "check": "s_hallway_3f_k1", "skill": "listen" }
+      ]
+    },
+    {
+      "id": "clue_promise", "flag": "f_clue_promise", "required": true, "motif": "lost_future",
+      "paths": [
+        { "scene": "s_room_living", "check": "s_room_living_k1", "skill": "spot", "via": "item_techou" },
+        { "scene": "s_phone_sister", "check": "s_phone_sister_k1", "skill": "persuade|psychology" },
+        { "scene": "s_entrance", "check": "s_entrance_k1", "skill": "spot" }
+      ]
+    },
+    {
+      "id": "clue_absence", "flag": "f_clue_absence", "required": true,
+      "paths": [
+        { "scene": "s_entrance", "check": "s_entrance_k1", "skill": "spot" },
+        { "scene": "s_room_kitchen", "check": "s_room_kitchen_k1", "skill": "spot" },
+        { "scene": "s_manager", "check": "s_manager_k2", "skill": "library" }
+      ]
+    },
+    {
+      "id": "clue_closure", "flag": "f_clue_closure", "required": true,
+      "requires": ["f_clue_routine", "f_clue_promise"],
+      "paths": [
+        { "scene": "s_room_kitchen", "check": "s_room_kitchen_k1", "skill": "spot+idea" },
+        { "scene": "s_phone_sister", "check": "s_phone_sister_k1", "skill": "psychology" },
+        { "scene": "s_room_living", "check": "s_room_living_k2", "skill": "idea", "via": "item_techou" }
+      ],
+      "fallback": "s_climax I-note による決断成立（詰み防止）"
+    }
+  ],
+
+  "scenes": [
+    {
+      "id": "s_intro", "type": "linear", "entry": "start",
+      "choices": [
+        { "choice_id": "s_intro_c1", "text": "郵便受けと外観を確かめる", "to": "s_entrance" },
+        { "choice_id": "s_intro_c2", "text": "すぐ管理人を訪ねる", "to": "s_manager" }
+      ]
+    },
+    {
+      "id": "s_entrance", "type": "hub", "location": "loc_entrance",
+      "checks": [
+        { "check_id": "s_entrance_k1", "type": "skill", "skill": "spot", "purpose": "不在/約束", "success": ["f_clue_absence", "f_clue_promise(断片)"], "fail": "印象のみ(別経路可)", "growth_eligible": true }
+      ],
+      "choices": [
+        { "choice_id": "s_entrance_c1", "text": "管理人室へ", "to": "s_manager" },
+        { "choice_id": "s_entrance_c2", "text": "階段で三階へ", "to": "s_hallway_3f" },
+        { "choice_id": "s_entrance_c3", "text": "郵便受けをもう一度調べる", "recheck": "s_entrance_k1", "note": "未取得なら別経路案内(判定再掲)" }
+      ]
+    },
+    {
+      "id": "s_manager", "type": "talk_investigate", "location": "loc_manager",
+      "checks": [
+        { "check_id": "s_manager_k1", "type": "skill_any", "skills": ["persuade", "fasttalk"], "selection_mode": "player_select", "purpose": "合鍵の入手（正当な理由の説明）", "success": ["f_has_key"], "fail": "貸与されず→代替ルート案内(鍵開け/立花協力)。単一失敗で永久取得不能にしない", "growth_eligible": true },
+        { "check_id": "s_manager_k2", "type": "skill", "skill": "library", "purpose": "生活リズム/不在", "success": ["f_clue_routine", "f_clue_absence"], "fail": "読み解けない(別経路可)", "growth_eligible": true },
+        { "check_id": "s_manager_k3", "type": "skill", "skill": "psychology", "purpose": "噂の裏", "success": "本心を引き出す", "fail": "情報減(遮断せず)", "growth_eligible": true }
+      ],
+      "choices": [
+        { "choice_id": "s_manager_c1", "text": "エントランスへ", "to": "s_entrance" },
+        { "choice_id": "s_manager_c2", "text": "三階へ", "to": "s_hallway_3f" }
+      ]
+    },
+    {
+      "id": "s_hallway_3f", "type": "hub", "location": "loc_hallway_3f",
+      "san_check": { "check_id": "s_hallway_3f_san", "type": "san", "trigger": "誰もいない部屋の光と足跡", "context": "小さな異常・予想とのわずかなずれ", "loss_success": 0, "loss_fail": 1, "madness": null, "growth_eligible": false },
+      "checks": [
+        { "check_id": "s_hallway_3f_k1", "type": "skill", "skill": "listen", "purpose": "生活リズム", "success": ["f_clue_routine"], "fail": "何か聞こえる程度", "growth_eligible": true },
+        { "check_id": "s_hallway_3f_k2", "type": "skill", "skill": "spot", "purpose": "伏線", "success": ["f_saw_pawprints"], "fail": "見落とす(影響なし)", "growth_eligible": true },
+        { "check_id": "s_hallway_3f_k3", "type": "skill", "skill": "locksmith", "purpose": "合鍵なしの入室（鍵開け）", "success": ["f_lock_picked"], "fail": "開かない→立花協力/合鍵で入室可(単一失敗で詰まない)", "growth_eligible": true }
+      ],
+      "choices": [
+        { "choice_id": "s_hallway_3f_c1", "text": "三〇四号室を訪ねる", "to": "s_neighbor" },
+        { "choice_id": "s_hallway_3f_c2", "text": "三〇五号室に入る", "to": "s_room_living",
+          "enabled_conditions": { "any": [ { "flag": "f_has_key" }, { "flag": "f_lock_picked" }, { "flag": "f_neighbor_help" } ] },
+          "safe_entry_if": { "flag": "f_has_key" } },
+        { "choice_id": "s_hallway_3f_c3", "text": "一階へ戻る", "to": "s_entrance" }
+      ]
+    },
+    {
+      "id": "s_neighbor", "type": "talk", "location": "loc_hallway_3f",
+      "checks": [
+        { "check_id": "s_neighbor_k1", "type": "skill_any", "skills": ["persuade", "psychology"], "selection_mode": "player_select", "purpose": "情報全般/入室協力", "success": ["f_clue_routine", "item_phone_number", "f_neighbor_help", "unlock:s_phone_sister"], "fail": "断片のみ(別経路)", "growth_eligible": true },
+        { "check_id": "s_neighbor_k2", "type": "skill_any", "skills": ["listen", "psychology"], "selection_mode": "player_select", "purpose": "伏線", "success": "paw_prints補強", "fail": "気のせい扱い", "growth_eligible": true }
+      ],
+      "choices": [
+        { "choice_id": "s_neighbor_c1", "text": "廊下へ戻る", "to": "s_hallway_3f" },
+        { "choice_id": "s_neighbor_c2", "text": "姉に電話する", "to": "s_phone_sister", "enabled_conditions": { "all": [ { "has_item": "item_phone_number" } ] } }
+      ]
+    },
+    {
+      "id": "s_room_living", "type": "investigate_core", "location": "loc_room_living",
+      "enabled_conditions": { "any": [ { "flag": "f_has_key" }, { "flag": "f_lock_picked" }, { "flag": "f_neighbor_help" } ] },
+      "san_check": { "check_id": "s_room_living_san", "type": "san", "trigger": "無人の部屋でスタンドが点灯", "context": "明確な超常現象・空室という前提の崩壊", "loss_success": 1, "loss_fail": "1D3", "sets": ["f_saw_light"], "growth_eligible": false },
+      "checks": [
+        { "check_id": "s_room_living_k1", "type": "skill", "skill": "spot", "purpose": "約束/リズム", "success": ["item_techou", "item_notebook_household", "f_clue_promise(断片)", "f_clue_routine"], "fail": "一方のみ(別経路)", "growth_eligible": true },
+        { "check_id": "s_room_living_k2", "type": "characteristic", "roll": "idea", "purpose": "終わらせ方", "success_if": ["f_clue_routine", "f_clue_promise"], "success": ["f_clue_closure"], "fail": "感触のみ", "growth_eligible": false },
+        { "check_id": "s_room_living_k3", "type": "action", "purpose": "生還ルート", "success": ["f_cleanup_done"], "growth_eligible": false }
+      ],
+      "choices": [
+        { "choice_id": "s_room_living_c1", "text": "台所・浴室を見る", "to": "s_room_kitchen" },
+        { "choice_id": "s_room_living_c2", "text": "廊下へ出る", "to": "s_hallway_3f" },
+        { "choice_id": "s_room_living_c3", "text": "灯りをじっと見つめる", "to": "s_climax", "enabled_conditions": { "all": [ { "flag": "f_saw_light" } ] }, "sets": ["f_night_deep"] }
+      ]
+    },
+    {
+      "id": "s_room_kitchen", "type": "investigate", "location": "loc_room_kitchen",
+      "checks": [
+        { "check_id": "s_room_kitchen_k1", "type": "skill", "skill": "spot", "requires_item_for_best": "item_flashlight", "purpose": "不在/終わらせ方", "success": ["f_clue_absence", "f_clue_closure(前提時)"], "fail": "暗くて見落とす(再挑戦可)", "growth_eligible": true },
+        { "check_id": "s_room_kitchen_k2", "type": "hazard", "condition": { "not": { "has_item": "item_flashlight" } }, "purpose": "暗所で足を切る", "effect": { "damage_hp": 1, "fixed": true, "status": "wound_minor", "escalates_to_major": false }, "note": "HP-1固定。ランダムダメージにせず、原則重傷判定へつながらない。", "growth_eligible": false },
+        { "check_id": "s_room_kitchen_k3", "type": "skill", "skill": "first_aid", "purpose": "負傷手当", "success": { "heal_hp": 1, "clear_status": "wound_minor", "consumes": "item_bandage" }, "fail": "手当できず(軽微・非致死。重傷化しない)", "growth_eligible": true }
+      ],
+      "choices": [
+        { "choice_id": "s_room_kitchen_c1", "text": "居室へ戻る", "to": "s_room_living" }
+      ]
+    },
+    {
+      "id": "s_phone_sister", "type": "talk", "location": "phone", "optional": true,
+      "unlocked_by": ["s_neighbor_k1", "item_techou"],
+      "checks": [
+        { "check_id": "s_phone_sister_k1", "type": "skill_any", "skills": ["persuade", "psychology"], "selection_mode": "player_select", "purpose": "約束/終わらせ方", "success": ["f_clue_promise", "f_clue_closure(前提時)"], "fail": "約束の存在まで", "growth_eligible": true }
+      ],
+      "choices": [
+        { "choice_id": "s_phone_sister_c1", "text": "戻る", "return_to_previous_scene": true, "note": "一時的な電話画面から元シーンへ戻る。履歴巻き戻し・効果取消ではない。" }
+      ]
+    },
+    {
+      "id": "s_climax", "type": "branch", "location": "loc_room_living",
+      "enabled_conditions": { "all": [ { "flag": "f_night_deep" } ] },
+      "san_check": { "check_id": "s_climax_san", "type": "san", "trigger": "深瀬の残影を直視", "context": "自己存在や現実認識が揺らぐ場面", "loss_success": 1, "loss_fail": "1D4", "madness_if_5plus": "panic", "growth_eligible": false },
+      "choices": [
+        { "choice_id": "s_climax_c1", "text": "支度を終える／灯りを消す(見送る)", "to": "e_release",
+          "enabled_conditions": { "any": [ { "flag": "f_clue_closure" }, { "all": [ { "flag": "f_clue_routine" }, { "flag": "f_clue_promise" } ] } ] },
+          "note": "I-note救済: closure未フラグでも routine∧promise があれば選択可" },
+        { "choice_id": "s_climax_c2", "text": "そっと立ち去る", "to": "e_partial", "enabled_conditions": { "any": [ { "flag": "f_clue_routine" }, { "flag": "f_clue_promise" } ] } },
+        { "choice_id": "s_climax_c3", "text": "片付けだけ済ませ出る", "to": "e_survive", "enabled_conditions": { "all": [ { "flag": "f_cleanup_done" } ] } },
+        { "choice_id": "s_climax_c4", "text": "怖くなって逃げ出す", "to": "e_flee" },
+        { "choice_id": "s_climax_c5", "text": "譲られた場所に座ってみる", "to": "s_sync_check", "sets": ["f_sync_once"] }
+      ]
+    },
+    {
+      "id": "s_sync_check", "type": "branch_danger", "location": "loc_room_living",
+      "enabled_conditions": { "all": [ { "flag": "f_sync_once" } ] },
+      "checks": [
+        { "check_id": "s_sync_check_k1", "type": "skill_or_characteristic", "skill": "dodge", "characteristic_roll": "POW*5", "selection_mode": "player_select", "purpose": "踏みとどまる", "success": "e_linger", "fail": "再警告→再選択", "growth_eligible": true, "growth_note": "成長は技能dodgeを実際に振った場合のみ。POW×5(派生)は成長対象外" }
+      ],
+      "san_check": { "check_id": "s_sync_check_san", "type": "san", "trigger": "留まる決断の直前の決定的認識（e_vanish直前）", "context": "自己が今日に溶ける決定的な自覚", "loss_success": "1D3", "loss_fail": "1D6", "applies_on": "s_sync_check_c2(座り続ける)を選ぶ直前", "growth_eligible": false },
+      "choices_after_fail": [
+        { "choice_id": "s_sync_check_c1", "text": "もう一度立ち上がる", "reroll": "s_sync_check_k1", "on_success": "e_linger" },
+        { "choice_id": "s_sync_check_c2", "text": "このまま座っている", "to": "e_vanish" }
+      ]
+    }
+  ],
+
+  "endings": [
+    {
+      "id": "e_release", "name": "見送り", "class": "完全解決", "lost": false, "priority": 1,
+      "requires": { "any": [ { "flag": "f_clue_closure" }, { "all": [ { "flag": "f_clue_routine" }, { "flag": "f_clue_promise" } ] } ] },
+      "via_choice": "s_climax_c1", "titles": ["灯を消す者"]
+    },
+    { "id": "e_partial", "name": "立ち去る", "class": "部分解決", "lost": false, "priority": 2, "requires": { "any": [ { "flag": "f_clue_routine" }, { "flag": "f_clue_promise" } ] }, "via_choice": "s_climax_c2" },
+    { "id": "e_survive", "name": "片付けだけ", "class": "生還", "lost": false, "priority": 3, "requires": { "all": [ { "flag": "f_cleanup_done" } ] }, "via_choice": "s_climax_c3" },
+    { "id": "e_flee", "name": "逃亡", "class": "逃亡", "lost": false, "priority": 4, "via_choice": "s_climax_c4" },
+    {
+      "id": "e_linger", "name": "留まりかけ", "class": "特殊", "lost": false, "priority": 5,
+      "requires": { "all": [ { "flag": "f_sync_once" } ] }, "via_choice": "s_sync_check_c1",
+      "on_reach_effects": [
+        { "san_loss": "1D3" },
+        { "add_status": "echo_of_empty_room", "display_name": "空室の残響", "persistent": true, "numeric_penalty": false, "bound_to": "investigator", "lost_on_investigator_lost": true, "usage": "夜・空室・無人の住居に関わる後続シナリオで特殊テキスト/選択肢条件として参照可能" }
+      ],
+      "titles": ["名残"]
+    },
+    { "id": "e_vanish", "name": "消失", "class": "消失", "lost": true, "priority": 6, "via_choice": "s_sync_check_c2", "note": "十分な予告後の自発的選択でのみ到達" }
+  ],
+
+  "voluntary_exit": {
+    "status": "deferred",
+    "reason": "canonical schema(1.0)に任意退去用の正式フィールドが未定義。独自表現を追加しない方針のため保留。SCN_001は既存エンディング構造(e_flee/e_surviveはs_climax経由)を維持。",
+    "requested_semantics": ["allow_voluntary_exit", "exit_ending_id"],
+    "action": "Codexがcanonicalフィールドを定義した時点で反映（スキーマ修正要求ベース）"
+  },
+
+  "meta_motifs": [
+    { "id": "paw_prints", "density": "薄", "placement": "s_hallway_3f 足跡・s_neighbor 証言・e_linger 余韻" },
+    { "id": "lost_future", "density": "薄", "placement": "clue_promise「みどり橋 十時」" }
+  ],
+
+  "lovecraft_sources": [],
+  "rights_notes": "原典固有名の使用なし・引用なし・既存訳/既存シナリオ流用なし。詳細は source_notes.md。",
+
+  "open_questions": [
+    "e_linger後遺 echo_of_empty_room を参照する後続シナリオの具体設計（SCN_002以降で確定）"
+  ],
+  "resolved_in_v0_2": [
+    "SANチェック値の確定（小異常0/1・明確な超常1/1D3・自己揺らぎ1/1D4・e_vanish直前1D3/1D6）",
+    "台所の軽傷=HP-1固定（非ランダム・非重傷化）",
+    "e_linger後遺=SAN-1D3＋永続状態 echo_of_empty_room（数値ペナルティなし）",
+    "合鍵の正式化（skill_any会話取得＋鍵開け/立花協力の代替＋安全入室条件）",
+    "OR技能判定を skill_any/player_select で正式化",
+    "choice_id/check_id をJSONへ正式埋め込み",
+    "s_phone_sister復帰を return_to_previous_scene 化（prev文字列依存を除去）"
+  ]
+}

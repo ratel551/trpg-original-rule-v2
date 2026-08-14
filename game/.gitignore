@@ -1,0 +1,6 @@
+.godot/
+builds/
+import-log.json
+*.tmp
+*.bak
+__pycache__/

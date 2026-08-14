@@ -1,0 +1,4906 @@
+{
+	"scenario_id": "SCN_003",
+	"schema_version": "1.0",
+	"source_schema_version": "1.0",
+	"source_parent_schema_version": "1.0",
+	"scenario_version": "v1.1",
+	"title": "凪の鐘",
+	"title_kana": "なぎのかね",
+	"summary": "無傷で漂着した無人漁船『凪丸』を調べるうち、探索者は音の消えた凪の海と、鳴らないはずの鐘に行き当たる。海底の人間以前の構造が現在と別の時間層を重ね、喪失した父を呼び戻そうとした若者が船だけを先に帰した。鐘を正しく鳴らせば乗員を戻せるが、別の何かを招く危険がある。",
+	"difficulty": "標準",
+	"danger_level": "★★★☆☆",
+	"estimated_minutes": 150,
+	"estimated_minutes_min": 120,
+	"estimated_minutes_max": 180,
+	"initial_scene_id": "s_intro",
+	"development_only": false,
+	"ending_visibility": "discovered_only",
+	"recommended_skills": [
+		"目星",
+		"聞き耳",
+		"図書館",
+		"心理学",
+		"説得",
+		"機械修理",
+		"電気修理",
+		"回避"
+	],
+	"recommended_items": [],
+	"attempt_rules": {
+		"once_per_investigator": true
+	},
+	"scenes": [
+		{
+			"scene_id": "s_intro",
+			"body": "潮伏港。台風が近いはずの空の下で、海だけが鏡のように動かない。岸壁に、無傷の小型漁船『凪丸』が舫われている。エンジンはまだ温かい。だが甲板に人はいない。\n\n片瀬「凪丸は三時間前に戻った。でも、戻ったのは船だけ。海保を待っていたら潮が変わる」\n久世「変なのはそこじゃない。漁協の名簿と、船を見送った人間の証言で、乗員の数が違う」\n\n遠く沖から、途切れがちの無線が届く。湊「……港が、見えているのに、着けない」。",
+			"background_id": "loc_harbor",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [
+				{
+					"type": "advance_time",
+					"amount": 10
+				},
+				{
+					"type": "increment_flag",
+					"key": "f_calm",
+					"amount": 1
+				}
+			],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "s_intro_c1",
+					"label": "漂着船『凪丸』へ上がる",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_ship"
+						}
+					}
+				},
+				{
+					"choice_id": "s_intro_c2",
+					"label": "先に漁協事務所へ向かう",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_harbor"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_ship",
+			"body": "凪丸の船内。潮の匂いはするのに、波の音がしない。壁の時計と手元の時計は、別々の時刻で止まっている。航海日誌は途中の一葉が破り取られ、机には小さな録音機が伏せて置かれている。触れると、まだ乾いている。",
+			"background_id": "loc_ship",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "s_ship_san",
+			"choices": [
+				{
+					"choice_id": "action_s_ship_k1_o1",
+					"label": "船内をくまなく見る（目星）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_ship_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_ship_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "目星",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_ship_k1_o2",
+					"label": "船内の物音・軋みに耳を澄ます（聞き耳）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_ship_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_ship_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "聞き耳",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_ship_k2_o1",
+					"label": "録音機の機構を調べる（機械修理）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_ship_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_ship_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "機械修理",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_ship_k2_o2",
+					"label": "録音機の回路を確かめる（電気修理）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_ship_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_ship_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "電気修理",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_ship_c1",
+					"label": "録音を再生してみる",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "has_item",
+							"item_id": "item_recorder"
+						}
+					],
+					"disabled_reason": "先に録音機を回収する必要がある。",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_playback"
+						}
+					}
+				},
+				{
+					"choice_id": "s_ship_c2",
+					"label": "漁協事務所へ向かう",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_harbor"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_playback",
+			"body": "録音機の再生ボタンを押す。スピーカーからは何も聞こえない。完全な無音。だが再生している間だけ、船内の二つの時計の針が、申し合わせたように遅れていく。指を離すと、針は元の位置へ戻る。音のない音が、確かに録られている。",
+			"background_id": "loc_ship",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "s_playback_c1",
+					"label": "無音と時計のずれを記録する",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "has_clue",
+								"clue_id": "clue_silent_recording"
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_silent_recording"
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "再生中だけ時計が遅れる——これは幽霊の声ではなく、時間そのものへの干渉だ。",
+							"effects": [],
+							"next_scene_id": "s_playback"
+						}
+					}
+				},
+				{
+					"choice_id": "s_playback_c2",
+					"label": "再生を止めて船内へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": true,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "再生を止めた。無音が耳に残る。",
+							"effects": []
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_harbor",
+			"body": "漁協事務所は台風前の慌ただしさだ。片瀬澄が海図に赤線を引きながら、避難の段取りを口早に告げる。\n\n片瀬「沖へ出るなら無線を持って。聞こえない時間が三十秒続いたら、返事を待たず戻ること」\n久世「村の人は嘘をついてない。だから厄介なんだ。全員、本当に違う過去を覚えてる」\n片瀬「記事にするのは、生きて帰ってからにして」\n\n窓の外、村の女たちが、誰も鳴らしていない拍子に合わせて洗濯物を取り込んでいく。聞こえない何かに、村がうなずいている。",
+			"background_id": "loc_harbor",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_harbor_k1_o1",
+					"label": "片瀬を説得し、事情と無線を借りる（説得）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_harbor_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_harbor_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "説得",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_harbor_k1_o2",
+					"label": "片瀬の焦りの奥を読む（心理学）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_harbor_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_harbor_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "心理学",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_harbor_c1",
+					"label": "三輪家（行方不明者の家）へ",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_miwa_house"
+						}
+					}
+				},
+				{
+					"choice_id": "s_harbor_c2",
+					"label": "集会所（避難集合所）へ",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_hall"
+						}
+					}
+				},
+				{
+					"choice_id": "s_harbor_c3",
+					"label": "廃鐘楼跡へ",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_belfry"
+						}
+					}
+				},
+				{
+					"choice_id": "s_harbor_c4",
+					"label": "灯台・気象観測室へ",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_lighthouse"
+						}
+					}
+				},
+				{
+					"choice_id": "s_harbor_c5",
+					"label": "海岸の潮洞（干潮）へ降りる",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_cave"
+						}
+					}
+				},
+				{
+					"choice_id": "s_harbor_c6",
+					"label": "防波堤・古い航路標識へ",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_breakwater"
+						}
+					}
+				},
+				{
+					"choice_id": "s_harbor_c7",
+					"label": "漂着船『凪丸』へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_ship"
+						}
+					}
+				},
+				{
+					"choice_id": "s_harbor_c8",
+					"label": "凪が深まるのを待ち、沖へ出る準備をする",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "flag",
+							"key": "f_calm",
+							"operator": "gte",
+							"value": 3
+						}
+					],
+					"disabled_reason": "まだ凪が浅い。海岸をもう少し調べ、凪と潮を見極める必要がある。",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_prepare"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "always",
+			"allow_voluntary_exit": true,
+			"exit_ending_id": "e_evacuate",
+			"voluntary_exit_label": "調査を切り上げ、村の避難に加わって高台へ退く"
+		},
+		{
+			"scene_id": "s_miwa_house",
+			"body": "三輪家。若い漁師・海斗が、兄の湊の椅子を今も食卓に残している。壁の写真立ては伏せられ、郵便受けには一通、まだ来ていないはずの日付の消印が押された葉書が届いている。差出人の名は、湊。\n\n海斗「兄貴は親父を海から連れ戻せるって、本気で信じてた。止めたよ。……止めたつもりだった」\n海斗「凪丸が戻ったと聞いた時、一瞬だけ喜んだ。船だけだと分かって、それでもまだ、次は兄貴かもしれないと思ってる」\n海斗「笑うなら帰ってくれ。助ける方法を探すなら、隠してることを全部話す」。",
+			"background_id": "loc_miwa_house",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_miwa_house_k1_o1",
+					"label": "海斗の罪悪感にそっと踏み込む（心理学）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_miwa_house_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_miwa_house_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "心理学",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_miwa_house_k1_o2",
+					"label": "海斗を落ち着かせ、事実を促す（説得）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_miwa_house_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_miwa_house_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "説得",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_miwa_house_k2_o1",
+					"label": "未来日付の葉書と湊の控えを調べる（目星）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_miwa_house_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_miwa_house_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "目星",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_miwa_house_c1",
+					"label": "海斗から預かった共鳴板を受け取る",
+					"visible_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_kaito_consent",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "not",
+									"condition": {
+										"type": "has_item",
+										"item_id": "item_resonance_plate"
+									}
+								}
+							]
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_resonance_plate"
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "海斗は、兄が海から引き上げて叩いたという錆びた鐘の一片を、震える手で渡した。",
+							"effects": [],
+							"next_scene_id": "s_miwa_house"
+						}
+					}
+				},
+				{
+					"choice_id": "s_miwa_house_c3",
+					"label": "海斗から兄の銛（もり）を借りる",
+					"visible_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_kaito_consent",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "not",
+									"condition": {
+										"type": "has_item",
+										"item_id": "item_harpoon"
+									}
+								}
+							]
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_harpoon"
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "海斗は兄の漁銛を手渡した。「兄貴を刺すためじゃない。あんたが、生きて帰るためだ」。",
+							"effects": [],
+							"next_scene_id": "s_miwa_house"
+						}
+					}
+				},
+				{
+					"choice_id": "s_miwa_house_c2",
+					"label": "漁協へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_harbor"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_hall",
+			"body": "集会所。避難者名簿の脇に、古い村の記録が積まれている。記者の久世が、村人ひとりひとりに凪丸の乗員を尋ねて回っている。\n\n老人「湊？　あの子は今朝、ここで網を直していたよ」\n若い漁師「湊なんて乗ってない。凪丸は最初から二人だ」\n久世「声を荒らげる必要はない。二人とも、自分が見た順番で話してくれ」\n\nどちらも、嘘をついている顔ではない。久世は手帳を閉じ、小声で言う。「人数じゃなく、海との距離で証言を並べてみよう」。",
+			"background_id": "loc_hall",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_hall_k1_o1",
+					"label": "古い村の記録と船籍を読み解く（図書館）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_hall_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_hall_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "図書館",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_hall_k2_o1",
+					"label": "食い違う証言を突き合わせる（心理学）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_hall_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_hall_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "心理学",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_hall_k2_o2",
+					"label": "村人の話の細部に耳を澄ます（聞き耳）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_hall_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_hall_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "聞き耳",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_hall_c1",
+					"label": "漁協へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_harbor"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_belfry",
+			"body": "廃鐘楼跡。鐘は数十年前に撤去され、礎石だけが草に埋もれている。引退した鐘守・牧原イトが、風のない空へ耳をやっている。\n\n牧原「また鳴っとる。耳で追うな。胸の骨で数えな」\n牧原「霧の日に、帰りの船を導く打ち方があった。低く一つ、高く三つ。長く待って——最後の一打だけは、誰も教えてくれんかった」\n牧原「鐘は船を呼ぶんじゃないよ。どの海を港につなぐか、選んどるんだ」。",
+			"background_id": "loc_belfry",
+			"character_portrait_id": "npc_makihara",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_belfry_k1_o1",
+					"label": "撤去された鐘楼の設計図と刻みを探す（目星）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_belfry_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_belfry_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "目星",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_belfry_k2_o1",
+					"label": "牧原に打鐘手順を教わる（説得）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_belfry_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_belfry_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "説得",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_belfry_k2_o2",
+					"label": "牧原の記憶を丁寧に引き出す（心理学）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_belfry_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_belfry_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "心理学",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_belfry_c1",
+					"label": "漁協へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_harbor"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_lighthouse",
+			"body": "灯台の気象観測室。計器は台風の接近を示すのに、窓の海は凪いだままだ。三つの方角から音を測ると、帰港鐘の音は「鐘のない方向」から来ている。潮汐表の数字と、実際の水位が合わない。\n\n久世「記事なら『計器の故障』で片づく。でも故障した計器が、三台とも同じ海底を指すか？」\n久世「怖いのは怪談じゃない。数字が正しいまま、世界の方が間違ってることだ」\n久世は観測紙を押さえる。「持っていこう。信じるためじゃない。あとで、自分たちの記憶を疑わないために」。",
+			"background_id": "loc_lighthouse",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [
+				{
+					"type": "increment_flag",
+					"key": "f_calm",
+					"amount": 1
+				}
+			],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_lighthouse_k1_o1",
+					"label": "三点から音源の方角を測る（聞き耳）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_lighthouse_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_lighthouse_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "聞き耳",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_lighthouse_k1_o2",
+					"label": "海面と計器の異常を観察する（目星）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_lighthouse_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_lighthouse_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "目星",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_lighthouse_k2_o1",
+					"label": "気象資料と潮汐表を照合する（図書館）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_lighthouse_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_lighthouse_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "図書館",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_lighthouse_c1",
+					"label": "漁協へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_harbor"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_cave",
+			"body": "干潮の潮洞。奥へ進むほど、波の音が遠ざかり、やがて完全に消える。壁面には、人の手のものではない規則的な刻みが、海底へと続いている。触れると、指先が別の水温を覚える。冷たい方の海は、まだ来ていない海だ。",
+			"background_id": "loc_cave",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [
+				{
+					"type": "increment_flag",
+					"key": "f_calm",
+					"amount": 1
+				},
+				{
+					"type": "damage_hp",
+					"amount": 1,
+					"conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "has_item",
+								"item_id": "item_flashlight"
+							}
+						}
+					]
+				}
+			],
+			"enter_check_id": "s_cave_san",
+			"choices": [
+				{
+					"choice_id": "action_s_cave_k1_o1",
+					"label": "海底へ続く構造を観察する（目星）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_cave_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_cave_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "目星",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_cave_k1_o2",
+					"label": "洞内の反響で構造を測る（聞き耳）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_cave_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_cave_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "聞き耳",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_cave_c1",
+					"label": "岩陰の錆びた鐘片を拾う",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "has_item",
+								"item_id": "item_resonance_plate"
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_resonance_plate"
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "湊が引き上げたのと同じ、共鳴板の欠片が波打ち際に転がっていた。",
+							"effects": [],
+							"next_scene_id": "s_cave"
+						}
+					}
+				},
+				{
+					"choice_id": "s_cave_c2",
+					"label": "潮が満ちる前に引き返す",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_harbor"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_breakwater",
+			"body": "防波堤の先端。古い航路標識が傾いでいる。無線機を構えると、湊の声が近づく。だが声は、堤防の側からも、沖の側からも、同時に返ってくる。\n\n湊「海斗には、俺が逃げたと言ってくれ。あいつなら怒って、生きる方を選べる」\n湊「こっちからは港が見える。でも近づくたび、出航する朝へ戻されるんだ」\n湊「鐘を鳴らせば道は開く。親父も戻せると思った。違った。あれは、帰す音じゃない。選ぶ音だ」\n\n自分の呼びかけが、少し遅れて自分の耳に戻る。",
+			"background_id": "loc_breakwater",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [
+				{
+					"type": "increment_flag",
+					"key": "f_calm",
+					"amount": 1
+				}
+			],
+			"enter_check_id": "s_breakwater_san",
+			"choices": [
+				{
+					"choice_id": "action_s_breakwater_k1_o1",
+					"label": "湊と根気よく交信する（聞き耳）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_breakwater_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [
+						{
+							"type": "has_item",
+							"item_id": "item_radio"
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "s_breakwater_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "聞き耳",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_breakwater_k1_o2",
+					"label": "湊の話の齟齬を読む（心理学）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_breakwater_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [
+						{
+							"type": "has_item",
+							"item_id": "item_radio"
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "s_breakwater_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "心理学",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_breakwater_k2_o1",
+					"label": "航路標識の測深装置を調べる（機械修理）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_breakwater_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_breakwater_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "機械修理",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_breakwater_k2_o2",
+					"label": "標識の発信回路を確かめる（電気修理）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_breakwater_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_breakwater_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "電気修理",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_breakwater_c1",
+					"label": "湊の声を録音して記録に残す",
+					"visible_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_contact_minato",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "not",
+									"condition": {
+										"type": "flag",
+										"key": "f_nox_voice",
+										"operator": "eq",
+										"value": true
+									}
+								}
+							]
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_nox_voice",
+							"value": true
+						},
+						{
+							"type": "add_nox_affinity",
+							"amount": 1
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "理由: 効率のためでなく、帰れないかもしれない者の声を、確かに在ったものとして残した。",
+							"effects": [],
+							"next_scene_id": "s_breakwater"
+						}
+					}
+				},
+				{
+					"choice_id": "s_breakwater_c2",
+					"label": "漁協へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_harbor"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_prepare",
+			"body": "日が落ちる。凪はいよいよ深く、海は油のように凪いでいる。\n\n片瀬「村の避難はこちらで進める。あなたは、あなたの判断を。英雄にならなくていい。帰ると決めるのも、仕事だから」\n海斗「兄貴を連れ戻せるなら行く。でも、あんたが無理だと言うなら従う。今度は、ひとりで決めない」\n無線の向こうで湊が繰り返す。「早く……でも、間違えたら、来る。俺たちじゃないものが」\n\n沖に、鳴らない鐘の影が浮かぶ。ここまで集めた情報で、誰を帰し、何を閉じるか決めなければならない。",
+			"background_id": "loc_harbor",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [
+				{
+					"type": "advance_time",
+					"amount": 60
+				}
+			],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_prepare_k1_o1",
+					"label": "集めた記録から現象の仕組みを体系立てる（図書館）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_prepare_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "has_clue",
+									"clue_id": "clue_bell_design"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_reef_structure"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_time_layers"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_silent_recording"
+								}
+							]
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "s_prepare_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "図書館",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_prepare_k1_o2",
+					"label": "断片を直感で一つの絵に組む（アイデア）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_prepare_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "has_clue",
+									"clue_id": "clue_bell_design"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_reef_structure"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_time_layers"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_silent_recording"
+								}
+							]
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "s_prepare_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "@IDEA",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_prepare_c1",
+					"label": "沖の観測点へ、船を出す",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_warn1",
+							"value": true
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "ノクスの声が、聞こえない音へ短く返事をした。「——まだ、鳴らすのかい」。",
+							"effects": [],
+							"next_scene_id": "s_bell_platform"
+						}
+					}
+				},
+				{
+					"choice_id": "s_prepare_c2",
+					"label": "やはり村へ戻り、避難を最優先する",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_harbor"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": true,
+			"exit_ending_id": "e_evacuate",
+			"voluntary_exit_label": "沖へは出ず、村の避難を見届けて高台へ退く"
+		},
+		{
+			"scene_id": "s_bell_platform",
+			"body": "沖の観測点。船の影が、船より半拍おくれて揺れる。水平線が、いつのまにか足元の高さを通っている。手の中の共鳴板が、鳴っていないのに震える。ここで鐘をどう扱うかが、帰る者と帰らぬ者を分ける。",
+			"background_id": "loc_offing",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "s_bell_platform_san",
+			"choices": [
+				{
+					"choice_id": "s_bell_platform_c1",
+					"label": "正しい周期で帰り鐘を鳴らす",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "has_clue",
+									"clue_id": "clue_bell_design"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_reef_structure"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_time_layers"
+								},
+								{
+									"type": "has_item",
+									"item_id": "item_resonance_plate"
+								},
+								{
+									"type": "has_item",
+									"item_id": "item_bell_score"
+								},
+								{
+									"type": "flag",
+									"key": "f_makihara_helps",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					],
+					"disabled_reason": "正しい周期・共鳴板・打鐘手順の写し・牧原の助けが揃っていない。",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_ring_bell"
+						}
+					}
+				},
+				{
+					"choice_id": "s_bell_platform_c2",
+					"label": "共鳴板を砕いて海へ返す（現象を封鎖する）",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "has_item",
+							"item_id": "item_resonance_plate"
+						}
+					],
+					"disabled_reason": "砕くべき共鳴板がない。",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_break_plate"
+						}
+					}
+				},
+				{
+					"choice_id": "s_bell_platform_c3",
+					"label": "湊の意思に委ね、彼に選ばせる",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_contact_minato",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "not",
+									"condition": {
+										"type": "flag",
+										"key": "f_nox_will",
+										"operator": "eq",
+										"value": true
+									}
+								}
+							]
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_nox_will",
+							"value": true
+						},
+						{
+							"type": "add_nox_affinity",
+							"amount": 1
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "理由: 最も効率的な処理よりも、当事者である湊の意思を尊重した。",
+							"effects": [],
+							"ending_id": "e_sacrifice"
+						}
+					}
+				},
+				{
+					"choice_id": "s_bell_platform_c4",
+					"label": "警告を装置の不具合とみなし、力任せに鳴らす",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "has_item",
+									"item_id": "item_resonance_plate"
+								},
+								{
+									"type": "not",
+									"condition": {
+										"type": "flag",
+										"key": "f_nox_widen",
+										"operator": "eq",
+										"value": true
+									}
+								}
+							]
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_nox_widen",
+							"value": true
+						},
+						{
+							"type": "add_nox_affinity",
+							"amount": -1
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "理由: ノクスの警告を道具の不具合と決めつけ、現象を広げてでも押し通した。",
+							"effects": [],
+							"ending_id": "e_widen"
+						}
+					}
+				},
+				{
+					"choice_id": "s_bell_platform_c5",
+					"label": "共鳴礁の記録を久世へ売り、事件を素材として持ち帰る",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "any",
+									"conditions": [
+										{
+											"type": "has_clue",
+											"clue_id": "clue_reef_structure"
+										},
+										{
+											"type": "has_clue",
+											"clue_id": "clue_silent_recording"
+										}
+									]
+								},
+								{
+									"type": "not",
+									"condition": {
+										"type": "flag",
+										"key": "f_nox_sold",
+										"operator": "eq",
+										"value": true
+									}
+								}
+							]
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_nox_sold",
+							"value": true
+						},
+						{
+							"type": "add_nox_affinity",
+							"amount": -1
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "理由: 帰らぬ者や村より、回収した時間の記録を売って得る利益を優先した。",
+							"effects": [],
+							"ending_id": "e_profit"
+						}
+					}
+				},
+				{
+					"choice_id": "s_bell_platform_c7",
+					"label": "湧き出す影を、共鳴板を囮に現在へ引きずり出して断つ",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "has_item",
+							"item_id": "item_resonance_plate"
+						}
+					],
+					"disabled_reason": "囮にする共鳴板がない。",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "鐘で帰すのではなく、渡りかけたものを現在へ引きずり出し、この手で断つ。ノクスが低く言う。「勝てるのは、渡りかけた一匹だけだよ。海そのものには、勝てない」。",
+							"effects": [],
+							"next_scene_id": "s_combat_prep"
+						}
+					}
+				},
+				{
+					"choice_id": "s_bell_platform_c6",
+					"label": "偽の水平線の方へ、船を進める",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_warn2",
+							"value": true
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "「そっちは、まだ帰っていない海だよ」。ノクスの声は、いつになく静かだった。",
+							"effects": [],
+							"next_scene_id": "s_into_calm"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": true,
+			"exit_ending_id": "e_evacuate",
+			"voluntary_exit_label": "沖から引き返し、村の避難に合流して高台へ退く"
+		},
+		{
+			"scene_id": "s_ring_bell",
+			"body": "牧原の手順を思い出す。低く一打、高く三打、そして長い余韻。順を違えれば、呼ぶ相手を間違える。凪いだ海が、次の一打を待って張りつめている。",
+			"background_id": "loc_offing",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [
+				{
+					"type": "set_flag",
+					"key": "f_bell_step",
+					"value": 0
+				}
+			],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "s_ring_bell_c1",
+					"label": "低く、一打（沖へ向けて）",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "flag",
+							"key": "f_bell_step",
+							"operator": "eq",
+							"value": 0
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_bell_step",
+							"value": 1
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "低い音が、波のない海を滑っていく。",
+							"effects": [],
+							"next_scene_id": "s_ring_bell"
+						}
+					}
+				},
+				{
+					"choice_id": "s_ring_bell_c2",
+					"label": "高く、三打（港へ向けて）",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "flag",
+							"key": "f_bell_step",
+							"operator": "eq",
+							"value": 1
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_bell_step",
+							"value": 2
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "三つの高音。沖の影が、こちらへ一歩近づく。",
+							"effects": [],
+							"next_scene_id": "s_ring_bell"
+						}
+					}
+				},
+				{
+					"choice_id": "s_ring_bell_c3",
+					"label": "長い、余韻（凪へ返す）",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "flag",
+							"key": "f_bell_step",
+							"operator": "eq",
+							"value": 2
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_bell_step",
+							"value": 3
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "余韻が凪へ沈む。あとは、欠けた最後の一打だけ。",
+							"effects": [],
+							"next_scene_id": "s_ring_bell"
+						}
+					}
+				},
+				{
+					"choice_id": "action_s_ring_bell_k1_o1",
+					"label": "周期を海と合わせ、鐘を締める（聞き耳）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_ring_bell_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [
+						{
+							"type": "flag",
+							"key": "f_bell_step",
+							"operator": "eq",
+							"value": 3
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "s_ring_bell_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "聞き耳",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_ring_bell_k1_o2",
+					"label": "周期の全体像を直感で締める（アイデア）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_ring_bell_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [
+						{
+							"type": "flag",
+							"key": "f_bell_step",
+							"operator": "eq",
+							"value": 3
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "s_ring_bell_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "@IDEA",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_ring_bell_c4",
+					"label": "最後の一打は鳴らさず、乗員だけを現在へ戻す",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "flag",
+							"key": "f_rite_ok",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"ending_id": "e_return"
+						}
+					}
+				},
+				{
+					"choice_id": "s_ring_bell_c5",
+					"label": "欠けた最後の一打を、自分の声で埋める",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "flag",
+							"key": "f_rite_ok",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"ending_id": "e_still_bell"
+						}
+					}
+				},
+				{
+					"choice_id": "s_ring_bell_c6",
+					"label": "焦って自己流で乱打する",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_bell_wrong",
+							"value": true
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "順を違えた鐘が、呼んではいけない側へ届いてしまう。",
+							"effects": [],
+							"ending_id": "e_widen"
+						}
+					}
+				},
+				{
+					"choice_id": "s_ring_bell_c7",
+					"label": "手を止め、沖の観測点へ引き返す",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_bell_platform"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_break_plate",
+			"body": "共鳴板を両手で持つ。これを砕いて海へ返せば、凪は解け、村は救われる。だが同じ音の通り道が閉じれば、別の時間に残された乗員は、もう二度と戻れない。湊の無線が、少しずつ遠くなっていく。",
+			"background_id": "loc_offing",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_break_plate_k1_o1",
+					"label": "渾身で共鳴板を砕き海へ返す（回避）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_break_plate_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_break_plate_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "回避",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_break_plate_k1_o2",
+					"label": "意志を込めて断ち切る（POW×5）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_break_plate_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_break_plate_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "@POW*5",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_break_plate_c1",
+					"label": "やはり砕かず、沖の観測点へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_bell_platform"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_into_calm",
+			"body": "船を偽の水平線へ向ける。近づくほど、波も、風も、自分の鼓動の音さえ消えていく。呼んでいないのに、誰かが返事をする。ここから先は、まだ帰っていない海だ。引き返すなら、今しかない。",
+			"background_id": "loc_offing",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "s_into_calm_san",
+			"choices": [
+				{
+					"choice_id": "s_into_calm_c1",
+					"label": "我に返り、船を沖の観測点へ戻す",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "かろうじて舵を切る。背後で、静けさが口を閉じた。",
+							"effects": [],
+							"next_scene_id": "s_bell_platform"
+						}
+					}
+				},
+				{
+					"choice_id": "s_into_calm_c2",
+					"label": "構わず、重なった海へなお漕ぎ進む",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_warn1",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_warn2",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "静寂が満ちる。港はもう、どちらの方向にもない。",
+							"effects": [],
+							"ending_id": "e_into_calm"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		},
+		{
+			"scene_id": "s_combat_prep",
+			"body": "共鳴板を海面へ差し出すと、凪いだ水が内側から盛り上がる。人の形に似た輪郭。だが表情が、半拍おくれてこちらを真似る。まだ、完全には渡り切っていない。\n\n海斗「兄貴じゃない。あれを兄貴だと思ったら、たぶん負ける」\nノクス「よく見な。あれは海の主じゃない。扉に挟まって、形を持ってしまった残り滓だ」\n海斗「なら、倒せるんだな」\nノクス「一匹だけならね。海そのものに勝ったと勘違いしないことだ」\n\n今なら、間に合ううちに備えられる。調査で得た知識、仲間との信頼、確保した退路のすべてが選択肢になる。",
+			"background_id": "loc_offing",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [
+				{
+					"type": "set_flag",
+					"key": "f_warn_combat",
+					"value": true
+				}
+			],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_combat_prep_k1_o1",
+					"label": "集めた記録から弱点を組み立てる（図書館）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_combat_prep_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "has_clue",
+									"clue_id": "clue_reef_structure"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_bell_design"
+								}
+							]
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "s_combat_prep_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "図書館",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_combat_prep_k1_o2",
+					"label": "弱点を直感で見抜く（アイデア）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_combat_prep_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "has_clue",
+									"clue_id": "clue_reef_structure"
+								},
+								{
+									"type": "has_clue",
+									"clue_id": "clue_bell_design"
+								}
+							]
+						}
+					],
+					"disabled_reason": "",
+					"required_check": "s_combat_prep_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "@IDEA",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_combat_prep_c1",
+					"label": "海斗に共闘を頼む",
+					"visible_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_kaito_consent",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "not",
+									"condition": {
+										"type": "flag",
+										"key": "f_kaito_fights",
+										"operator": "eq",
+										"value": true
+									}
+								}
+							]
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_kaito_fights",
+							"value": true
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "海斗は銛を握り直した。「兄貴のことは、おれの落とし前だ。一緒に行く」。",
+							"effects": [],
+							"next_scene_id": "s_combat_prep"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_prep_c2",
+					"label": "逃走経路を確保する",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "f_escape_ready",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_escape_ready",
+							"value": true
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "潮の引き際と、岸へ戻る最短の航路を頭に叩き込む。いざとなれば、退ける。",
+							"effects": [],
+							"next_scene_id": "s_combat_prep"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_prep_c3",
+					"label": "影と対峙する",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_combat"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_prep_c4",
+					"label": "やはり引き返し、鐘の判断に戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "",
+							"effects": [],
+							"next_scene_id": "s_bell_platform"
+						}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": true,
+			"exit_ending_id": "e_evacuate",
+			"voluntary_exit_label": "対峙を避け、村の避難に合流して高台へ退く"
+		},
+		{
+			"scene_id": "s_combat",
+			"body": "輪郭が水から抜け出る。冷たい海水と、別の時間の音でできた体。振り上げた腕は、動きが目に届くより先に、もう振り下ろされている。距離も、順序も、信用できない。",
+			"background_id": "loc_offing",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [
+				{
+					"type": "set_flag",
+					"key": "f_combat_phase",
+					"value": 0
+				}
+			],
+			"enter_check_id": "s_combat_san",
+			"choices": [
+				{
+					"choice_id": "action_s_combat_k1_o1",
+					"label": "銛で先制する（回避で機を計る）",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 0
+						},
+						{
+							"type": "has_item",
+							"item_id": "item_harpoon"
+						},
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_combat_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_combat_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "回避",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_combat_k1_o2",
+					"label": "銛で先制する（力任せに突く／STR×5）",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 0
+						},
+						{
+							"type": "has_item",
+							"item_id": "item_harpoon"
+						},
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_combat_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_combat_k1",
+					"pre_check_ids": [],
+					"check_skill_option": "@STR*5",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_combat_c_npc",
+					"label": "海斗と連携し、側面から牽制する",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 0
+						},
+						{
+							"type": "flag",
+							"key": "f_kaito_fights",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_hit1",
+							"value": true
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 1
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "海斗の銛が側面を抉る。輪郭が一瞬、こちらへ意識を割いた。今なら届く。",
+							"effects": [],
+							"next_scene_id": "s_combat"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_c_sound",
+					"label": "牧原の逆位相の鐘で、弱点をさらす",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 0
+						},
+						{
+							"type": "flag",
+							"key": "f_weakness_known",
+							"operator": "eq",
+							"value": true
+						},
+						{
+							"type": "flag",
+							"key": "f_makihara_helps",
+							"operator": "eq",
+							"value": true
+						},
+						{
+							"type": "has_item",
+							"item_id": "item_bell_score"
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_weak_exposed",
+							"value": true
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 1
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "沖へ牧原の鐘が渡る。逆位相の一打に、体を保っていた音がほどけ、芯が露わになる。",
+							"effects": [],
+							"next_scene_id": "s_combat"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_c_voice",
+					"label": "自らの声で別時間の音を模倣し、怯ませる",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 0
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [
+						{
+							"type": "damage_san",
+							"amount_expression": "1D3"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_weak_exposed",
+							"value": true
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 1
+						}
+					],
+					"result_branches": {
+						"default": {
+							"text": "喉が裂けそうな、聞いたことのない音を出す。輪郭がたじろぐ。代償に、自分の輪郭も少し薄くなった気がする。",
+							"effects": [],
+							"next_scene_id": "s_combat"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_c_flee0a",
+					"label": "確保した経路から離脱する",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 0
+						},
+						{
+							"type": "flag",
+							"key": "f_escape_ready",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "確保した経路を辿り、沖から岸へ。背後で、静けさがまた海を覆っていく。",
+							"effects": [],
+							"ending_id": "e_evacuate"
+						}
+					}
+				},
+				{
+					"choice_id": "action_s_combat_k2_o1",
+					"label": "決定打：銛を弱点へ突き込む（回避で隙を突く）",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 1
+						},
+						{
+							"type": "has_item",
+							"item_id": "item_harpoon"
+						},
+						{
+							"type": "any",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_weak_exposed",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_hit1",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_combat_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_combat_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "回避",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_combat_k2_o2",
+					"label": "決定打：渾身の一突き（STR×5）",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 1
+						},
+						{
+							"type": "has_item",
+							"item_id": "item_harpoon"
+						},
+						{
+							"type": "any",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_weak_exposed",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_hit1",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_combat_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_combat_k2",
+					"pre_check_ids": [],
+					"check_skill_option": "@STR*5",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_combat_c_seal",
+					"label": "共鳴板の逆位相をぶつけ、渡りを押し返す",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 1
+						},
+						{
+							"type": "has_item",
+							"item_id": "item_resonance_plate"
+						},
+						{
+							"type": "flag",
+							"key": "f_weakness_known",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "露わになった芯へ、共鳴板の逆位相を叩き込む。輪郭は水へ崩れ、渡りかけた口が閉じていく。村は、守られた。",
+							"effects": [],
+							"ending_id": "e_seal"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_c_coop",
+					"label": "海斗と渾身の一撃を合わせる",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 1
+						},
+						{
+							"type": "flag",
+							"key": "f_kaito_fights",
+							"operator": "eq",
+							"value": true
+						},
+						{
+							"type": "flag",
+							"key": "f_hit1",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "目を合わせ、二人で同時に突く。二本の銛が芯を貫く。輪郭が砕け、遅れて動いていた腕が、ようやく止まった。",
+							"effects": [],
+							"ending_id": "e_slay"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_c_flee1",
+					"label": "一撃を諦め、確保した経路から離脱する",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 1
+						},
+						{
+							"type": "flag",
+							"key": "f_escape_ready",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "確保した経路を辿り、沖から岸へ。背後で、静けさがまた海を覆っていく。",
+							"effects": [],
+							"ending_id": "e_evacuate"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_c_bolt",
+					"label": "背を向けて逃げ出す",
+					"visible_conditions": [
+						{
+							"type": "any",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_combat_phase",
+									"operator": "eq",
+									"value": 0
+								},
+								{
+									"type": "flag",
+									"key": "f_combat_phase",
+									"operator": "eq",
+									"value": 1
+								},
+								{
+									"type": "flag",
+									"key": "f_combat_phase",
+									"operator": "eq",
+									"value": 2
+								}
+							]
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "背を向けた瞬間、輪郭は追ってこなかった。追う必要がないからだ。それは、きみを回り込んで、村の灯りの方へ向かった。",
+							"effects": [],
+							"ending_id": "e_widen"
+						}
+					}
+				},
+				{
+					"choice_id": "s_combat_c_flee2",
+					"label": "危機を悟り、経路から離脱する",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 2
+						},
+						{
+							"type": "flag",
+							"key": "f_escape_ready",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"pre_check_ids": [],
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"text": "確保した経路を辿り、沖から岸へ。背後で、静けさがまた海を覆っていく。",
+							"effects": [],
+							"ending_id": "e_evacuate"
+						}
+					}
+				},
+				{
+					"choice_id": "action_s_combat_k3_o1",
+					"label": "これで決めなければ死ぬ——もう一度、渾身で突く（STR×5）",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "f_combat_phase",
+							"operator": "eq",
+							"value": 2
+						},
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_combat_k3",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "s_combat_k3",
+					"pre_check_ids": [],
+					"check_skill_option": "@STR*5",
+					"return_to_previous_scene": false,
+					"immediate_effects": [],
+					"result_branches": {}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": "",
+			"voluntary_exit_label": "退去する"
+		}
+	],
+	"choices": [],
+	"checks": [
+		{
+			"check_id": "s_ship_k1",
+			"type": "skill_any",
+			"target_skill": [
+				"目星",
+				"聞き耳"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "二つの時計は別の時刻で止まり、日誌の欠けた一葉は、村の証言と違う出航人数を記していた。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_stopped_clocks"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_logbook_gap"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_logbook"
+						}
+					]
+				},
+				"special": {
+					"text": "二つの時計は別の時刻で止まり、日誌の欠けた一葉は、村の証言と違う出航人数を記していた。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_stopped_clocks"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_logbook_gap"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_logbook"
+						}
+					]
+				},
+				"success": {
+					"text": "二つの時計は別の時刻で止まり、日誌の欠けた一葉は、村の証言と違う出航人数を記していた。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_stopped_clocks"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_logbook_gap"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_logbook"
+						}
+					]
+				},
+				"failure": {
+					"text": "船内は静かすぎて、異常のありかを掴み損ねた。別の手掛かりを当たれる。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "船内は静かすぎて、異常のありかを掴み損ねた。別の手掛かりを当たれる。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_ship_k2",
+			"type": "skill_any",
+			"target_skill": [
+				"機械修理",
+				"電気修理"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "録音機は正常だ。だが録れているのは無音——機械の故障ではない。持ち出して再生できる。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_recorder"
+						}
+					]
+				},
+				"special": {
+					"text": "録音機は正常だ。だが録れているのは無音——機械の故障ではない。持ち出して再生できる。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_recorder"
+						}
+					]
+				},
+				"success": {
+					"text": "録音機は正常だ。だが録れているのは無音——機械の故障ではない。持ち出して再生できる。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_recorder"
+						}
+					]
+				},
+				"failure": {
+					"text": "配線は追えたが、録音内容までは判じられない。再生か、別経路で確かめられる。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "配線は追えたが、録音内容までは判じられない。再生か、別経路で確かめられる。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_harbor_k1",
+			"type": "skill_any",
+			"target_skill": [
+				"説得",
+				"心理学"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "片瀬は避難の権限を渡す代わりに無線機を貸した。「説明は後でいい。人を死なせなければ」。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_radio"
+						}
+					]
+				},
+				"special": {
+					"text": "片瀬は避難の権限を渡す代わりに無線機を貸した。「説明は後でいい。人を死なせなければ」。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_radio"
+						}
+					]
+				},
+				"success": {
+					"text": "片瀬は避難の権限を渡す代わりに無線機を貸した。「説明は後でいい。人を死なせなければ」。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_radio"
+						}
+					]
+				},
+				"failure": {
+					"text": "片瀬は取り合う時間がない。それでも予備の無線だけは押し付けてきた。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_radio"
+						}
+					]
+				},
+				"fumble": {
+					"text": "片瀬とぶつかったが、無線だけは確保した。避難連携は自力で組む必要がある。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_radio"
+						}
+					]
+				}
+			}
+		},
+		{
+			"check_id": "s_miwa_house_k1",
+			"type": "skill_any",
+			"target_skill": [
+				"心理学",
+				"説得"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "海斗は白状した。兄は父を呼び戻そうと、沈めた鐘を引き上げて叩いた——と。海斗の記憶では、兄は確かに三人で出た。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_kaito_consent",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"special": {
+					"text": "海斗は白状した。兄は父を呼び戻そうと、沈めた鐘を引き上げて叩いた——と。海斗の記憶では、兄は確かに三人で出た。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_kaito_consent",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"success": {
+					"text": "海斗は白状した。兄は父を呼び戻そうと、沈めた鐘を引き上げて叩いた——と。海斗の記憶では、兄は確かに三人で出た。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_kaito_consent",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"failure": {
+					"text": "海斗は口をつぐむ。だが伏せた写真立てと、震える手が、隠していることを告げていた。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "海斗は口をつぐむ。だが伏せた写真立てと、震える手が、隠していることを告げていた。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_miwa_house_k2",
+			"type": "skill",
+			"target_skill": [
+				"目星"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "湊の航海控えの日付は、まだ来ていない。未来の消印の葉書には、これから起きるはずの凪が記されていた。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_logbook_gap"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"special": {
+					"text": "湊の航海控えの日付は、まだ来ていない。未来の消印の葉書には、これから起きるはずの凪が記されていた。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_logbook_gap"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"success": {
+					"text": "湊の航海控えの日付は、まだ来ていない。未来の消印の葉書には、これから起きるはずの凪が記されていた。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_logbook_gap"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"failure": {
+					"text": "書類の山に紛れて、決定的な一枚を見落とした。別の場所でも同じ齟齬は拾える。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "書類の山に紛れて、決定的な一枚を見落とした。別の場所でも同じ齟齬は拾える。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_hall_k1",
+			"type": "skill",
+			"target_skill": [
+				"図書館"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "古い村誌に帰り鐘の打鐘図があった。船籍簿は湊の乗船を記すのに、避難名簿からは彼の名だけが抜けている。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_bell_design"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_logbook_gap"
+						}
+					]
+				},
+				"special": {
+					"text": "古い村誌に帰り鐘の打鐘図があった。船籍簿は湊の乗船を記すのに、避難名簿からは彼の名だけが抜けている。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_bell_design"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_logbook_gap"
+						}
+					]
+				},
+				"success": {
+					"text": "古い村誌に帰り鐘の打鐘図があった。船籍簿は湊の乗船を記すのに、避難名簿からは彼の名だけが抜けている。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_bell_design"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_logbook_gap"
+						}
+					]
+				},
+				"failure": {
+					"text": "記録は膨大で、要点まで辿り着けない。集会所の証言や鐘楼で補える。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "記録は膨大で、要点まで辿り着けない。集会所の証言や鐘楼で補える。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_hall_k2",
+			"type": "skill_any",
+			"target_skill": [
+				"心理学",
+				"聞き耳"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "証言の食い違いには規則がある。海に出た者ほど湊を覚えておらず、陸の奥にいた者ほど鮮明だ。各人は、自分が過ごした時間を正しく語っている。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"special": {
+					"text": "証言の食い違いには規則がある。海に出た者ほど湊を覚えておらず、陸の奥にいた者ほど鮮明だ。各人は、自分が過ごした時間を正しく語っている。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"success": {
+					"text": "証言の食い違いには規則がある。海に出た者ほど湊を覚えておらず、陸の奥にいた者ほど鮮明だ。各人は、自分が過ごした時間を正しく語っている。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"failure": {
+					"text": "話は錯綜し、どれが本当か掴めない。だが『各自にとっては真実』という感触だけは残った。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "話は錯綜し、どれが本当か掴めない。だが『各自にとっては真実』という感触だけは残った。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_belfry_k1",
+			"type": "skill",
+			"target_skill": [
+				"目星"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "礎石の刻みから鐘楼の設計図を起こせた。打鐘手順の写しが手に入る。ただし旋律の最後の一打だけ、図でも空白だ。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_bell_design"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_bell_score"
+						}
+					]
+				},
+				"special": {
+					"text": "礎石の刻みから鐘楼の設計図を起こせた。打鐘手順の写しが手に入る。ただし旋律の最後の一打だけ、図でも空白だ。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_bell_design"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_bell_score"
+						}
+					]
+				},
+				"success": {
+					"text": "礎石の刻みから鐘楼の設計図を起こせた。打鐘手順の写しが手に入る。ただし旋律の最後の一打だけ、図でも空白だ。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_bell_design"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_bell_score"
+						}
+					]
+				},
+				"failure": {
+					"text": "刻みは風化して読み切れない。牧原の記憶か、村誌が要る。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "刻みは風化して読み切れない。牧原の記憶か、村誌が要る。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_belfry_k2",
+			"type": "skill_any",
+			"target_skill": [
+				"説得",
+				"心理学"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "牧原は打鐘の順——低く一打、高く三打、長い余韻——を手ずから示した。「最後だけは、あんたが決めるしかない」。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_makihara_helps",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_bell_design"
+						}
+					]
+				},
+				"special": {
+					"text": "牧原は打鐘の順——低く一打、高く三打、長い余韻——を手ずから示した。「最後だけは、あんたが決めるしかない」。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_makihara_helps",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_bell_design"
+						}
+					]
+				},
+				"success": {
+					"text": "牧原は打鐘の順——低く一打、高く三打、長い余韻——を手ずから示した。「最後だけは、あんたが決めるしかない」。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_makihara_helps",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_bell_design"
+						}
+					]
+				},
+				"failure": {
+					"text": "牧原は口が重い。それでも「順を違えたら、呼ぶ相手を間違える」とだけ念を押した。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "牧原は口が重い。それでも「順を違えたら、呼ぶ相手を間違える」とだけ念を押した。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_lighthouse_k1",
+			"type": "skill_any",
+			"target_skill": [
+				"聞き耳",
+				"目星"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "三点観測で音源は『鐘のない方向』——海底に集約された。鐘は目印ではなく、異常を作る側の一部だ。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_silent_recording"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_reef_structure"
+						}
+					]
+				},
+				"special": {
+					"text": "三点観測で音源は『鐘のない方向』——海底に集約された。鐘は目印ではなく、異常を作る側の一部だ。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_silent_recording"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_reef_structure"
+						}
+					]
+				},
+				"success": {
+					"text": "三点観測で音源は『鐘のない方向』——海底に集約された。鐘は目印ではなく、異常を作る側の一部だ。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_silent_recording"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_reef_structure"
+						}
+					]
+				},
+				"failure": {
+					"text": "計器のノイズに紛れて方角が定まらない。潮洞や防波堤の測深で裏が取れる。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "計器のノイズに紛れて方角が定まらない。潮洞や防波堤の測深で裏が取れる。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_lighthouse_k2",
+			"type": "skill",
+			"target_skill": [
+				"図書館"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "潮汐表と実測のずれから、高潮の到達時刻が読めた。船の停止時刻の異常も、この時間軸のずれで説明がつく。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_tide_table"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_stopped_clocks"
+						}
+					]
+				},
+				"special": {
+					"text": "潮汐表と実測のずれから、高潮の到達時刻が読めた。船の停止時刻の異常も、この時間軸のずれで説明がつく。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_tide_table"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_stopped_clocks"
+						}
+					]
+				},
+				"success": {
+					"text": "潮汐表と実測のずれから、高潮の到達時刻が読めた。船の停止時刻の異常も、この時間軸のずれで説明がつく。",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_tide_table"
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_stopped_clocks"
+						}
+					]
+				},
+				"failure": {
+					"text": "資料は錯綜するが、高潮が近いことだけは分かる。時刻の詳細は別経路で。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "資料は錯綜するが、高潮が近いことだけは分かる。時刻の詳細は別経路で。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_cave_k1",
+			"type": "skill_any",
+			"target_skill": [
+				"目星",
+				"聞き耳"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "刻みは海底の巨大な構造へ続いていた。人の手のものではない。波音を吸うのは、この共鳴礁だ。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_reef_structure"
+						}
+					]
+				},
+				"special": {
+					"text": "刻みは海底の巨大な構造へ続いていた。人の手のものではない。波音を吸うのは、この共鳴礁だ。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_reef_structure"
+						}
+					]
+				},
+				"success": {
+					"text": "刻みは海底の巨大な構造へ続いていた。人の手のものではない。波音を吸うのは、この共鳴礁だ。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_reef_structure"
+						}
+					]
+				},
+				"failure": {
+					"text": "暗がりで構造を追い切れない。防波堤の測深や灯台の観測で補える。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "暗がりで構造を追い切れない。防波堤の測深や灯台の観測で補える。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_breakwater_k1",
+			"type": "skill_any",
+			"target_skill": [
+				"聞き耳",
+				"心理学"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "湊とまともに交信できた。彼の『今日』は、こちらの数日前だ。乗員は消えたのではなく、別の時間に取り残されている。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_contact_minato",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"special": {
+					"text": "湊とまともに交信できた。彼の『今日』は、こちらの数日前だ。乗員は消えたのではなく、別の時間に取り残されている。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_contact_minato",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"success": {
+					"text": "湊とまともに交信できた。彼の『今日』は、こちらの数日前だ。乗員は消えたのではなく、別の時間に取り残されている。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_contact_minato",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_time_layers"
+						}
+					]
+				},
+				"failure": {
+					"text": "声は途切れ、内容は掴めない。だが港と沖の両方から同じ声が返る異常だけは確かめた。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "声は途切れ、内容は掴めない。だが港と沖の両方から同じ声が返る異常だけは確かめた。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_breakwater_k2",
+			"type": "skill_any",
+			"target_skill": [
+				"機械修理",
+				"電気修理"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "航路標識の測深記録は、海底の規則的な構造を描いていた。自然の岩礁ではない。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_reef_structure"
+						}
+					]
+				},
+				"special": {
+					"text": "航路標識の測深記録は、海底の規則的な構造を描いていた。自然の岩礁ではない。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_reef_structure"
+						}
+					]
+				},
+				"success": {
+					"text": "航路標識の測深記録は、海底の規則的な構造を描いていた。自然の岩礁ではない。",
+					"effects": [
+						{
+							"type": "add_clue",
+							"clue_id": "clue_reef_structure"
+						}
+					]
+				},
+				"failure": {
+					"text": "装置は錆びて数値が荒い。潮洞や灯台で同じ構造を確かめられる。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "装置は錆びて数値が荒い。潮洞や灯台で同じ構造を確かめられる。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_prepare_k1",
+			"type": "skill_or_characteristic",
+			"target_skill": [
+				"図書館",
+				"@IDEA"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "断片が一つの絵になる。これは幽霊でも祟りでもない——時間を重ねる構造と、それを操る音。理解した瞬間、足元の現実が薄くなる。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_mythos_understood",
+							"value": true
+						},
+						{
+							"type": "damage_san",
+							"amount_expression": "1D3"
+						}
+					]
+				},
+				"special": {
+					"text": "断片が一つの絵になる。これは幽霊でも祟りでもない——時間を重ねる構造と、それを操る音。理解した瞬間、足元の現実が薄くなる。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_mythos_understood",
+							"value": true
+						},
+						{
+							"type": "damage_san",
+							"amount_expression": "1D3"
+						}
+					]
+				},
+				"success": {
+					"text": "断片が一つの絵になる。これは幽霊でも祟りでもない——時間を重ねる構造と、それを操る音。理解した瞬間、足元の現実が薄くなる。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_mythos_understood",
+							"value": true
+						},
+						{
+							"type": "damage_san",
+							"amount_expression": "1D3"
+						}
+					]
+				},
+				"failure": {
+					"text": "像は結ばない。だが『単なる怪異ではない』という確信だけは残る。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "像は結ばない。だが『単なる怪異ではない』という確信だけは残る。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_ring_bell_k1",
+			"type": "skill_or_characteristic",
+			"target_skill": [
+				"聞き耳",
+				"@IDEA"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "周期が海と噛み合う。凪が、正しい側の港へ口を開けた。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_rite_ok",
+							"value": true
+						}
+					]
+				},
+				"special": {
+					"text": "周期が海と噛み合う。凪が、正しい側の港へ口を開けた。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_rite_ok",
+							"value": true
+						}
+					]
+				},
+				"success": {
+					"text": "周期が海と噛み合う。凪が、正しい側の港へ口を開けた。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_rite_ok",
+							"value": true
+						}
+					]
+				},
+				"failure": {
+					"text": "最後の締めが緩む。儀式は成らない。だが共鳴板を海へ返せば、せめて封じられる。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_bell_wrong",
+							"value": true
+						}
+					],
+					"next_scene_id": "s_break_plate"
+				},
+				"fumble": {
+					"text": "最後の締めが緩む。儀式は成らない。だが共鳴板を海へ返せば、せめて封じられる。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_bell_wrong",
+							"value": true
+						}
+					],
+					"next_scene_id": "s_break_plate"
+				}
+			}
+		},
+		{
+			"check_id": "s_break_plate_k1",
+			"type": "skill_or_characteristic",
+			"target_skill": [
+				"回避",
+				"@POW*5"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "共鳴板は砕け、欠片は暗い海へ沈む。波の音が、遠くから戻ってくる。",
+					"effects": [],
+					"ending_id": "e_seal"
+				},
+				"special": {
+					"text": "共鳴板は砕け、欠片は暗い海へ沈む。波の音が、遠くから戻ってくる。",
+					"effects": [],
+					"ending_id": "e_seal"
+				},
+				"success": {
+					"text": "共鳴板は砕け、欠片は暗い海へ沈む。波の音が、遠くから戻ってくる。",
+					"effects": [],
+					"ending_id": "e_seal"
+				},
+				"failure": {
+					"text": "砕く反動で岩に手をついた。血がにじむ。それでも共鳴板は確かに海へ還った。",
+					"effects": [
+						{
+							"type": "damage_hp",
+							"amount": 1
+						}
+					],
+					"ending_id": "e_seal"
+				},
+				"fumble": {
+					"text": "砕く反動で岩に手をついた。血がにじむ。それでも共鳴板は確かに海へ還った。",
+					"effects": [
+						{
+							"type": "damage_hp",
+							"amount": 1
+						}
+					],
+					"ending_id": "e_seal"
+				}
+			}
+		},
+		{
+			"check_id": "s_ship_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": 0,
+			"failure_loss": 1,
+			"result_branches": {
+				"critical": {
+					"text": "濡れていない鐘の記録と、別々に止まった時計。奇妙だが、まだ説明を探せる。",
+					"effects": []
+				},
+				"special": {
+					"text": "濡れていない鐘の記録と、別々に止まった時計。奇妙だが、まだ説明を探せる。",
+					"effects": []
+				},
+				"success": {
+					"text": "濡れていない鐘の記録と、別々に止まった時計。奇妙だが、まだ説明を探せる。",
+					"effects": []
+				},
+				"failure": {
+					"text": "音のない船室で、耳の奥がきん、と鳴った。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "音のない船室で、耳の奥がきん、と鳴った。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_cave_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": 1,
+			"failure_loss": "1D3",
+			"result_branches": {
+				"critical": {
+					"text": "波音の消えた洞で、指先が二つの水温を同時に覚える。",
+					"effects": []
+				},
+				"special": {
+					"text": "波音の消えた洞で、指先が二つの水温を同時に覚える。",
+					"effects": []
+				},
+				"success": {
+					"text": "波音の消えた洞で、指先が二つの水温を同時に覚える。",
+					"effects": []
+				},
+				"failure": {
+					"text": "冷たい方の海が、まだ来ていないと知って、背が冷えた。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "冷たい方の海が、まだ来ていないと知って、背が冷えた。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_breakwater_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": 1,
+			"failure_loss": "1D3",
+			"result_branches": {
+				"critical": {
+					"text": "自分の呼びかけが遅れて返る。堤の側と沖の側、両方から。",
+					"effects": []
+				},
+				"special": {
+					"text": "自分の呼びかけが遅れて返る。堤の側と沖の側、両方から。",
+					"effects": []
+				},
+				"success": {
+					"text": "自分の呼びかけが遅れて返る。堤の側と沖の側、両方から。",
+					"effects": []
+				},
+				"failure": {
+					"text": "救難信号が、自分の船から発信されていると気づいた。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "救難信号が、自分の船から発信されていると気づいた。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_bell_platform_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": 1,
+			"failure_loss": "1D4",
+			"result_branches": {
+				"critical": {
+					"text": "船影が半拍おくれて揺れ、水平線が足元を通る。",
+					"effects": []
+				},
+				"special": {
+					"text": "船影が半拍おくれて揺れ、水平線が足元を通る。",
+					"effects": []
+				},
+				"success": {
+					"text": "船影が半拍おくれて揺れ、水平線が足元を通る。",
+					"effects": []
+				},
+				"failure": {
+					"text": "自分がどの時間に立っているのか、一瞬わからなくなった。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "自分がどの時間に立っているのか、一瞬わからなくなった。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_into_calm_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": "1D3",
+			"failure_loss": "1D6",
+			"result_branches": {
+				"critical": {
+					"text": "静寂が満ちていく。呼んでいない誰かの返事が、耳のすぐ内側で聞こえる。",
+					"effects": []
+				},
+				"special": {
+					"text": "静寂が満ちていく。呼んでいない誰かの返事が、耳のすぐ内側で聞こえる。",
+					"effects": []
+				},
+				"success": {
+					"text": "静寂が満ちていく。呼んでいない誰かの返事が、耳のすぐ内側で聞こえる。",
+					"effects": []
+				},
+				"failure": {
+					"text": "自分が『まだ帰っていない者』の一人になりかけていると、はっきり悟った。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "自分が『まだ帰っていない者』の一人になりかけていると、はっきり悟った。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_combat_prep_k1",
+			"type": "skill_or_characteristic",
+			"target_skill": [
+				"図書館",
+				"@IDEA"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "弱点が見える。あれは『間違った時間の音』で体を保っている。正しい打鐘周期を逆位相でぶつければ、形をほどける。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_weakness_known",
+							"value": true
+						}
+					]
+				},
+				"special": {
+					"text": "弱点が見える。あれは『間違った時間の音』で体を保っている。正しい打鐘周期を逆位相でぶつければ、形をほどける。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_weakness_known",
+							"value": true
+						}
+					]
+				},
+				"success": {
+					"text": "弱点が見える。あれは『間違った時間の音』で体を保っている。正しい打鐘周期を逆位相でぶつければ、形をほどける。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_weakness_known",
+							"value": true
+						}
+					]
+				},
+				"failure": {
+					"text": "像は結ばないが、『音で保たれている』という感触は残った。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "像は結ばないが、『音で保たれている』という感触は残った。",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_combat_k1",
+			"type": "skill_or_characteristic",
+			"target_skill": [
+				"回避",
+				"@STR*5"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "銛が芯をかすめる。有効打だ。輪郭がこちらを敵と認めた。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_hit1",
+							"value": true
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 1
+						}
+					]
+				},
+				"special": {
+					"text": "銛が芯をかすめる。有効打だ。輪郭がこちらを敵と認めた。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_hit1",
+							"value": true
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 1
+						}
+					]
+				},
+				"success": {
+					"text": "銛が芯をかすめる。有効打だ。輪郭がこちらを敵と認めた。",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_hit1",
+							"value": true
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 1
+						}
+					]
+				},
+				"failure": {
+					"text": "腕は、避けたはずの場所に既にあった。脇腹に鈍い痛み。それでも体勢は立て直せる。",
+					"effects": [
+						{
+							"type": "damage_hp",
+							"amount": 1
+						},
+						{
+							"type": "add_status",
+							"status_id": "battered_by_the_crossing",
+							"scope": "session"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 1
+						}
+					]
+				},
+				"fumble": {
+					"text": "腕は、避けたはずの場所に既にあった。脇腹に鈍い痛み。それでも体勢は立て直せる。",
+					"effects": [
+						{
+							"type": "damage_hp",
+							"amount": 1
+						},
+						{
+							"type": "add_status",
+							"status_id": "battered_by_the_crossing",
+							"scope": "session"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 1
+						}
+					]
+				}
+			}
+		},
+		{
+			"check_id": "s_combat_k2",
+			"type": "skill_or_characteristic",
+			"target_skill": [
+				"回避",
+				"@STR*5"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "銛が芯を貫く。冷たい体が水へ崩れ、遅れて動いていた腕が、ようやく止まった。渡りかけた一匹を、断った。",
+					"effects": [],
+					"ending_id": "e_slay"
+				},
+				"special": {
+					"text": "銛が芯を貫く。冷たい体が水へ崩れ、遅れて動いていた腕が、ようやく止まった。渡りかけた一匹を、断った。",
+					"effects": [],
+					"ending_id": "e_slay"
+				},
+				"success": {
+					"text": "銛が芯を貫く。冷たい体が水へ崩れ、遅れて動いていた腕が、ようやく止まった。渡りかけた一匹を、断った。",
+					"effects": [],
+					"ending_id": "e_slay"
+				},
+				"failure": {
+					"text": "突きは逸れ、逆に間合いを詰められた。次で決めなければ、こちらが渡る側になる。",
+					"effects": [
+						{
+							"type": "damage_hp",
+							"amount": 1
+						},
+						{
+							"type": "add_status",
+							"status_id": "battered_by_the_crossing",
+							"scope": "session"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 2
+						}
+					]
+				},
+				"fumble": {
+					"text": "突きは逸れ、逆に間合いを詰められた。次で決めなければ、こちらが渡る側になる。",
+					"effects": [
+						{
+							"type": "damage_hp",
+							"amount": 1
+						},
+						{
+							"type": "add_status",
+							"status_id": "battered_by_the_crossing",
+							"scope": "session"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_combat_phase",
+							"value": 2
+						}
+					]
+				}
+			}
+		},
+		{
+			"check_id": "s_combat_k3",
+			"type": "skill_or_characteristic",
+			"target_skill": [
+				"回避",
+				"@STR*5"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "最後の力で突き上げた銛が、芯を捉える。水が砕け散り、静けさが戻る。生き延びた。",
+					"effects": [],
+					"ending_id": "e_slay"
+				},
+				"special": {
+					"text": "最後の力で突き上げた銛が、芯を捉える。水が砕け散り、静けさが戻る。生き延びた。",
+					"effects": [],
+					"ending_id": "e_slay"
+				},
+				"success": {
+					"text": "最後の力で突き上げた銛が、芯を捉える。水が砕け散り、静けさが戻る。生き延びた。",
+					"effects": [],
+					"ending_id": "e_slay"
+				},
+				"failure": {
+					"text": "遅れて伸びた手が、避けたはずの場所を掴む。冷たさが内側へ流れ込み、きみの動きも、半拍おくれ始める。",
+					"effects": [],
+					"ending_id": "e_slain"
+				},
+				"fumble": {
+					"text": "遅れて伸びた手が、避けたはずの場所を掴む。冷たさが内側へ流れ込み、きみの動きも、半拍おくれ始める。",
+					"effects": [],
+					"ending_id": "e_slain"
+				}
+			}
+		},
+		{
+			"check_id": "s_combat_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": 1,
+			"failure_loss": "1D4",
+			"result_branches": {
+				"critical": {
+					"text": "冷たい体と、半拍おくれる表情。見てはいけないものではなく、見ても意味の追いつかないものだ。",
+					"effects": []
+				},
+				"special": {
+					"text": "冷たい体と、半拍おくれる表情。見てはいけないものではなく、見ても意味の追いつかないものだ。",
+					"effects": []
+				},
+				"success": {
+					"text": "冷たい体と、半拍おくれる表情。見てはいけないものではなく、見ても意味の追いつかないものだ。",
+					"effects": []
+				},
+				"failure": {
+					"text": "自分の顔も、いつからか半拍おくれて動いているのではないか——そう疑った瞬間、足元が抜けた。",
+					"effects": []
+				},
+				"fumble": {
+					"text": "自分の顔も、いつからか半拍おくれて動いているのではないか——そう疑った瞬間、足元が抜けた。",
+					"effects": []
+				}
+			}
+		}
+	],
+	"conditions": [],
+	"effects": [],
+	"statuses": [
+		{
+			"status_id": "heard_the_still_bell",
+			"display_name": "凪の鐘を聞いた者",
+			"persistence": "persistent",
+			"scope": "investigator",
+			"numeric_penalty": false,
+			"lost_on_investigator_lost": true,
+			"usage": "完全な静寂の中で遠い鐘を聞くことがある。海・鐘・音の消失・時間異常に関わる後続シナリオで特殊テキストや選択肢条件に用いる。数値ペナルティなし。"
+		},
+		{
+			"status_id": "battered_by_the_crossing",
+			"display_name": "渡りの反動",
+			"persistence": "temporary",
+			"scope": "session",
+			"numeric_penalty": false,
+			"lost_on_investigator_lost": true,
+			"usage": "渡り損ねたものとの接触で受けた一時的な打撲・消耗。シナリオ内の描写に用いる。"
+		}
+	],
+	"flags": [
+		{
+			"flag_id": "f_calm",
+			"description": "凪の深さ（0〜5・increment・UI表示用）。潮／凪ゲージ。"
+		},
+		{
+			"flag_id": "f_kaito_consent",
+			"description": "海斗が真相を明かし協力した。"
+		},
+		{
+			"flag_id": "f_contact_minato",
+			"description": "沖の湊と交信できた。"
+		},
+		{
+			"flag_id": "f_makihara_helps",
+			"description": "牧原イトが打鐘手順を教えた。"
+		},
+		{
+			"flag_id": "f_mythos_understood",
+			"description": "現象を体系的に理解した（幽霊でなく時間構造と特定）。"
+		},
+		{
+			"flag_id": "f_warn1",
+			"description": "沖へ出る前の警告を受けた。"
+		},
+		{
+			"flag_id": "f_warn2",
+			"description": "偽の水平線の前で再度警告を受けた。"
+		},
+		{
+			"flag_id": "f_bell_step",
+			"description": "打鐘手順の進行（0→3）。"
+		},
+		{
+			"flag_id": "f_bell_wrong",
+			"description": "打鐘手順を誤った。"
+		},
+		{
+			"flag_id": "f_rite_ok",
+			"description": "最終打鐘の締めに成功した。"
+		},
+		{
+			"flag_id": "f_nox_voice",
+			"description": "（一回性ガード）湊の声を記録した。"
+		},
+		{
+			"flag_id": "f_nox_will",
+			"description": "（一回性ガード）湊の意思を尊重した。"
+		},
+		{
+			"flag_id": "f_nox_sold",
+			"description": "（一回性ガード）記録を売却した。"
+		},
+		{
+			"flag_id": "f_nox_widen",
+			"description": "（一回性ガード）警告を無視し現象を広げた。"
+		},
+		{
+			"flag_id": "f_warn_combat",
+			"description": "戦闘の危険を警告された。"
+		},
+		{
+			"flag_id": "f_weakness_known",
+			"description": "渡り損ねたものの弱点（正しい打鐘周期による位相崩し）を理解した。"
+		},
+		{
+			"flag_id": "f_kaito_fights",
+			"description": "海斗が銛を手に共闘する。"
+		},
+		{
+			"flag_id": "f_escape_ready",
+			"description": "戦闘からの逃走経路を確保した。"
+		},
+		{
+			"flag_id": "f_combat_phase",
+			"description": "戦闘の段階（0初撃→1決め→2危機）。"
+		},
+		{
+			"flag_id": "f_hit1",
+			"description": "渡り損ねたものへ有効打を入れた。"
+		},
+		{
+			"flag_id": "f_weak_exposed",
+			"description": "音で位相を崩し、弱点を露出させた。"
+		}
+	],
+	"clues": [
+		{
+			"clue_id": "clue_stopped_clocks",
+			"name": "別々に止まった船内時計",
+			"summary": "凪丸の時計は互いに違う時刻で止まっている。船が別の時間軸のずれに晒された証拠。"
+		},
+		{
+			"clue_id": "clue_silent_recording",
+			"name": "音のない録音",
+			"summary": "再生すると無音だが、再生中だけ時計が遅れる。幽霊現象ではなく時間への干渉。"
+		},
+		{
+			"clue_id": "clue_logbook_gap",
+			"name": "日付の食い違う航海日誌",
+			"summary": "日誌の日付・出航人数が現在の記録や村の証言とずれている。"
+		},
+		{
+			"clue_id": "clue_bell_design",
+			"name": "帰り鐘の打鐘手順",
+			"summary": "撤去された鐘楼の設計図と打鐘の順。最後の一打だけが欠けている。"
+		},
+		{
+			"clue_id": "clue_reef_structure",
+			"name": "海底の共鳴礁",
+			"summary": "海底に続く人間以前の規則的構造。音を媒介に時間を重ねる異常の源。"
+		},
+		{
+			"clue_id": "clue_time_layers",
+			"name": "重なった時間層",
+			"summary": "乗員は消えたのでなく別の時間に取り残され、各人の記憶は経験した時間層に基づく。"
+		}
+	],
+	"items": [
+		{
+			"item_id": "item_flashlight",
+			"name": "懐中電灯",
+			"category": "tool",
+			"start_owned": true
+		},
+		{
+			"item_id": "item_bandage",
+			"name": "包帯",
+			"category": "consumable",
+			"start_owned": true
+		},
+		{
+			"item_id": "item_recorder",
+			"name": "凪丸の録音機",
+			"category": "document",
+			"start_owned": false
+		},
+		{
+			"item_id": "item_logbook",
+			"name": "欠落した航海日誌",
+			"category": "document",
+			"start_owned": false
+		},
+		{
+			"item_id": "item_bell_score",
+			"name": "打鐘手順の写し",
+			"category": "key_item",
+			"start_owned": false
+		},
+		{
+			"item_id": "item_resonance_plate",
+			"name": "共鳴板（沈んだ鐘の一片）",
+			"category": "key_item",
+			"start_owned": false
+		},
+		{
+			"item_id": "item_tide_table",
+			"name": "潮汐表と気象資料",
+			"category": "document",
+			"start_owned": false
+		},
+		{
+			"item_id": "item_radio",
+			"name": "携帯無線機",
+			"category": "tool",
+			"start_owned": false
+		},
+		{
+			"item_id": "item_harpoon",
+			"name": "兄の漁銛",
+			"category": "weapon",
+			"start_owned": false
+		}
+	],
+	"npcs": [
+		{
+			"npc_id": "npc_makihara",
+			"name": "牧原イト",
+			"role": "引退した帰り鐘の鐘守。打鐘手順を生活の知恵として記憶する。"
+		},
+		{
+			"npc_id": "npc_miwa",
+			"name": "三輪海斗",
+			"role": "若い漁師。行方不明の兄・湊を待ち、兄の行いを恐れと共に隠す。"
+		},
+		{
+			"npc_id": "npc_katase",
+			"name": "片瀬澄",
+			"role": "漁協の現場責任者。台風対応と村の避難を最優先する現実主義者。"
+		},
+		{
+			"npc_id": "npc_kuze",
+			"name": "久世遥",
+			"role": "地方新聞の記者。真相を知りたい欲と村への配慮の間で揺れる外部者。"
+		},
+		{
+			"npc_id": "npc_minato",
+			"name": "三輪湊",
+			"role": "沖の別時間に取り残された兄。父を呼び戻そうと鐘を叩いた張本人。無線でのみ登場。"
+		}
+	],
+	"locations": [
+		{
+			"location_id": "loc_ship",
+			"name": "漂着船 凪丸",
+			"scene_ids": [
+				"s_ship",
+				"s_playback"
+			]
+		},
+		{
+			"location_id": "loc_harbor",
+			"name": "潮伏港・漁協事務所",
+			"scene_ids": [
+				"s_intro",
+				"s_harbor",
+				"s_prepare"
+			]
+		},
+		{
+			"location_id": "loc_miwa_house",
+			"name": "三輪家",
+			"scene_ids": [
+				"s_miwa_house"
+			]
+		},
+		{
+			"location_id": "loc_hall",
+			"name": "集会所・避難集合所",
+			"scene_ids": [
+				"s_hall"
+			]
+		},
+		{
+			"location_id": "loc_belfry",
+			"name": "廃鐘楼跡",
+			"scene_ids": [
+				"s_belfry"
+			]
+		},
+		{
+			"location_id": "loc_lighthouse",
+			"name": "灯台・気象観測室",
+			"scene_ids": [
+				"s_lighthouse"
+			]
+		},
+		{
+			"location_id": "loc_cave",
+			"name": "海岸の潮洞",
+			"scene_ids": [
+				"s_cave"
+			]
+		},
+		{
+			"location_id": "loc_breakwater",
+			"name": "防波堤・航路標識",
+			"scene_ids": [
+				"s_breakwater"
+			]
+		},
+		{
+			"location_id": "loc_offing",
+			"name": "沖の観測点",
+			"scene_ids": [
+				"s_bell_platform",
+				"s_ring_bell",
+				"s_break_plate",
+				"s_into_calm"
+			]
+		}
+	],
+	"enemies": [],
+	"flavor_texts": [],
+	"source_notes": [],
+	"endings": [
+		{
+			"ending_id": "e_return",
+			"name": "凪を分けて帰る船",
+			"classification": "完全解決",
+			"body": "正しい周期が海を分け、凪丸の乗員が現在の港へ帰り着く。人間だけが、確かに戻ってきた。凪は解け、台風の雨が、当たり前のように村を叩き始める。牧原は空へ耳をやり、「今度は、最後まで鳴った」と静かに笑った。",
+			"lost": false,
+			"priority": 1,
+			"titles": [
+				"帰り鐘を鳴らした者"
+			],
+			"requirements": [
+				{
+					"type": "has_clue",
+					"clue_id": "clue_bell_design"
+				},
+				{
+					"type": "has_clue",
+					"clue_id": "clue_reef_structure"
+				},
+				{
+					"type": "has_clue",
+					"clue_id": "clue_time_layers"
+				},
+				{
+					"type": "has_item",
+					"item_id": "item_resonance_plate"
+				},
+				{
+					"type": "flag",
+					"key": "f_makihara_helps",
+					"operator": "eq",
+					"value": true
+				},
+				{
+					"type": "flag",
+					"key": "f_rite_ok",
+					"operator": "eq",
+					"value": true
+				}
+			],
+			"via_choice_id": "s_ring_bell_c4",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_still_bell",
+			"name": "欠けた一打を埋めた者",
+			"classification": "特殊",
+			"body": "探索者は、代々欠けていた最後の一打を、自分の声で埋めた。乗員は帰り、凪は解ける。だが以来、静けさが満ちるたび、遠くの鐘が探索者だけに聞こえる。埋めた音は、もう戻らない。",
+			"lost": false,
+			"priority": 2,
+			"titles": [
+				"最後の一打"
+			],
+			"requirements": [
+				{
+					"type": "flag",
+					"key": "f_rite_ok",
+					"operator": "eq",
+					"value": true
+				}
+			],
+			"via_choice_id": "s_ring_bell_c5",
+			"on_reach_effects": [
+				{
+					"type": "damage_san",
+					"amount_expression": "1D3"
+				},
+				{
+					"type": "add_status",
+					"status_id": "heard_the_still_bell",
+					"scope": "investigator"
+				}
+			],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_seal",
+			"name": "閉じた海路",
+			"classification": "部分解決",
+			"body": "共鳴板は砕かれ、音の通り道は閉じた。凪は解け、村は台風を越えて生き延びる。だが別の時間に残された乗員は、もう二度と戻らない。湊の無線は、最後まで穏やかだった。「弟を、頼みます」。",
+			"lost": false,
+			"priority": 3,
+			"titles": [
+				"海を閉じた者"
+			],
+			"requirements": [
+				{
+					"type": "has_item",
+					"item_id": "item_resonance_plate"
+				}
+			],
+			"via_choice_id": "action_s_break_plate_k1_o1",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_evacuate",
+			"name": "高台の夜",
+			"classification": "生還",
+			"body": "真相の全ては解けない。それでも探索者は村人を高台へ導き、凪の海に背を向けた。夜半、沖でひとつ、鐘が鳴った気がした。誰も、確かめには行かなかった。",
+			"lost": false,
+			"priority": 4,
+			"titles": [],
+			"requirements": [],
+			"via_choice_id": "s_harbor_exit",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_sacrifice",
+			"name": "残る者、還る者",
+			"classification": "特殊",
+			"body": "湊は自ら選んだ。自分がこちらの座標を保つ錨として残り、他の二人を現在へ帰す。無線の声が遠ざかる間際、彼は弟の名を呼んだ。凪は解け、二人が港へ戻る。海斗は、兄のいない船を、それでも迎えに走った。",
+			"lost": false,
+			"priority": 5,
+			"titles": [
+				"意思を継いだ者"
+			],
+			"requirements": [
+				{
+					"type": "flag",
+					"key": "f_contact_minato",
+					"operator": "eq",
+					"value": true
+				}
+			],
+			"via_choice_id": "s_bell_platform_c3",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_widen",
+			"name": "広がる接続",
+			"classification": "失敗",
+			"body": "順を違えた鐘は、呼んではならない側へ届いた。凪は村の避難路まで広がり、戻ってきた船には——人ではない何かが、乗員の席に座っていた。探索者は辛くも岸へ這い上がる。背後で、海がまだ鐘を待っている。",
+			"lost": false,
+			"priority": 6,
+			"titles": [],
+			"requirements": [],
+			"via_choice_id": "s_bell_platform_c4",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_profit",
+			"name": "売られた記録",
+			"classification": "特殊",
+			"body": "探索者は共鳴礁の記録を久世へ渡し、事件を素材として持ち帰った。記事は評判を呼ぶだろう。凪の村がその後どうなったかは、記事には載らない。ノクスは何も言わず、ただ、鐘の音を小瓶のようなものへ静かに移していた。",
+			"lost": false,
+			"priority": 7,
+			"titles": [],
+			"requirements": [],
+			"via_choice_id": "s_bell_platform_c5",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_into_calm",
+			"name": "凪へ出た者",
+			"classification": "消失",
+			"body": "警告を越えて、探索者は重なった海へ漕ぎ出した。港はもう、どの方向にもない。やがて凪丸の隣に、もう一艘の影が並ぶ。次に誰かが無線を握れば、港が見えているのに着けない声が、一つ増えているだろう。",
+			"lost": true,
+			"priority": 8,
+			"titles": [],
+			"requirements": [],
+			"via_choice_id": "s_into_calm_c2",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_slay",
+			"name": "渡りを断った者",
+			"classification": "特殊",
+			"body": "渡り損ねた一匹は、現在の岸で断たれた。村は守られた。だがそれは、渡りかけた個体を一つ壊したにすぎない。海底の礁は今も鳴り、別の時間に残された乗員は戻らない。倒せるものと、決して倒せないものの境目を、きみは確かに見た。共に戦った者がいたなら、二人とも、生きて岸を踏んだ。",
+			"lost": false,
+			"priority": 3,
+			"titles": [
+				"渡りを断った者"
+			],
+			"requirements": [],
+			"via_choice_id": "action_s_combat_k2_o1",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_slain",
+			"name": "渡られた者",
+			"classification": "消失",
+			"body": "遅れて伸びた手が、避けたはずの場所を掴んだ。冷たさが内側へ入り込み、きみの動きも半拍おくれ始める。次に沖から無線を握る者は、港が見えているのに着けない声が、また一つ増えていることに気づくだろう。",
+			"lost": true,
+			"priority": 9,
+			"titles": [],
+			"requirements": [],
+			"via_choice_id": "action_s_combat_k3_o1",
+			"on_reach_effects": [],
+			"rewards": []
+		}
+	],
+	"metadata": {
+		"nox_affinity_points": 4,
+		"nox_affinity_reason_logging": "各add_nox_affinityは固有choice_id・選択ラベル・default branch textの理由文で監査。各effectはf_nox_*ガードとvisible/enabled条件により一度だけ適用され、中断再開でも二重加算しない。",
+		"time_tide": "elapsed_time（advance_time）が主時計。f_calm（0〜5・increment_flag）が凪の深さ。s_prepareはelapsed_time>=55で解放。時間不足でもe_evacuate（任意退去）へ常時到達可能。",
+		"mythos_policy": "神話技能上昇は本シナリオでは0（原則）。体系的理解はf_mythos_understoodとdamage_san 1D3で表現し、固定+1のskill増加effectはcanonical schema 1.0に存在しないため機械的加算はしない（source_notes.md参照）。",
+		"nox_motifs": [
+			"ended_story:帰り鐘の欠けた最後の一打",
+			"threshold:重なる海の境界"
+		],
+		"combat": {
+			"boss": "渡り損ねたもの（潮満）＝共鳴礁の門を渡りかけた不完全な顕現。器/召喚個体級。神格本人ではない。",
+			"fixed_strength": "敵の強さは固定。探索者に合わせた自動スケーリングはしない。難度は探索者自身の回避・STR・装備・NPC・弱点知識で変わる。",
+			"routes": [
+				"逃走/生存(f_escape_ready→e_evacuate、または背を向ける→e_widen)",
+				"弱点/儀式(f_weakness_known＋共鳴板→e_seal 撃退・封印)",
+				"NPC共闘(f_kaito_fights→e_slay 二人生還)",
+				"正面撃破(item_harpoon＋回避/STR＋f_hit1/f_weak_exposed→e_slay)"
+			],
+			"growth": "戦闘判定は skill_or_characteristic[回避,@STR*5]。実際に振った技能(回避)のみ成長。@STR*5は対象外。SANは対象外。",
+			"lethal_warning": "e_slain は f_warn_combat 警告後、phase2 危機（逃走提示済み）で敢えて last-stand を選び失敗した場合のみ。初見即死なし。",
+			"remaining_threat": "撃破しても共鳴礁・時間構造・種は消えない（局所的勝利／宇宙的敗北）。"
+		}
+	}
+}

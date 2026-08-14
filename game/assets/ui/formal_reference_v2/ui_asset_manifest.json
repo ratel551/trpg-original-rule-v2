@@ -1,0 +1,836 @@
+{
+  "version": 1,
+  "source_reference": "ChatGPT Image 2026-08-14 02_02_49",
+  "assets": [
+    {
+      "id": "nav_normal",
+      "path": "slices/nav_normal.png",
+      "kind": "nine_patch",
+      "size": [
+        304,
+        83
+      ],
+      "nine_patch_margins": [
+        28,
+        22,
+        28,
+        22
+      ]
+    },
+    {
+      "id": "nav_hover",
+      "path": "slices/nav_hover.png",
+      "kind": "nine_patch",
+      "size": [
+        317,
+        83
+      ],
+      "nine_patch_margins": [
+        28,
+        22,
+        28,
+        22
+      ]
+    },
+    {
+      "id": "nav_selected",
+      "path": "slices/nav_selected.png",
+      "kind": "nine_patch",
+      "size": [
+        302,
+        83
+      ],
+      "nine_patch_margins": [
+        28,
+        22,
+        28,
+        22
+      ]
+    },
+    {
+      "id": "choice_normal",
+      "path": "slices/choice_normal.png",
+      "kind": "nine_patch",
+      "size": [
+        448,
+        64
+      ],
+      "nine_patch_margins": [
+        32,
+        16,
+        32,
+        16
+      ]
+    },
+    {
+      "id": "choice_hover",
+      "path": "slices/choice_hover.png",
+      "kind": "nine_patch",
+      "size": [
+        448,
+        64
+      ],
+      "nine_patch_margins": [
+        32,
+        16,
+        32,
+        16
+      ]
+    },
+    {
+      "id": "choice_selected",
+      "path": "slices/choice_selected.png",
+      "kind": "nine_patch",
+      "size": [
+        448,
+        64
+      ],
+      "nine_patch_margins": [
+        32,
+        16,
+        32,
+        16
+      ]
+    },
+    {
+      "id": "panel_dialogue",
+      "path": "slices/panel_dialogue.png",
+      "kind": "nine_patch",
+      "size": [
+        316,
+        202
+      ],
+      "nine_patch_margins": [
+        28,
+        28,
+        28,
+        28
+      ]
+    },
+    {
+      "id": "panel_archive",
+      "path": "slices/panel_archive.png",
+      "kind": "nine_patch",
+      "size": [
+        334,
+        202
+      ],
+      "nine_patch_margins": [
+        28,
+        28,
+        28,
+        28
+      ]
+    },
+    {
+      "id": "panel_wide",
+      "path": "slices/panel_wide.png",
+      "kind": "nine_patch",
+      "size": [
+        351,
+        202
+      ],
+      "nine_patch_margins": [
+        28,
+        28,
+        28,
+        28
+      ]
+    },
+    {
+      "id": "panel_sidebar_a",
+      "path": "slices/panel_sidebar_a.png",
+      "kind": "nine_patch",
+      "size": [
+        149,
+        277
+      ],
+      "nine_patch_margins": [
+        22,
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "id": "panel_sidebar_b",
+      "path": "slices/panel_sidebar_b.png",
+      "kind": "nine_patch",
+      "size": [
+        150,
+        278
+      ],
+      "nine_patch_margins": [
+        22,
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "id": "panel_sidebar_c",
+      "path": "slices/panel_sidebar_c.png",
+      "kind": "nine_patch",
+      "size": [
+        149,
+        279
+      ],
+      "nine_patch_margins": [
+        22,
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "id": "section_dark",
+      "path": "slices/section_dark.png",
+      "kind": "nine_patch",
+      "size": [
+        323,
+        90
+      ],
+      "nine_patch_margins": [
+        34,
+        18,
+        34,
+        18
+      ]
+    },
+    {
+      "id": "section_parchment",
+      "path": "slices/section_parchment.png",
+      "kind": "nine_patch",
+      "size": [
+        323,
+        92
+      ],
+      "nine_patch_margins": [
+        34,
+        18,
+        34,
+        18
+      ]
+    },
+    {
+      "id": "parchment_sheet",
+      "path": "slices/parchment_sheet.png",
+      "kind": "texture",
+      "size": [
+        310,
+        293
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "open_ledger",
+      "path": "slices/open_ledger.png",
+      "kind": "texture",
+      "size": [
+        402,
+        297
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "note_square",
+      "path": "slices/note_square.png",
+      "kind": "texture",
+      "size": [
+        154,
+        142
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "note_tall",
+      "path": "slices/note_tall.png",
+      "kind": "texture",
+      "size": [
+        123,
+        160
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "note_folded",
+      "path": "slices/note_folded.png",
+      "kind": "texture",
+      "size": [
+        155,
+        155
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "note_wide",
+      "path": "slices/note_wide.png",
+      "kind": "texture",
+      "size": [
+        189,
+        134
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "divider_short",
+      "path": "slices/divider_short.png",
+      "kind": "texture",
+      "size": [
+        163,
+        34
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "divider_medium",
+      "path": "slices/divider_medium.png",
+      "kind": "texture",
+      "size": [
+        187,
+        42
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "divider_long",
+      "path": "slices/divider_long.png",
+      "kind": "texture",
+      "size": [
+        239,
+        40
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "corner_top_left",
+      "path": "slices/corner_top_left.png",
+      "kind": "texture",
+      "size": [
+        102,
+        107
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "corner_top_right",
+      "path": "slices/corner_top_right.png",
+      "kind": "texture",
+      "size": [
+        89,
+        97
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_scenario",
+      "path": "slices/icon_scenario.png",
+      "kind": "icon",
+      "size": [
+        170,
+        182
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_grimoire",
+      "path": "slices/icon_grimoire.png",
+      "kind": "icon",
+      "size": [
+        168,
+        182
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_investigator",
+      "path": "slices/icon_investigator.png",
+      "kind": "icon",
+      "size": [
+        167,
+        182
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_archive",
+      "path": "slices/icon_archive.png",
+      "kind": "icon",
+      "size": [
+        169,
+        183
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_settings",
+      "path": "slices/icon_settings.png",
+      "kind": "icon",
+      "size": [
+        168,
+        183
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "resource_vitality",
+      "path": "slices/resource_vitality.png",
+      "kind": "icon",
+      "size": [
+        160,
+        173
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "resource_focus",
+      "path": "slices/resource_focus.png",
+      "kind": "icon",
+      "size": [
+        162,
+        182
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "resource_erosion",
+      "path": "slices/resource_erosion.png",
+      "kind": "icon",
+      "size": [
+        161,
+        182
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "resource_boundary",
+      "path": "slices/resource_boundary.png",
+      "kind": "icon",
+      "size": [
+        161,
+        182
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_page_fragment",
+      "path": "slices/icon_page_fragment.png",
+      "kind": "icon",
+      "size": [
+        136,
+        159
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_restored_page",
+      "path": "slices/icon_restored_page.png",
+      "kind": "icon",
+      "size": [
+        134,
+        169
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_growth",
+      "path": "slices/icon_growth.png",
+      "kind": "icon",
+      "size": [
+        151,
+        164
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_relic",
+      "path": "slices/icon_relic.png",
+      "kind": "icon",
+      "size": [
+        109,
+        174
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_equipment",
+      "path": "slices/icon_equipment.png",
+      "kind": "icon",
+      "size": [
+        145,
+        157
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_persistent_status",
+      "path": "slices/icon_persistent_status.png",
+      "kind": "icon",
+      "size": [
+        160,
+        181
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_lock",
+      "path": "slices/icon_lock.png",
+      "kind": "icon",
+      "size": [
+        97,
+        141
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "icon_warning",
+      "path": "slices/icon_warning.png",
+      "kind": "icon",
+      "size": [
+        131,
+        125
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "marker_new",
+      "path": "slices/marker_new.png",
+      "kind": "icon",
+      "size": [
+        90,
+        131
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "medallion_neutral",
+      "path": "slices/medallion_neutral.png",
+      "kind": "texture",
+      "size": [
+        163,
+        164
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "medallion_boundary",
+      "path": "slices/medallion_boundary.png",
+      "kind": "texture",
+      "size": [
+        164,
+        163
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "medallion_danger",
+      "path": "slices/medallion_danger.png",
+      "kind": "texture",
+      "size": [
+        165,
+        164
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "skill_observation",
+      "path": "slices/skill_observation.png",
+      "kind": "icon",
+      "size": [
+        110,
+        111
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "skill_archive",
+      "path": "slices/skill_archive.png",
+      "kind": "icon",
+      "size": [
+        111,
+        111
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "skill_investigation",
+      "path": "slices/skill_investigation.png",
+      "kind": "icon",
+      "size": [
+        111,
+        111
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "skill_combat",
+      "path": "slices/skill_combat.png",
+      "kind": "icon",
+      "size": [
+        110,
+        111
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "skill_social",
+      "path": "slices/skill_social.png",
+      "kind": "icon",
+      "size": [
+        111,
+        111
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "skill_medicine",
+      "path": "slices/skill_medicine.png",
+      "kind": "icon",
+      "size": [
+        110,
+        111
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "skill_occult",
+      "path": "slices/skill_occult.png",
+      "kind": "icon",
+      "size": [
+        111,
+        111
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "skill_boundary",
+      "path": "slices/skill_boundary.png",
+      "kind": "icon",
+      "size": [
+        110,
+        111
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "notify_record",
+      "path": "slices/notify_record.png",
+      "kind": "icon",
+      "size": [
+        116,
+        114
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "notify_note",
+      "path": "slices/notify_note.png",
+      "kind": "icon",
+      "size": [
+        115,
+        115
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "notify_star",
+      "path": "slices/notify_star.png",
+      "kind": "icon",
+      "size": [
+        116,
+        115
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "notify_warning",
+      "path": "slices/notify_warning.png",
+      "kind": "icon",
+      "size": [
+        115,
+        115
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "notify_target",
+      "path": "slices/notify_target.png",
+      "kind": "icon",
+      "size": [
+        116,
+        115
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "notify_anomaly",
+      "path": "slices/notify_anomaly.png",
+      "kind": "icon",
+      "size": [
+        117,
+        113
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "boundary_ring_01",
+      "path": "slices/boundary_ring_01.png",
+      "kind": "effect",
+      "size": [
+        143,
+        146
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "boundary_ring_02",
+      "path": "slices/boundary_ring_02.png",
+      "kind": "effect",
+      "size": [
+        136,
+        142
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "boundary_ring_03",
+      "path": "slices/boundary_ring_03.png",
+      "kind": "effect",
+      "size": [
+        128,
+        159
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "boundary_ring_04",
+      "path": "slices/boundary_ring_04.png",
+      "kind": "effect",
+      "size": [
+        126,
+        147
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "boundary_ring_05",
+      "path": "slices/boundary_ring_05.png",
+      "kind": "effect",
+      "size": [
+        129,
+        154
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "boundary_ring_06",
+      "path": "slices/boundary_ring_06.png",
+      "kind": "effect",
+      "size": [
+        131,
+        170
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "status_vitality",
+      "path": "slices/status_vitality.png",
+      "kind": "nine_patch",
+      "size": [
+        240,
+        115
+      ],
+      "nine_patch_margins": [
+        54,
+        28,
+        24,
+        28
+      ]
+    },
+    {
+      "id": "status_focus",
+      "path": "slices/status_focus.png",
+      "kind": "nine_patch",
+      "size": [
+        238,
+        115
+      ],
+      "nine_patch_margins": [
+        54,
+        28,
+        24,
+        28
+      ]
+    },
+    {
+      "id": "status_erosion",
+      "path": "slices/status_erosion.png",
+      "kind": "nine_patch",
+      "size": [
+        236,
+        115
+      ],
+      "nine_patch_margins": [
+        54,
+        28,
+        24,
+        28
+      ]
+    },
+    {
+      "id": "status_boundary",
+      "path": "slices/status_boundary.png",
+      "kind": "nine_patch",
+      "size": [
+        234,
+        115
+      ],
+      "nine_patch_margins": [
+        54,
+        28,
+        24,
+        28
+      ]
+    },
+    {
+      "id": "frame_portrait",
+      "path": "slices/frame_portrait.png",
+      "kind": "texture",
+      "size": [
+        149,
+        181
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "frame_item",
+      "path": "slices/frame_item.png",
+      "kind": "texture",
+      "size": [
+        148,
+        181
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "frame_relic",
+      "path": "slices/frame_relic.png",
+      "kind": "texture",
+      "size": [
+        149,
+        180
+      ],
+      "nine_patch_margins": null
+    },
+    {
+      "id": "frame_status",
+      "path": "slices/frame_status.png",
+      "kind": "texture",
+      "size": [
+        149,
+        180
+      ],
+      "nine_patch_margins": null
+    }
+  ]
+}

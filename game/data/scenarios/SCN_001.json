@@ -1,0 +1,3406 @@
+{
+	"scenario_id": "SCN_001",
+	"schema_version": "1.0",
+	"source_schema_version": "0.2-draft",
+	"source_parent_schema_version": "0.1-draft",
+	"scenario_version": "v0.2",
+	"title": "空室の灯",
+	"title_kana": "うつろのあかり",
+	"summary": "探索者は、二か月前に失踪した知人 **深瀬 累（ふかせ るい）** の部屋を片付けるため、陽和荘を訪れる。管理人から合鍵を受け取る。\n空室のはずの三〇五号室は、夜になると灯りがつく。生活音がする。だが郵便受けは満杯にならず、近隣は「もう誰も住んでいない」と言う。",
+	"difficulty": "入門",
+	"danger_level": "★☆☆☆☆",
+	"estimated_minutes": 90,
+	"estimated_minutes_min": 60,
+	"estimated_minutes_max": 90,
+	"initial_scene_id": "s_intro",
+	"development_only": false,
+	"ending_visibility": "discovered_only",
+	"recommended_skills": [
+		"目星",
+		"説得",
+		"言いくるめ",
+		"図書館",
+		"心理学",
+		"聞き耳",
+		"鍵開け",
+		"応急手当",
+		"回避"
+	],
+	"recommended_items": [
+		"item_flashlight",
+		"item_bandage"
+	],
+	"attempt_rules": {
+		"once_per_investigator": true
+	},
+	"scenes": [
+		{
+			"scene_id": "s_intro",
+			"body": "二か月前、深瀬累は消えた。事件でも事故でもないと警察は言い、それきりになった。\nきみに届いたのは、彼の部屋を片付けてほしいという事務的な依頼だ。かつて同じ職場にいた、それだけの縁。\n夕暮れの陽和荘は、外壁の塗装がまだらに剥げていた。三階のいちばん端——三〇五号室の窓に、灯りがついている。\n空室のはずだった。",
+			"background_id": "",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "s_intro_c1",
+					"label": "郵便受けと外観を確かめる",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_entrance"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_intro_c2",
+					"label": "すぐ管理人を訪ねる",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_manager"
+						}
+					},
+					"return_to_previous_scene": false
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		},
+		{
+			"scene_id": "s_entrance",
+			"body": "曇りガラスの自動扉は半分しか開かない。ロビーは蛍光灯の白い光で、床のリノリウムが濡れたように光る。\n壁一面の集合郵便受け。三〇五の投入口だけ、口を薄く開けている。",
+			"background_id": "loc_entrance",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_entrance_k1",
+					"label": "郵便受けを調べる",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_entrance_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_entrance_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "目星"
+				},
+				{
+					"choice_id": "s_entrance_c1",
+					"label": "管理人室へ",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_manager"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_entrance_c2",
+					"label": "階段で三階へ",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_hallway_3f"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_entrance_c3",
+					"label": "郵便受けをもう一度調べる",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "_check_failed_s_entrance_k1",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_entrance_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"return_to_previous_scene": false
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		},
+		{
+			"scene_id": "s_manager",
+			"body": "窓口の奥で、森は湯呑みを両手で包んでいた。合鍵の束が壁で小さく鳴る。\n「三〇五ね……ええ、片付けの方。聞いてます」\n視線が一度だけ、天井の——三階の方へ動いた。",
+			"background_id": "loc_manager",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_manager_k1_o1",
+					"label": "合鍵を受け取る（正当な理由を説明）（説得）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_manager_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_manager_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "説得"
+				},
+				{
+					"choice_id": "action_s_manager_k1_o2",
+					"label": "合鍵を受け取る（正当な理由を説明）（言いくるめ）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_manager_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_manager_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "言いくるめ"
+				},
+				{
+					"choice_id": "action_s_manager_k2",
+					"label": "検針記録を見せてもらう",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_manager_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_manager_k2",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "図書館"
+				},
+				{
+					"choice_id": "action_s_manager_k3",
+					"label": "森の本心を読む",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_manager_k3",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_manager_k3",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "心理学"
+				},
+				{
+					"choice_id": "s_manager_c1",
+					"label": "エントランスへ",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_entrance"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_manager_c2",
+					"label": "三階へ",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_hallway_3f"
+						}
+					},
+					"return_to_previous_scene": false
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		},
+		{
+			"scene_id": "s_hallway_3f",
+			"body": "三階の廊下は、蛍光灯が一本だけ切れかけて、明滅している。\n三〇四と三〇五の扉が並ぶ。三〇五の扉の下から、細く光が漏れていた。\n足元に、点々と——濡れた小さな足跡。犬でも人でもない。爪の跡が四つ。",
+			"background_id": "loc_hallway_3f",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "s_hallway_3f_san",
+			"choices": [
+				{
+					"choice_id": "action_s_hallway_3f_k1",
+					"label": "扉越しに耳を澄ます",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_hallway_3f_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_hallway_3f_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "聞き耳"
+				},
+				{
+					"choice_id": "action_s_hallway_3f_k2",
+					"label": "足跡を調べる",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_hallway_3f_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_hallway_3f_k2",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "目星"
+				},
+				{
+					"choice_id": "action_s_hallway_3f_k3",
+					"label": "扉の錠を開ける",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_hallway_3f_k3",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_hallway_3f_k3",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "鍵開け"
+				},
+				{
+					"choice_id": "s_hallway_3f_c1",
+					"label": "三〇四号室を訪ねる",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_neighbor"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_hallway_3f_c2",
+					"label": "三〇五号室に入る",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "any",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_has_key",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_lock_picked",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_neighbor_help",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_room_living"
+						}
+					},
+					"return_to_previous_scene": false,
+					"safe_entry_conditions": [
+						{
+							"type": "flag",
+							"key": "f_has_key",
+							"operator": "eq",
+							"value": true
+						}
+					]
+				},
+				{
+					"choice_id": "s_hallway_3f_c3",
+					"label": "一階へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_entrance"
+						}
+					},
+					"return_to_previous_scene": false
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		},
+		{
+			"scene_id": "s_neighbor",
+			"body": "ドアチェーンの隙間から、寝不足の目がのぞく。\n「……深瀬さんの、知り合いですか。あの音、あなたにも聞こえます？ 毎晩、判で押したみたいに同じ時間に」\n手が、ドアノブを握ったまま白くなっている。",
+			"background_id": "loc_hallway_3f",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_neighbor_k1_o1",
+					"label": "落ち着かせて話を聞く（説得）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_neighbor_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_neighbor_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "説得"
+				},
+				{
+					"choice_id": "action_s_neighbor_k1_o2",
+					"label": "落ち着かせて話を聞く（心理学）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_neighbor_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_neighbor_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "心理学"
+				},
+				{
+					"choice_id": "action_s_neighbor_k2_o1",
+					"label": "最後の夜のことを尋ねる（聞き耳）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_neighbor_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_neighbor_k2",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "聞き耳"
+				},
+				{
+					"choice_id": "action_s_neighbor_k2_o2",
+					"label": "最後の夜のことを尋ねる（心理学）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_neighbor_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_neighbor_k2",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "心理学"
+				},
+				{
+					"choice_id": "s_neighbor_c1",
+					"label": "廊下へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_hallway_3f"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_neighbor_c2",
+					"label": "姉に電話する",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "has_item",
+									"item_id": "item_phone_number"
+								}
+							]
+						}
+					],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_phone_sister"
+						}
+					},
+					"return_to_previous_scene": false
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		},
+		{
+			"scene_id": "s_room_living",
+			"body": "鍵を回すと、扉は思ったより軽く開いた。中は、生活の途中のようだった。\n畳まれかけた洗濯物。読みさしの文庫。机の電気スタンドが、誰も触れていないのに灯っている。\n\n空気は、締め切った部屋の匂いがしない。ついさっきまで人がいた——そう錯覚させる、かすかな体温のようなもの。",
+			"background_id": "loc_room_living",
+			"character_portrait_id": "",
+			"visible_conditions": [
+				{
+					"type": "any",
+					"conditions": [
+						{
+							"type": "flag",
+							"key": "f_has_key",
+							"operator": "eq",
+							"value": true
+						},
+						{
+							"type": "flag",
+							"key": "f_lock_picked",
+							"operator": "eq",
+							"value": true
+						},
+						{
+							"type": "flag",
+							"key": "f_neighbor_help",
+							"operator": "eq",
+							"value": true
+						}
+					]
+				}
+			],
+			"enter_effects": [
+				{
+					"type": "set_flag",
+					"key": "f_saw_light",
+					"value": true
+				}
+			],
+			"enter_check_id": "s_room_living_san",
+			"choices": [
+				{
+					"choice_id": "action_s_room_living_k1",
+					"label": "机まわりを調べる",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_room_living_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_room_living_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "目星"
+				},
+				{
+					"choice_id": "action_s_room_living_k2",
+					"label": "手帳を読み込む",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_room_living_k2",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_room_living_k2",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "@IDEA"
+				},
+				{
+					"choice_id": "action_s_room_living_k3",
+					"label": "部屋を片付ける",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_room_living_k3",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_room_living_k3",
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "s_room_living_c1",
+					"label": "台所・浴室を見る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_room_kitchen"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_room_living_c2",
+					"label": "廊下へ出る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_hallway_3f"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_room_living_c3",
+					"label": "灯りをじっと見つめる",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_saw_light",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_night_deep",
+							"value": true
+						}
+					],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_climax"
+						}
+					},
+					"return_to_previous_scene": false
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		},
+		{
+			"scene_id": "s_room_kitchen",
+			"body": "台所は暗い。窓の外の常夜灯が、流しのステンレスに細く反射している。\nコンロの上で、薬缶が傾いだまま止まっていた。触れると、まだ生ぬるい。\n冷蔵庫を開けると、青白い光。牛乳も、切りかけの林檎も、二か月前のはずなのに、傷んでいない。",
+			"background_id": "loc_room_kitchen",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_room_kitchen_k1",
+					"label": "台所を調べる（要光源）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_room_kitchen_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_room_kitchen_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "目星"
+				},
+				{
+					"choice_id": "action_s_room_kitchen_k2",
+					"label": "暗所を進む（懐中電灯なし・ハザード）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_room_kitchen_k2",
+								"operator": "eq",
+								"value": true
+							}
+						},
+						{
+							"type": "not",
+							"condition": {
+								"type": "has_item",
+								"item_id": "item_flashlight"
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_room_kitchen_k2",
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "action_s_room_kitchen_k3",
+					"label": "手当てする",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_room_kitchen_k3",
+								"operator": "eq",
+								"value": true
+							}
+						},
+						{
+							"type": "has_status",
+							"status_id": "wound_minor",
+							"scope": "session"
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_room_kitchen_k3",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "応急手当"
+				},
+				{
+					"choice_id": "s_room_kitchen_c1",
+					"label": "居室へ戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_room_living"
+						}
+					},
+					"return_to_previous_scene": false
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		},
+		{
+			"scene_id": "s_phone_sister",
+			"body": "呼び出し音が五つ。掠れた女の声。「……累の? あの子、まだあの部屋に?」\n沈黙のあと、姉は低く言った。「約束してたんです。翌日、みどり橋で。あの子、来なかった。いつもそう。先延ばしにして」",
+			"background_id": "phone",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_phone_sister_k1_o1",
+					"label": "事情を聞き出す（説得）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_phone_sister_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_phone_sister_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "説得"
+				},
+				{
+					"choice_id": "action_s_phone_sister_k1_o2",
+					"label": "事情を聞き出す（心理学）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_phone_sister_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_phone_sister_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "心理学"
+				},
+				{
+					"choice_id": "s_phone_sister_c1",
+					"label": "戻る",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": []
+						}
+					},
+					"return_to_previous_scene": true
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		},
+		{
+			"scene_id": "s_climax",
+			"body": "時計の針が、深瀬の帰宅時刻をなぞる。スタンドの光が、呼吸するように強くなる。\n誰もいない部屋で、洗濯物が畳まれていく。薬缶が、また火にかかろうとする。輪郭だけの誰かが、明日の支度をしている。\n\nその輪郭が、ふと、きみの方を向いた。空いた場所を、譲るように。ここにいれば、明日はずっと来ない。",
+			"background_id": "loc_room_living",
+			"character_portrait_id": "",
+			"visible_conditions": [
+				{
+					"type": "all",
+					"conditions": [
+						{
+							"type": "flag",
+							"key": "f_night_deep",
+							"operator": "eq",
+							"value": true
+						}
+					]
+				}
+			],
+			"enter_effects": [],
+			"enter_check_id": "s_climax_san",
+			"choices": [
+				{
+					"choice_id": "s_climax_c1",
+					"label": "支度を終える／灯りを消す(見送る)",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "any",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_closure",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "all",
+									"conditions": [
+										{
+											"type": "flag",
+											"key": "f_clue_routine",
+											"operator": "eq",
+											"value": true
+										},
+										{
+											"type": "flag",
+											"key": "f_clue_promise",
+											"operator": "eq",
+											"value": true
+										}
+									]
+								}
+							]
+						}
+					],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"ending_id": "e_release"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_climax_c2",
+					"label": "そっと立ち去る",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "any",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"ending_id": "e_partial"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_climax_c3",
+					"label": "片付けだけ済ませ出る",
+					"visible_conditions": [],
+					"enabled_conditions": [
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_cleanup_done",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"ending_id": "e_survive"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_climax_c4",
+					"label": "怖くなって逃げ出す",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"ending_id": "e_flee"
+						}
+					},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_climax_c5",
+					"label": "譲られた場所に座ってみる",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [
+						{
+							"type": "set_flag",
+							"key": "f_sync_once",
+							"value": true
+						}
+					],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"next_scene_id": "s_sync_check"
+						}
+					},
+					"return_to_previous_scene": false
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		},
+		{
+			"scene_id": "s_sync_check",
+			"body": "座った瞬間、時間の縁がやわらかくなる。今日がずっと続く。誰にも会わなくていい。約束も、明日も、いらない。\n——ふいに、廊下で足音。濡れた、小さな足音が近づいて、扉の前で止まった。今なら、まだ立てる。",
+			"background_id": "loc_room_living",
+			"character_portrait_id": "",
+			"visible_conditions": [
+				{
+					"type": "all",
+					"conditions": [
+						{
+							"type": "flag",
+							"key": "f_sync_once",
+							"operator": "eq",
+							"value": true
+						}
+					]
+				}
+			],
+			"enter_effects": [],
+			"enter_check_id": "",
+			"choices": [
+				{
+					"choice_id": "action_s_sync_check_k1_o1",
+					"label": "我に返って立ち上がる（回避）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_sync_check_k1",
+								"operator": "eq",
+								"value": true
+							}
+						},
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_failed_s_sync_check_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_sync_check_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "回避"
+				},
+				{
+					"choice_id": "action_s_sync_check_k1_o2",
+					"label": "我に返って立ち上がる（POW*5）",
+					"visible_conditions": [
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_completed_s_sync_check_k1",
+								"operator": "eq",
+								"value": true
+							}
+						},
+						{
+							"type": "not",
+							"condition": {
+								"type": "flag",
+								"key": "_check_failed_s_sync_check_k1",
+								"operator": "eq",
+								"value": true
+							}
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_sync_check_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"check_skill_option": "@POW*5"
+				},
+				{
+					"choice_id": "s_sync_check_c1",
+					"label": "もう一度立ち上がる",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "_check_failed_s_sync_check_k1",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "s_sync_check_k1",
+					"immediate_effects": [],
+					"result_branches": {},
+					"return_to_previous_scene": false
+				},
+				{
+					"choice_id": "s_sync_check_c2",
+					"label": "このまま座っている",
+					"visible_conditions": [
+						{
+							"type": "flag",
+							"key": "_check_failed_s_sync_check_k1",
+							"operator": "eq",
+							"value": true
+						}
+					],
+					"enabled_conditions": [],
+					"disabled_reason": "必要な手がかり・所持品が不足しています",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {
+							"effects": [],
+							"ending_id": "e_vanish"
+						}
+					},
+					"return_to_previous_scene": false,
+					"pre_check_ids": [
+						"s_sync_check_san"
+					]
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once",
+			"allow_voluntary_exit": false,
+			"exit_ending_id": ""
+		}
+	],
+	"choices": [],
+	"checks": [
+		{
+			"check_id": "s_entrance_k1",
+			"type": "skill",
+			"target_skill": [
+				"目星"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "f_clue_absence / f_clue_promise(断片)",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_absence",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_absence"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_promise",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_promise"
+						}
+					]
+				},
+				"special": {
+					"text": "f_clue_absence / f_clue_promise(断片)",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_absence",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_absence"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_promise",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_promise"
+						}
+					]
+				},
+				"success": {
+					"text": "f_clue_absence / f_clue_promise(断片)",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_absence",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_absence"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_promise",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_promise"
+						}
+					]
+				},
+				"failure": {
+					"text": "印象のみ(別経路可)",
+					"effects": []
+				},
+				"fumble": {
+					"text": "印象のみ(別経路可)",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_manager_k1",
+			"type": "skill_any",
+			"target_skill": [
+				"説得",
+				"言いくるめ"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "f_has_key",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_has_key",
+							"value": true
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_key"
+						}
+					]
+				},
+				"special": {
+					"text": "f_has_key",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_has_key",
+							"value": true
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_key"
+						}
+					]
+				},
+				"success": {
+					"text": "f_has_key",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_has_key",
+							"value": true
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_key"
+						}
+					]
+				},
+				"failure": {
+					"text": "貸与されず→代替ルート案内(鍵開け/立花協力)。単一失敗で永久取得不能にしない",
+					"effects": []
+				},
+				"fumble": {
+					"text": "貸与されず→代替ルート案内(鍵開け/立花協力)。単一失敗で永久取得不能にしない",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_manager_k2",
+			"type": "skill",
+			"target_skill": [
+				"図書館"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "f_clue_routine / f_clue_absence",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_absence",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_absence"
+						}
+					]
+				},
+				"special": {
+					"text": "f_clue_routine / f_clue_absence",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_absence",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_absence"
+						}
+					]
+				},
+				"success": {
+					"text": "f_clue_routine / f_clue_absence",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_absence",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_absence"
+						}
+					]
+				},
+				"failure": {
+					"text": "読み解けない(別経路可)",
+					"effects": []
+				},
+				"fumble": {
+					"text": "読み解けない(別経路可)",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_manager_k3",
+			"type": "skill",
+			"target_skill": [
+				"心理学"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "本心を引き出す",
+					"effects": []
+				},
+				"special": {
+					"text": "本心を引き出す",
+					"effects": []
+				},
+				"success": {
+					"text": "本心を引き出す",
+					"effects": []
+				},
+				"failure": {
+					"text": "情報減(遮断せず)",
+					"effects": []
+				},
+				"fumble": {
+					"text": "情報減(遮断せず)",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_hallway_3f_k1",
+			"type": "skill",
+			"target_skill": [
+				"聞き耳"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "f_clue_routine",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						}
+					]
+				},
+				"special": {
+					"text": "f_clue_routine",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						}
+					]
+				},
+				"success": {
+					"text": "f_clue_routine",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						}
+					]
+				},
+				"failure": {
+					"text": "何か聞こえる程度",
+					"effects": []
+				},
+				"fumble": {
+					"text": "何か聞こえる程度",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_hallway_3f_k2",
+			"type": "skill",
+			"target_skill": [
+				"目星"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "f_saw_pawprints",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_saw_pawprints",
+							"value": true
+						}
+					]
+				},
+				"special": {
+					"text": "f_saw_pawprints",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_saw_pawprints",
+							"value": true
+						}
+					]
+				},
+				"success": {
+					"text": "f_saw_pawprints",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_saw_pawprints",
+							"value": true
+						}
+					]
+				},
+				"failure": {
+					"text": "見落とす(影響なし)",
+					"effects": []
+				},
+				"fumble": {
+					"text": "見落とす(影響なし)",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_hallway_3f_k3",
+			"type": "skill",
+			"target_skill": [
+				"鍵開け"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "f_lock_picked",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_lock_picked",
+							"value": true
+						}
+					]
+				},
+				"special": {
+					"text": "f_lock_picked",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_lock_picked",
+							"value": true
+						}
+					]
+				},
+				"success": {
+					"text": "f_lock_picked",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_lock_picked",
+							"value": true
+						}
+					]
+				},
+				"failure": {
+					"text": "開かない→立花協力/合鍵で入室可(単一失敗で詰まない)",
+					"effects": []
+				},
+				"fumble": {
+					"text": "開かない→立花協力/合鍵で入室可(単一失敗で詰まない)",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_hallway_3f_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": 0,
+			"failure_loss": 1,
+			"result_branches": {
+				"critical": {
+					"text": "小さな異常・予想とのわずかなずれ",
+					"effects": []
+				},
+				"special": {
+					"text": "小さな異常・予想とのわずかなずれ",
+					"effects": []
+				},
+				"success": {
+					"text": "小さな異常・予想とのわずかなずれ",
+					"effects": []
+				},
+				"failure": {
+					"text": "小さな異常・予想とのわずかなずれ",
+					"effects": []
+				},
+				"fumble": {
+					"text": "小さな異常・予想とのわずかなずれ",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_neighbor_k1",
+			"type": "skill_any",
+			"target_skill": [
+				"説得",
+				"心理学"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "f_clue_routine / item_phone_number / f_neighbor_help / unlock:s_phone_sister",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_phone_number"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_neighbor_help",
+							"value": true
+						},
+						{
+							"type": "set_flag",
+							"key": "unlocked_s_phone_sister",
+							"value": true
+						}
+					]
+				},
+				"special": {
+					"text": "f_clue_routine / item_phone_number / f_neighbor_help / unlock:s_phone_sister",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_phone_number"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_neighbor_help",
+							"value": true
+						},
+						{
+							"type": "set_flag",
+							"key": "unlocked_s_phone_sister",
+							"value": true
+						}
+					]
+				},
+				"success": {
+					"text": "f_clue_routine / item_phone_number / f_neighbor_help / unlock:s_phone_sister",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_phone_number"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_neighbor_help",
+							"value": true
+						},
+						{
+							"type": "set_flag",
+							"key": "unlocked_s_phone_sister",
+							"value": true
+						}
+					]
+				},
+				"failure": {
+					"text": "断片のみ(別経路)",
+					"effects": []
+				},
+				"fumble": {
+					"text": "断片のみ(別経路)",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_neighbor_k2",
+			"type": "skill_any",
+			"target_skill": [
+				"聞き耳",
+				"心理学"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "paw_prints補強",
+					"effects": []
+				},
+				"special": {
+					"text": "paw_prints補強",
+					"effects": []
+				},
+				"success": {
+					"text": "paw_prints補強",
+					"effects": []
+				},
+				"failure": {
+					"text": "気のせい扱い",
+					"effects": []
+				},
+				"fumble": {
+					"text": "気のせい扱い",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_room_living_k1",
+			"type": "skill",
+			"target_skill": [
+				"目星"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "item_techou / item_notebook_household / f_clue_promise(断片) / f_clue_routine",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_techou"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_notebook_household"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_promise",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_promise"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_phone_number"
+						}
+					]
+				},
+				"special": {
+					"text": "item_techou / item_notebook_household / f_clue_promise(断片) / f_clue_routine",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_techou"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_notebook_household"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_promise",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_promise"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_phone_number"
+						}
+					]
+				},
+				"success": {
+					"text": "item_techou / item_notebook_household / f_clue_promise(断片) / f_clue_routine",
+					"effects": [
+						{
+							"type": "add_item",
+							"item_id": "item_techou"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_notebook_household"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_promise",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_promise"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_routine",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_routine"
+						},
+						{
+							"type": "add_item",
+							"item_id": "item_phone_number"
+						}
+					]
+				},
+				"failure": {
+					"text": "一方のみ(別経路)",
+					"effects": []
+				},
+				"fumble": {
+					"text": "一方のみ(別経路)",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_room_living_k2",
+			"type": "characteristic",
+			"target_skill": [
+				"@IDEA"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"result_branches": {
+				"critical": {
+					"text": "f_clue_closure",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_closure",
+							"value": true,
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_closure",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				},
+				"special": {
+					"text": "f_clue_closure",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_closure",
+							"value": true,
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_closure",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				},
+				"success": {
+					"text": "f_clue_closure",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_closure",
+							"value": true,
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_closure",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				},
+				"failure": {
+					"text": "感触のみ",
+					"effects": []
+				},
+				"fumble": {
+					"text": "感触のみ",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_room_living_k3",
+			"type": "action",
+			"target_skill": [],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"result_branches": {
+				"critical": {
+					"text": "f_cleanup_done",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_cleanup_done",
+							"value": true
+						}
+					]
+				},
+				"special": {
+					"text": "f_cleanup_done",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_cleanup_done",
+							"value": true
+						}
+					]
+				},
+				"success": {
+					"text": "f_cleanup_done",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_cleanup_done",
+							"value": true
+						}
+					]
+				},
+				"failure": {
+					"text": "",
+					"effects": []
+				},
+				"fumble": {
+					"text": "",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_room_living_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": 1,
+			"failure_loss": "1D3",
+			"result_branches": {
+				"critical": {
+					"text": "明確な超常現象・空室という前提の崩壊",
+					"effects": []
+				},
+				"special": {
+					"text": "明確な超常現象・空室という前提の崩壊",
+					"effects": []
+				},
+				"success": {
+					"text": "明確な超常現象・空室という前提の崩壊",
+					"effects": []
+				},
+				"failure": {
+					"text": "明確な超常現象・空室という前提の崩壊",
+					"effects": []
+				},
+				"fumble": {
+					"text": "明確な超常現象・空室という前提の崩壊",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_room_kitchen_k1",
+			"type": "skill",
+			"target_skill": [
+				"目星"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "f_clue_absence / f_clue_closure(前提時)",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_absence",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_absence"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_closure",
+							"value": true,
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_closure",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				},
+				"special": {
+					"text": "f_clue_absence / f_clue_closure(前提時)",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_absence",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_absence"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_closure",
+							"value": true,
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_closure",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				},
+				"success": {
+					"text": "f_clue_absence / f_clue_closure(前提時)",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_absence",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_absence"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_closure",
+							"value": true,
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_closure",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				},
+				"failure": {
+					"text": "暗くて見落とす(再挑戦可)",
+					"effects": []
+				},
+				"fumble": {
+					"text": "暗くて見落とす(再挑戦可)",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_room_kitchen_k2",
+			"type": "hazard",
+			"target_skill": [],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"result_branches": {
+				"critical": {
+					"text": "{'damage_hp': 1, 'fixed': True, 'status': 'wound_minor', 'escalates_to_major': False}",
+					"effects": [
+						{
+							"type": "damage_hp",
+							"amount": 1
+						},
+						{
+							"type": "add_status",
+							"status_id": "wound_minor",
+							"scope": "session"
+						}
+					]
+				},
+				"special": {
+					"text": "{'damage_hp': 1, 'fixed': True, 'status': 'wound_minor', 'escalates_to_major': False}",
+					"effects": [
+						{
+							"type": "damage_hp",
+							"amount": 1
+						},
+						{
+							"type": "add_status",
+							"status_id": "wound_minor",
+							"scope": "session"
+						}
+					]
+				},
+				"success": {
+					"text": "{'damage_hp': 1, 'fixed': True, 'status': 'wound_minor', 'escalates_to_major': False}",
+					"effects": [
+						{
+							"type": "damage_hp",
+							"amount": 1
+						},
+						{
+							"type": "add_status",
+							"status_id": "wound_minor",
+							"scope": "session"
+						}
+					]
+				},
+				"failure": {
+					"text": "",
+					"effects": []
+				},
+				"fumble": {
+					"text": "",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_room_kitchen_k3",
+			"type": "skill",
+			"target_skill": [
+				"応急手当"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "{'heal_hp': 1, 'clear_status': 'wound_minor', 'consumes': 'item_bandage'}",
+					"effects": [
+						{
+							"type": "heal_hp",
+							"amount": 1
+						},
+						{
+							"type": "remove_status",
+							"status_id": "wound_minor",
+							"scope": "session"
+						},
+						{
+							"type": "remove_item",
+							"item_id": "item_bandage"
+						}
+					]
+				},
+				"special": {
+					"text": "{'heal_hp': 1, 'clear_status': 'wound_minor', 'consumes': 'item_bandage'}",
+					"effects": [
+						{
+							"type": "heal_hp",
+							"amount": 1
+						},
+						{
+							"type": "remove_status",
+							"status_id": "wound_minor",
+							"scope": "session"
+						},
+						{
+							"type": "remove_item",
+							"item_id": "item_bandage"
+						}
+					]
+				},
+				"success": {
+					"text": "{'heal_hp': 1, 'clear_status': 'wound_minor', 'consumes': 'item_bandage'}",
+					"effects": [
+						{
+							"type": "heal_hp",
+							"amount": 1
+						},
+						{
+							"type": "remove_status",
+							"status_id": "wound_minor",
+							"scope": "session"
+						},
+						{
+							"type": "remove_item",
+							"item_id": "item_bandage"
+						}
+					]
+				},
+				"failure": {
+					"text": "手当できず(軽微・非致死。重傷化しない)",
+					"effects": []
+				},
+				"fumble": {
+					"text": "手当できず(軽微・非致死。重傷化しない)",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_phone_sister_k1",
+			"type": "skill_any",
+			"target_skill": [
+				"説得",
+				"心理学"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "f_clue_promise / f_clue_closure(前提時)",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_promise",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_promise"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_closure",
+							"value": true,
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_closure",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				},
+				"special": {
+					"text": "f_clue_promise / f_clue_closure(前提時)",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_promise",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_promise"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_closure",
+							"value": true,
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_closure",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				},
+				"success": {
+					"text": "f_clue_promise / f_clue_closure(前提時)",
+					"effects": [
+						{
+							"type": "set_flag",
+							"key": "f_clue_promise",
+							"value": true
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_promise"
+						},
+						{
+							"type": "set_flag",
+							"key": "f_clue_closure",
+							"value": true,
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						},
+						{
+							"type": "add_clue",
+							"clue_id": "clue_closure",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				},
+				"failure": {
+					"text": "約束の存在まで",
+					"effects": []
+				},
+				"fumble": {
+					"text": "約束の存在まで",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_climax_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": 1,
+			"failure_loss": "1D4",
+			"result_branches": {
+				"critical": {
+					"text": "自己存在や現実認識が揺らぐ場面",
+					"effects": []
+				},
+				"special": {
+					"text": "自己存在や現実認識が揺らぐ場面",
+					"effects": []
+				},
+				"success": {
+					"text": "自己存在や現実認識が揺らぐ場面",
+					"effects": []
+				},
+				"failure": {
+					"text": "自己存在や現実認識が揺らぐ場面",
+					"effects": []
+				},
+				"fumble": {
+					"text": "自己存在や現実認識が揺らぐ場面",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_sync_check_k1",
+			"type": "skill_or_characteristic",
+			"target_skill": [
+				"回避",
+				"@POW*5"
+			],
+			"selection_mode": "player_select",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "e_linger",
+					"effects": [],
+					"ending_id": "e_linger"
+				},
+				"special": {
+					"text": "e_linger",
+					"effects": [],
+					"ending_id": "e_linger"
+				},
+				"success": {
+					"text": "e_linger",
+					"effects": [],
+					"ending_id": "e_linger"
+				},
+				"failure": {
+					"text": "再警告→再選択",
+					"effects": []
+				},
+				"fumble": {
+					"text": "再警告→再選択",
+					"effects": []
+				}
+			}
+		},
+		{
+			"check_id": "s_sync_check_san",
+			"type": "san",
+			"target_skill": [
+				"@SAN"
+			],
+			"selection_mode": "automatic",
+			"growth_eligible": false,
+			"success_loss": "1D3",
+			"failure_loss": "1D6",
+			"result_branches": {
+				"critical": {
+					"text": "自己が今日に溶ける決定的な自覚",
+					"effects": []
+				},
+				"special": {
+					"text": "自己が今日に溶ける決定的な自覚",
+					"effects": []
+				},
+				"success": {
+					"text": "自己が今日に溶ける決定的な自覚",
+					"effects": []
+				},
+				"failure": {
+					"text": "自己が今日に溶ける決定的な自覚",
+					"effects": []
+				},
+				"fumble": {
+					"text": "自己が今日に溶ける決定的な自覚",
+					"effects": []
+				}
+			}
+		}
+	],
+	"conditions": [],
+	"effects": [],
+	"statuses": [
+		{
+			"status_id": "wound_minor",
+			"display_name": "wound_minor",
+			"persistence": "temporary",
+			"scope": "session",
+			"numeric_penalty": false,
+			"lost_on_investigator_lost": false,
+			"usage": ""
+		},
+		{
+			"status_id": "echo_of_empty_room",
+			"display_name": "空室の残響",
+			"persistence": "persistent",
+			"scope": "investigator",
+			"numeric_penalty": false,
+			"lost_on_investigator_lost": true,
+			"usage": "夜・空室・無人の住居に関わる後続シナリオで特殊テキスト/選択肢条件として参照可能"
+		}
+	],
+	"flags": [
+		{
+			"flag_id": "f_has_key",
+			"description": "三〇五号室に入れる（合鍵所持＝安全な玄関入室）",
+			"requires": []
+		},
+		{
+			"flag_id": "f_lock_picked",
+			"description": "鍵開けで入室手段を得た（合鍵なしの入室）",
+			"requires": []
+		},
+		{
+			"flag_id": "f_neighbor_help",
+			"description": "立花の協力で入室手段を得た（合鍵なしの入室）",
+			"requires": []
+		},
+		{
+			"flag_id": "f_clue_routine",
+			"description": "生活リズムを把握",
+			"requires": []
+		},
+		{
+			"flag_id": "f_clue_promise",
+			"description": "果たされなかった約束を把握",
+			"requires": []
+		},
+		{
+			"flag_id": "f_clue_absence",
+			"description": "不在の証拠を把握",
+			"requires": []
+		},
+		{
+			"flag_id": "f_clue_closure",
+			"description": "終わらせ方を把握",
+			"requires": [
+				"f_clue_routine",
+				"f_clue_promise"
+			]
+		},
+		{
+			"flag_id": "f_saw_light",
+			"description": "灯りが点く現象を目撃",
+			"requires": []
+		},
+		{
+			"flag_id": "f_saw_pawprints",
+			"description": "廊下の足跡を目撃（伏線）",
+			"requires": []
+		},
+		{
+			"flag_id": "f_cleanup_done",
+			"description": "片付け作業を一応終えた",
+			"requires": []
+		},
+		{
+			"flag_id": "f_sync_once",
+			"description": "灯りに一度同調した",
+			"requires": []
+		},
+		{
+			"flag_id": "f_night_deep",
+			"description": "夜が深まった（climax解放条件）",
+			"requires": []
+		}
+	],
+	"clues": [
+		{
+			"clue_id": "clue_routine",
+			"name": "生活リズム（灯りと生活音の規則性）",
+			"flag_id": "f_clue_routine",
+			"required": true,
+			"paths": [
+				{
+					"scene": "s_room_living",
+					"check": "s_room_living_k1",
+					"skill": "spot"
+				},
+				{
+					"scene": "s_neighbor",
+					"check": "s_neighbor_k1",
+					"skill": "persuade|psychology"
+				},
+				{
+					"scene": "s_manager",
+					"check": "s_manager_k2",
+					"skill": "library"
+				},
+				{
+					"scene": "s_hallway_3f",
+					"check": "s_hallway_3f_k1",
+					"skill": "listen"
+				}
+			],
+			"requires": []
+		},
+		{
+			"clue_id": "clue_promise",
+			"name": "果たされなかった約束",
+			"flag_id": "f_clue_promise",
+			"required": true,
+			"paths": [
+				{
+					"scene": "s_room_living",
+					"check": "s_room_living_k1",
+					"skill": "spot",
+					"via": "item_techou"
+				},
+				{
+					"scene": "s_phone_sister",
+					"check": "s_phone_sister_k1",
+					"skill": "persuade|psychology"
+				},
+				{
+					"scene": "s_entrance",
+					"check": "s_entrance_k1",
+					"skill": "spot"
+				}
+			],
+			"requires": []
+		},
+		{
+			"clue_id": "clue_absence",
+			"name": "不在の証拠（生活しているのに実体がない）",
+			"flag_id": "f_clue_absence",
+			"required": true,
+			"paths": [
+				{
+					"scene": "s_entrance",
+					"check": "s_entrance_k1",
+					"skill": "spot"
+				},
+				{
+					"scene": "s_room_kitchen",
+					"check": "s_room_kitchen_k1",
+					"skill": "spot"
+				},
+				{
+					"scene": "s_manager",
+					"check": "s_manager_k2",
+					"skill": "library"
+				}
+			],
+			"requires": []
+		},
+		{
+			"clue_id": "clue_closure",
+			"name": "終わらせ方",
+			"flag_id": "f_clue_closure",
+			"required": true,
+			"paths": [
+				{
+					"scene": "s_room_kitchen",
+					"check": "s_room_kitchen_k1",
+					"skill": "spot+idea"
+				},
+				{
+					"scene": "s_phone_sister",
+					"check": "s_phone_sister_k1",
+					"skill": "psychology"
+				},
+				{
+					"scene": "s_room_living",
+					"check": "s_room_living_k2",
+					"skill": "idea",
+					"via": "item_techou"
+				}
+			],
+			"requires": [
+				"f_clue_routine",
+				"f_clue_promise"
+			]
+		}
+	],
+	"items": [
+		{
+			"item_id": "item_flashlight",
+			"name": "懐中電灯（汎用・開始所持）",
+			"category": "tool",
+			"start_owned": true,
+			"source": null,
+			"also_grants": []
+		},
+		{
+			"item_id": "item_bandage",
+			"name": "包帯（汎用・開始所持）",
+			"category": "consumable",
+			"start_owned": true,
+			"source": null,
+			"also_grants": []
+		},
+		{
+			"item_id": "item_key",
+			"name": "三〇五号室の合鍵",
+			"category": "key_item",
+			"start_owned": false,
+			"source": null,
+			"also_grants": []
+		},
+		{
+			"item_id": "item_techou",
+			"name": "深瀬の手帳",
+			"category": "document",
+			"start_owned": false,
+			"source": "s_room_living_k1",
+			"also_grants": [
+				"item_phone_number"
+			]
+		},
+		{
+			"item_id": "item_notebook_household",
+			"name": "家計簿・カレンダー",
+			"category": "document",
+			"start_owned": false,
+			"source": "s_room_living_k1",
+			"also_grants": []
+		},
+		{
+			"item_id": "item_phone_number",
+			"name": "千鶴の連絡先（メモ）",
+			"category": "document",
+			"start_owned": false,
+			"source": [
+				"s_neighbor_k1",
+				"item_techou"
+			],
+			"also_grants": []
+		}
+	],
+	"npcs": [
+		{
+			"npc_id": "npc_mori",
+			"name": "管理人・森 敬三（もり けいぞう）",
+			"role": "管理人",
+			"present": true,
+			"gives": [
+				"f_has_key"
+			],
+			"clue_paths": [
+				"clue_routine",
+				"clue_absence"
+			],
+			"unlocks": []
+		},
+		{
+			"npc_id": "npc_tachibana",
+			"name": "隣人・立花 綾乃（たちばな あやの）",
+			"role": "隣人(304)",
+			"present": true,
+			"gives": [
+				"f_neighbor_help"
+			],
+			"clue_paths": [
+				"clue_routine",
+				"clue_promise"
+			],
+			"unlocks": [
+				"s_phone_sister"
+			]
+		},
+		{
+			"npc_id": "npc_fukase",
+			"name": "深瀬 累（ふかせ るい）※不在・記録越しに現れる",
+			"role": "失踪者(不在・記録越し)",
+			"present": false,
+			"gives": [],
+			"clue_paths": [],
+			"unlocks": []
+		},
+		{
+			"npc_id": "npc_chizuru",
+			"name": "深瀬 千鶴（ふかせ ちづる）※電話のみ・任意",
+			"role": "姉(電話・任意)",
+			"present": true,
+			"gives": [],
+			"clue_paths": [
+				"clue_promise",
+				"clue_closure"
+			],
+			"unlocks": []
+		}
+	],
+	"locations": [
+		{
+			"location_id": "loc_entrance",
+			"name": "エントランスと郵便受け（対応シーン: s_entrance）",
+			"scene_ids": [
+				""
+			]
+		},
+		{
+			"location_id": "loc_manager",
+			"name": "管理人室（対応シーン: s_manager）",
+			"scene_ids": [
+				""
+			]
+		},
+		{
+			"location_id": "loc_hallway_3f",
+			"name": "三階廊下（隣室前）（対応シーン: s_hallway_3f, s_neighbor）",
+			"scene_ids": [
+				""
+			]
+		},
+		{
+			"location_id": "loc_room_living",
+			"name": "三〇五号室 居室（対応シーン: s_room_living）",
+			"scene_ids": [
+				""
+			]
+		},
+		{
+			"location_id": "loc_room_kitchen",
+			"name": "三〇五号室 台所・浴室（対応シーン: s_room_kitchen）",
+			"scene_ids": [
+				""
+			]
+		}
+	],
+	"enemies": [],
+	"endings": [
+		{
+			"ending_id": "e_release",
+			"name": "見送り",
+			"classification": "完全解決",
+			"body": "きみは薬缶を火から下ろし、スタンドに手を伸ばした。深瀬がきっと毎晩そうしたように、静かに、灯りを消す。\n「もう、行っていい」。声に出したのか、心で言ったのか。\n部屋が、ふっと軽くなる。畳まれかけの洗濯物。読みさしの文庫。それはただの、誰もいない部屋になった。\n窓の外が白み始める。みどり橋のことは、きみが姉に伝えよう。それくらいは、できる。",
+			"lost": false,
+			"priority": 1,
+			"titles": [
+				"灯を消す者"
+			],
+			"requirements": [
+				{
+					"type": "any",
+					"conditions": [
+						{
+							"type": "flag",
+							"key": "f_clue_closure",
+							"operator": "eq",
+							"value": true
+						},
+						{
+							"type": "all",
+							"conditions": [
+								{
+									"type": "flag",
+									"key": "f_clue_routine",
+									"operator": "eq",
+									"value": true
+								},
+								{
+									"type": "flag",
+									"key": "f_clue_promise",
+									"operator": "eq",
+									"value": true
+								}
+							]
+						}
+					]
+				}
+			],
+			"via_choice_id": "s_climax_c1",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_partial",
+			"name": "立ち去る",
+			"classification": "部分解決",
+			"body": "きみは何も終わらせなかった。ただ、頭を下げて、後ずさりに部屋を出た。\n扉を閉める間際、スタンドの光がわずかに揺れた。責めるでも、引き止めるでもなく。\n灯りは、まだ点いている。明日も、点くのだろう。",
+			"lost": false,
+			"priority": 2,
+			"titles": [],
+			"requirements": [
+				{
+					"type": "any",
+					"conditions": [
+						{
+							"type": "flag",
+							"key": "f_clue_routine",
+							"operator": "eq",
+							"value": true
+						},
+						{
+							"type": "flag",
+							"key": "f_clue_promise",
+							"operator": "eq",
+							"value": true
+						}
+					]
+				}
+			],
+			"via_choice_id": "s_climax_c2",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_survive",
+			"name": "片付けだけ",
+			"classification": "生還",
+			"body": "きみは段ボールを積み、鍵を返した。灯りのことは、管理会社の問題だと自分に言い聞かせる。\n依頼は果たした。それだけだ。振り返らずに、陽和荘を後にする。\n——ただ、しばらくは、夜に灯りのついた窓を見上げる癖がついた。",
+			"lost": false,
+			"priority": 3,
+			"titles": [],
+			"requirements": [
+				{
+					"type": "all",
+					"conditions": [
+						{
+							"type": "flag",
+							"key": "f_cleanup_done",
+							"operator": "eq",
+							"value": true
+						}
+					]
+				}
+			],
+			"via_choice_id": "s_climax_c3",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_flee",
+			"name": "逃亡",
+			"classification": "逃亡",
+			"body": "説明のつかないものに背を向けて、きみは階段を駆け下りた。\nエントランスの自動扉は、やっぱり半分しか開かない。身をよじって、夜の中へ。\n依頼も鍵も、放り出したまま。灯りは、まだそこにある。",
+			"lost": false,
+			"priority": 4,
+			"titles": [],
+			"requirements": [],
+			"via_choice_id": "s_climax_c4",
+			"on_reach_effects": [],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_linger",
+			"name": "留まりかけ",
+			"classification": "特殊",
+			"body": "立ち上がった拍子に、椅子が倒れる音でようやく現実に戻った。膝が笑っている。\n廊下に、小さな濡れた足跡が一列。追うように部屋を出て、外の空気を吸い込んだ。\n——それ以来、きみはときどき、今日を終える瞬間に妙な名残を感じる。「もう少し、ここにいても」と。",
+			"lost": false,
+			"priority": 5,
+			"titles": [
+				"名残"
+			],
+			"requirements": [
+				{
+					"type": "all",
+					"conditions": [
+						{
+							"type": "flag",
+							"key": "f_sync_once",
+							"operator": "eq",
+							"value": true
+						}
+					]
+				}
+			],
+			"via_choice_id": "s_sync_check_c1",
+			"on_reach_effects": [
+				{
+					"type": "damage_san",
+					"amount_expression": "1D3"
+				},
+				{
+					"type": "add_status",
+					"status_id": "echo_of_empty_room",
+					"scope": "investigator"
+				}
+			],
+			"rewards": []
+		},
+		{
+			"ending_id": "e_vanish",
+			"name": "消失",
+			"classification": "消失",
+			"body": "立たない、と決めた瞬間、迷いが消えた。明日は来ない。約束も、名前も、いらない。\n洗濯物を畳む手が、いつのまにか自分の手になっている。薬缶に火をかける。灯りを点ける。\nそれから毎晩、三〇五号室の窓には灯りがつく。近隣は言うだろう——あそこは、もう空室のはずだ、と。",
+			"lost": true,
+			"priority": 6,
+			"titles": [],
+			"requirements": [],
+			"via_choice_id": "s_sync_check_c2",
+			"on_reach_effects": [],
+			"rewards": []
+		}
+	],
+	"flavor_texts": [
+		{
+			"flavor_id": "source_markdown",
+			"body": "# flavor_texts — SCN_001 空室の灯\n\n> 場所・NPC・アイテム・怪異・エンディングの個別フレーバー。手触りを書く（機能説明にしない）。\n> 定型恐怖語を連発しない。五感を使う。同じ比喩を使い回さない。\n\n## 場所\n\n- **陽和荘 外観**: 夕闇に沈む四階建て。塗装は日灼けでまだら。三階の端だけ、窓が黄色くともる。誰かの帰りを待つ家のように。\n- **エントランス**: 半分しか開かない自動扉。消毒液と、古い雨の匂い。床は拭いたばかりのように濡れて見えるのに、乾いている。\n- **集合郵便受け**: 金属の小箱が整列する。三〇五の投入口だけ、あくびのように薄く開いて、中は妙に軽い。\n- **管理人室**: 煙草と湿った新聞。壁の検針表は几帳面に赤ペンで囲まれ、その一マスだけ、囲みが二重になっている。\n- **三階廊下**: 蛍光灯が一本、切れる寸前で瞬く。光が消えるたび、扉の並びが少しだけ遠ざかる気がする。\n- **三〇五号室 居室**: 生活が、途中で一時停止したような部屋。空気だけが、まだ温かい。\n- **三〇五号室 台所**: 常夜灯がステンレスを撫でる。薬缶は傾いだまま、湯気の記憶だけを残している。\n\n## NPC\n\n- **森（管理人）**: 湯呑みを両手で温める癖。三階の話になると、視線が天井へ逃げる。「私は何も見てない」——その言葉ほど、彼が見ていることを教えるものはない。\n- **立花 綾乃（隣人）**: ドアチェーン越しの、寝不足の目。壁の向こうの生活音を、二か月ぶん数えてきた人の声。\n- **深瀬 累（不在）**: 姿はない。読みさしの文庫の栞、几帳面な手帳の字、点いたままのスタンド。それらが、ここにいた人の輪郭をつくる。\n- **深瀬 千鶴（姉・電話）**: 掠れた声。「いつもそう。先延ばしにして」——弟を責める言葉が、そのまま自分への言葉になっている。\n\n## アイテム\n\n- **懐中電灯**: 手に馴染む重さ。三〇五号室では、灯りの明滅に合わせて光がまたたく。電池のせいではない、と手が知っている。\n- **合鍵**: 手の熱で、すぐぬるくなる真鍮。回すと、思ったより軽く扉が開く。まるで、内側から迎えられるように。\n- **深瀬の手帳**: 角の擦り切れた黒い手帳。最終ページの一行のあとは、白紙。その白紙のふちが、何度もめくられたように毛羽立っている。\n- **家計簿・カレンダー**: 同じ時刻に、同じ言葉。「帰宅」「風呂」「明日の支度」。日付だけが、二か月前で止まっている。\n- **包帯**: 巻くと、指先の震えが少し収まる。誰かの帰りを、手当てするみたいに。\n\n## 怪異「留（とどまり）」\n\n- **概要フレーバー**: 姿はない。あるのは、終わらない一日だけ。灯りが点く。湯が沸く。洗濯物が畳まれる。ただ、それをする人がいない。\n- **図鑑用（見送った場合）**: きみが灯りを消したとき、それは抵抗しなかった。終わりたかったのかもしれない。ずっと。\n- **図鑑用（なった場合）**: それは増えていく。誰かが見届けそこねるたび、終われない一日がひとつ、生まれる。\n\n## 永続状態\n\n- **空室の残響（echo_of_empty_room）**: 一日を閉じようとするたび、指先にわずかな引っかかりが残る。もう少し、ここにいても——という囁きが、電気を消す手をほんの一瞬だけ止める。害はない。ただ、無人の部屋の前を通ると、なぜか足が遅くなる。\n\n## メタモチーフ（薄く）\n\n- **足跡（paw_prints）**: 犬でも人でもない、爪の跡が四つ。濡れているのに、水源がない。三〇五の扉の前で、ふつりと消える。\n- **約束（lost_future）**: 「みどり橋 十時」。行けなかった約束。果たされなかった明日は、どこへ行くのだろう。\n\n## エンディング（余韻の一言）\n\n- **e_release**: 誰もいない部屋が、ようやく誰もいない部屋になった。\n- **e_partial**: 灯りは、まだ点いている。明日も、点くのだろう。\n- **e_survive**: 依頼は果たした。それだけだ。\n- **e_flee**: 放り出したまま。灯りは、まだそこにある。\n- **e_linger**: 今日を終える瞬間に、ときどき、名残がよぎる。\n- **e_vanish**: あそこは、もう空室のはずだ——と、近隣は言う。\n"
+		}
+	],
+	"source_notes": [
+		"# source_notes — SCN_001 空室の灯（原典・権利・オリジナル）\n\n> 原典要素の使用と、オリジナル部分を明記。権利ルールは [[../../00_共通仕様/原典・権利管理ガイド.md]]。\n\n## 1. 原典要素の使用\n\n- **本シナリオは、ラヴクラフト原典の固有名（神格・地名・古文書・夢の国）を一切使用しない。**\n  - 純オリジナルの現代日本怪事件として構成。\n  - よって [[../../04_共通データ/怪異出典管理.md]] への新規登録は不要（使用要素ゼロ）。\n\n- **世界観レベルの主題** のみ、原典の精神（コズミシズム／認識の限界／終わらない反復）を土台にする。\n  - これは特定作品の文章・設定の借用ではなく、本作全体の設計思想（[[../../00_共通仕様/世界観.md]]）に由来。\n  - 引用・翻訳の転載は無し。\n\n## 2. 後付け設定の非混入\n\n- ダーレス以降の善悪二元論・元素分類・後発の神/魔道書は不使用。\n- 既存TRPGの数値表・呪文・モンスター分類・シナリオ展開・固有NPCの流用なし。\n- SAN・技能・成長などのルールは本作独自の暫定定義（[[../../00_共通仕様/ゲームルール.md]]）を参照。\n\n## 3. オリジナル部分（本シナリオ固有の創作）\n\n- 怪異「留（とどまり）」＝「終わらなかった生活が反復する」現象。本作オリジナル呼称・設定。\n- 舞台「陽和荘」三〇五号室、NPC（森・立花・深瀬累・深瀬千鶴）、事件・約束・台詞、すべてオリジナル。\n- モチーフ配置（`paw_prints` / `lost_future`）は本作メタプロット由来（[[../../04_共通データ/ノクス伏線管理.md]]）。ノクス／ヨグ＝ソトースは本文で非開示。\n\n## 4. 引用の有無\n\n- 英語原文の引用: **なし**。\n- 既存邦訳の転載: **なし**。\n- 実在の地名・路線・病院・人物を想起させる固有名: **不使用**（架空で統一）。\n\n## 5. 既存作品との非類似\n\n- “アパートの幽霊”“事故物件”類型に寄せない。恐怖の核を「霊」ではなく\n  「終われずに反復する生活（回収され損ねた一日）」に置くことで差別化。\n- 既存の有名クトゥルフ神話TRPGシナリオの展開・NPC・ギミックを参照していない。\n\n## 6. メタプロット伏線の記録\n\n- 使用モチーフ: `paw_prints`（三階廊下・一度）、`lost_future`（果たされなかった約束）。\n- 濃度: 薄（気づかなくても進行可・後から意味づけ可能）。\n- [[../../04_共通データ/ノクス伏線管理.md]] の配置台帳へ登録すること（→ 登録済みにする）。\n"
+	],
+	"metadata": {
+		"category": "初心者向け現代怪事件",
+		"setting": {
+			"place": "現代日本・地方都市の賃貸マンション「陽和荘」三〇五号室",
+			"era": "2020s",
+			"span": "一夜が中心"
+		},
+		"format": "location_investigation",
+		"themes": [
+			"不在なのに続く生活",
+			"灯りと気配",
+			"終わらなかった日常",
+			"認識のずれ"
+		],
+		"no_monster_combat": true,
+		"survivable_without_full_resolution": true,
+		"nox_motifs": [
+			{
+				"id": "paw_prints",
+				"density": "薄",
+				"placement": "s_hallway_3f 足跡・s_neighbor 証言・e_linger 余韻"
+			},
+			{
+				"id": "lost_future",
+				"density": "薄",
+				"placement": "clue_promise「みどり橋 十時」"
+			}
+		],
+		"rights_notes": "原典固有名の使用なし・引用なし・既存訳/既存シナリオ流用なし。詳細は source_notes.md。",
+		"open_questions": [
+			"e_linger後遺 echo_of_empty_room を参照する後続シナリオの具体設計（SCN_002以降で確定）"
+		],
+		"resolved_in_source": [
+			"SANチェック値の確定（小異常0/1・明確な超常1/1D3・自己揺らぎ1/1D4・e_vanish直前1D3/1D6）",
+			"台所の軽傷=HP-1固定（非ランダム・非重傷化）",
+			"e_linger後遺=SAN-1D3＋永続状態 echo_of_empty_room（数値ペナルティなし）",
+			"合鍵の正式化（skill_any会話取得＋鍵開け/立花協力の代替＋安全入室条件）",
+			"OR技能判定を skill_any/player_select で正式化",
+			"choice_id/check_id をJSONへ正式埋め込み",
+			"s_phone_sister復帰を return_to_previous_scene 化（prev文字列依存を除去）"
+		],
+		"voluntary_exit_request": {
+			"status": "deferred",
+			"reason": "canonical schema(1.0)に任意退去用の正式フィールドが未定義。独自表現を追加しない方針のため保留。SCN_001は既存エンディング構造(e_flee/e_surviveはs_climax経由)を維持。",
+			"requested_semantics": [
+				"allow_voluntary_exit",
+				"exit_ending_id"
+			],
+			"action": "Codexがcanonicalフィールドを定義した時点で反映（スキーマ修正要求ベース）"
+		},
+		"source_manifest": [
+			{
+				"file": "characters.md",
+				"sha256": "0bc6b834388a924d0bbe05aac69176c0732815fb9012d2f3e5e2efd680b1f155"
+			},
+			{
+				"file": "clues.md",
+				"sha256": "e764481f64c3b33904cd23f72cccd9888ab55542d1abf9c233b6c4e7cfb67463"
+			},
+			{
+				"file": "endings.md",
+				"sha256": "d564822513c9916c4fc6388bf366903e8775e3d144e560ba2392e73882f79bc5"
+			},
+			{
+				"file": "flavor_texts.md",
+				"sha256": "f3965212621eb4c9d23ab9be91d1b6fa4650be89b1d2697cbf7a6c7da307b533"
+			},
+			{
+				"file": "integration_manifest.md",
+				"sha256": "fed5265310779728629b5f1794de06e4292fc006875c94fa1d1c8c80a9c3a377"
+			},
+			{
+				"file": "items.md",
+				"sha256": "a2bcd3827adde3eb323de9c2ee40fe8aa84a97f1e25a0fc429405f44bf885812"
+			},
+			{
+				"file": "locations.md",
+				"sha256": "2dc336496cfefd647cad48eef7c7102a30d00f9aa543c0c077b034889f2d2c64"
+			},
+			{
+				"file": "overview.md",
+				"sha256": "de8333b682df9df825afe8fa97f840a36be8d53552772b1ce25ec5c675f084e6"
+			},
+			{
+				"file": "README.md",
+				"sha256": "4610894160eade6686a5a56ee934112d162cd07aecb10848b772c788db3e908e"
+			},
+			{
+				"file": "scenario.json",
+				"sha256": "dc7cd440cec08c509018e4311b455e3eb6b19da5afa14aefc2d3ca2c1f5fda40"
+			},
+			{
+				"file": "scenes.md",
+				"sha256": "00e1a3e9f18ed093b06fdba5f616fec1972abca5c926e9fcef8abdc95f0c0b26"
+			},
+			{
+				"file": "source_notes.md",
+				"sha256": "e8822c7fd794a7df4450847a479a3a8dfb956d5887578fbd4091e68ea73cd795"
+			},
+			{
+				"file": "truth.md",
+				"sha256": "c09b82b78b51d7a50f155995b1d20c1f10c712c74649cd4b728fed5973283e75"
+			},
+			{
+				"file": "validation.md",
+				"sha256": "751622c9844e66d3b8400584b64e481f9f5996edd6bbc725baaa59831508beee"
+			}
+		],
+		"ignored_legacy_requirements": []
+	}
+}

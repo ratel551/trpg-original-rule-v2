@@ -1,0 +1,56 @@
+{
+  "generator": "SongForge MCP 0.5.0 / ACE-Step 1.5",
+  "output_format": "wav",
+  "duration_seconds": 64,
+  "inference_steps": 32,
+  "tracks": {
+    "nox_office": {
+      "title": "The First Record",
+      "bpm": 58,
+      "key": "D minor",
+      "caption": "instrumental game background music, quiet cosmic horror in an old underground investigation office, felt piano, bass clarinet, warm cello harmonics, a barely audible clock-like pulse, dusty intimate room, restrained low dynamics, sparse arrangement, mysterious but safe enough to return to, dialogue-friendly, seamless ambient development, no vocals, no choir, no jump scares, no trailer hits"
+    },
+    "apartment": {
+      "title": "The Empty Room",
+      "bpm": 54,
+      "key": "A minor",
+      "caption": "instrumental psychological horror game background music, a contemporary apartment corridor at night, prepared piano, soft room-tone drones, faint bowed metal, distant plumbing resonance, domestic familiarity becoming subtly wrong, very sparse, low dynamics, slow unease, dialogue-friendly, no vocals, no choir, no jump scares, no trailer percussion"
+    },
+    "mansion": {
+      "title": "Inherited Silence",
+      "bpm": 62,
+      "key": "C minor",
+      "caption": "instrumental gothic investigation game background music, old manor and inherited memories, antique upright piano, viola and muted cello, a subtle incomplete waltz pulse, faded elegance, restrained dread, fragile human warmth under cold architecture, sparse chamber arrangement, dialogue-friendly, no vocals, no choir, no bombast"
+    },
+    "index_room": {
+      "title": "Catalogue Without End",
+      "bpm": 48,
+      "key": "F-sharp minor",
+      "caption": "instrumental cosmic horror game background music, impossible archive extending beyond space, glass harmonics, contrabass drones, distant prepared piano, slow irregular pulse, cold air and endless shelves, intellectual terror rather than action, sparse dissonance, very restrained, dialogue-friendly, no vocals, no choir, no jump scares"
+    },
+    "coast": {
+      "title": "Harbor Before the Bell",
+      "bpm": 64,
+      "key": "E minor",
+      "caption": "instrumental mystery horror game background music, quiet Japanese fishing village before an unnatural calm, low strings, dry wooden percussion, distant weathered bell motif, sea wind suggested by soft breathy texture, melancholy human warmth and unease, sparse acoustic palette, dialogue-friendly, no vocals, no choir, no cinematic bombast"
+    },
+    "coast_tension": {
+      "title": "The Bell Below",
+      "bpm": 76,
+      "key": "E minor",
+      "caption": "instrumental cosmic horror tension music for a fishing village, continuation of a distant weathered bell motif, muted low drum pulse, bowed metal, low strings, rising pressure beneath a silent sea, controlled suspense without action-trailer cliches, layered but dialogue-friendly, no vocals, no choir, no huge impacts"
+    },
+    "still_sea": {
+      "title": "Sea Without Sound",
+      "bpm": 42,
+      "key": "B minor",
+      "caption": "instrumental deep-time cosmic horror ambience, an impossibly still sea where sound and time overlap, sub-bass drones, sparse bell partials, glassy harmonics, suspended unresolved harmony, almost no rhythm, vast indifferent space, quiet awe and dread, dialogue-friendly, no vocals, no choir, no jump scares"
+    },
+    "still_sea_combat": {
+      "title": "What Failed to Cross",
+      "bpm": 112,
+      "key": "B minor",
+      "caption": "instrumental cosmic horror boss battle music, restrained seven-beat pulse, deep drums, urgent low strings, distorted weathered bell motif, fragile heroic resolve against an incomprehensible crossing entity, tense and propulsive but not triumphant, human courage inside cosmic terror, dialogue-friendly mix, no vocals, no choir, no trailer braams"
+    }
+  }
+}

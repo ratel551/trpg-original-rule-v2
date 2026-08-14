@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.trpg/schema/scenario-v1.json",
+  "title": "TRPG Canonical Scenario Schema v1",
+  "description": "Frozen canonical runtime format. Version 1.0.",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "schema_version",
+    "scenario_version",
+    "title",
+    "summary",
+    "difficulty",
+    "danger_level",
+    "estimated_minutes",
+    "initial_scene_id",
+    "scenes",
+    "checks",
+    "statuses",
+    "endings"
+  ],
+  "properties": {
+    "scenario_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+    "schema_version": {"const": "1.0"},
+    "source_schema_version": {"type": "string", "default": ""},
+    "source_parent_schema_version": {"type": "string", "default": ""},
+    "scenario_version": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "title_kana": {"type": "string", "default": ""},
+    "summary": {"type": "string"},
+    "difficulty": {"type": "string"},
+    "danger_level": {"type": "string"},
+    "estimated_minutes": {"type": "integer", "minimum": 1},
+    "estimated_minutes_min": {"type": "integer", "minimum": 1},
+    "estimated_minutes_max": {"type": "integer", "minimum": 1},
+    "initial_scene_id": {"$ref": "#/$defs/sceneId"},
+    "development_only": {"type": "boolean", "default": false},
+    "ending_visibility": {
+      "type": "string",
+      "enum": ["discovered_only", "all"],
+      "default": "discovered_only"
+    },
+    "recommended_skills": {
+      "type": "array",
+      "items": {"type": "string"},
+      "default": []
+    },
+    "recommended_items": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/itemId"},
+      "default": []
+    },
+    "attempt_rules": {
+      "type": "object",
+      "required": ["once_per_investigator"],
+      "properties": {
+        "once_per_investigator": {"type": "boolean", "default": true}
+      },
+      "additionalProperties": false
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/scene"}
+    },
+    "choices": {"type": "array", "default": []},
+    "checks": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/check"}
+    },
+    "conditions": {"type": "array", "default": []},
+    "effects": {"type": "array", "default": []},
+    "statuses": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/status"}
+    },
+    "flags": {"type": "array", "default": []},
+    "clues": {"type": "array", "default": []},
+    "items": {"type": "array", "default": []},
+    "npcs": {"type": "array", "default": []},
+    "locations": {"type": "array", "default": []},
+    "enemies": {"type": "array", "default": []},
+    "flavor_texts": {"type": "array", "default": []},
+    "source_notes": {"type": "array", "default": []},
+    "endings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/ending"}
+    },
+    "metadata": {"type": "object", "default": {}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sceneId": {
+      "type": "string",
+      "pattern": "^s_[a-z0-9_]+$"
+    },
+    "choiceId": {
+      "type": "string",
+      "pattern": "^(s_[a-z0-9_]+_c[0-9]+|action_s_[a-z0-9_]+_(k[0-9]+|san)(_o[0-9]+)?|s_[a-z0-9_]+_exit)$"
+    },
+    "checkId": {
+      "type": "string",
+      "pattern": "^s_[a-z0-9_]+_(k[0-9]+|san)$"
+    },
+    "endingId": {
+      "type": "string",
+      "pattern": "^e_[a-z0-9_]+$"
+    },
+    "itemId": {
+      "type": "string",
+      "pattern": "^item_[a-z0-9_]+$"
+    },
+    "statusId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "condition": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any",
+            "not",
+            "flag",
+            "has_clue",
+            "has_item",
+            "has_status",
+            "skill",
+            "stat",
+            "resource",
+            "elapsed_time",
+            "previous_choice",
+            "attempt_state"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/condition"}
+        },
+        "condition": {"$ref": "#/$defs/condition"},
+        "key": {"type": "string"},
+        "operator": {
+          "type": "string",
+          "enum": ["eq", "ne", "gt", "gte", "lt", "lte"],
+          "default": "eq"
+        },
+        "value": {},
+        "clue_id": {"type": "string", "pattern": "^clue_[a-z0-9_]+$"},
+        "item_id": {"$ref": "#/$defs/itemId"},
+        "status_id": {"$ref": "#/$defs/statusId"},
+        "scope": {
+          "type": "string",
+          "enum": ["session", "investigator"],
+          "default": "session"
+        }
+      },
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "set_flag",
+            "clear_flag",
+            "increment_flag",
+            "add_clue",
+            "remove_clue",
+            "add_item",
+            "remove_item",
+            "damage_hp",
+            "heal_hp",
+            "damage_san",
+            "restore_san",
+            "spend_mp",
+            "restore_mp",
+            "advance_time",
+            "move_scene",
+            "trigger_ending",
+            "mark_growth",
+            "add_nox_affinity",
+            "add_status",
+            "remove_status"
+          ]
+        },
+        "key": {"type": "string"},
+        "value": {},
+        "amount": {"type": "integer"},
+        "amount_expression": {
+          "oneOf": [
+            {"type": "integer", "minimum": 0},
+            {"type": "string", "pattern": "^[0-9]+([dD][0-9]+([+-][0-9]+)?)?$"}
+          ]
+        },
+        "scene_id": {"$ref": "#/$defs/sceneId"},
+        "ending_id": {"$ref": "#/$defs/endingId"},
+        "item_id": {"$ref": "#/$defs/itemId"},
+        "clue_id": {"type": "string", "pattern": "^clue_[a-z0-9_]+$"},
+        "status_id": {"$ref": "#/$defs/statusId"},
+        "skill": {"type": "string"},
+        "scope": {
+          "type": "string",
+          "enum": ["session", "investigator"],
+          "default": "session"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/condition"},
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "branch": {
+      "type": "object",
+      "required": ["effects"],
+      "properties": {
+        "text": {"type": "string", "default": ""},
+        "effects": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/effect"}
+        },
+        "next_scene_id": {"$ref": "#/$defs/sceneId"},
+        "ending_id": {"$ref": "#/$defs/endingId"}
+      },
+      "additionalProperties": false
+    },
+    "choice": {
+      "type": "object",
+      "required": [
+        "choice_id",
+        "label",
+        "visible_conditions",
+        "enabled_conditions",
+        "disabled_reason",
+        "required_check",
+        "immediate_effects",
+        "result_branches"
+      ],
+      "properties": {
+        "choice_id": {"$ref": "#/$defs/choiceId"},
+        "label": {"type": "string", "minLength": 1},
+        "visible_conditions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/condition"}
+        },
+        "enabled_conditions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/condition"}
+        },
+        "safe_entry_conditions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/condition"}
+        },
+        "disabled_reason": {"type": "string"},
+        "required_check": {"type": "string"},
+        "pre_check_ids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/checkId"},
+          "default": []
+        },
+        "check_skill_option": {"type": "string"},
+        "return_to_previous_scene": {"type": "boolean", "default": false},
+        "immediate_effects": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/effect"}
+        },
+        "result_branches": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/branch"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "scene_id",
+        "body",
+        "visible_conditions",
+        "enter_effects",
+        "enter_check_id",
+        "choices",
+        "terminal_ending_id",
+        "revisit_policy",
+        "allow_voluntary_exit",
+        "exit_ending_id"
+      ],
+      "properties": {
+        "scene_id": {"$ref": "#/$defs/sceneId"},
+        "body": {"type": "string", "minLength": 1},
+        "background_id": {"type": "string", "default": ""},
+        "character_portrait_id": {"type": "string", "default": ""},
+        "visible_conditions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/condition"}
+        },
+        "enter_effects": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/effect"}
+        },
+        "enter_check_id": {"type": "string"},
+        "choices": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/choice"}
+        },
+        "terminal_ending_id": {"type": "string"},
+        "revisit_policy": {
+          "type": "string",
+          "enum": ["once", "always"],
+          "default": "once"
+        },
+        "allow_voluntary_exit": {"type": "boolean", "default": false},
+        "exit_ending_id": {"type": "string", "default": ""},
+        "voluntary_exit_label": {"type": "string", "default": "退去する"}
+      },
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "check_id",
+        "type",
+        "target_skill",
+        "selection_mode",
+        "growth_eligible",
+        "result_branches"
+      ],
+      "properties": {
+        "check_id": {"$ref": "#/$defs/checkId"},
+        "type": {
+          "type": "string",
+          "enum": [
+            "skill",
+            "skill_any",
+            "characteristic",
+            "skill_or_characteristic",
+            "san",
+            "action",
+            "hazard"
+          ]
+        },
+        "target_skill": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "selection_mode": {
+          "type": "string",
+          "enum": ["automatic", "player_select"],
+          "default": "automatic"
+        },
+        "growth_eligible": {"type": "boolean", "default": true},
+        "success_loss": {
+          "oneOf": [{"type": "integer"}, {"type": "string"}],
+          "default": 0
+        },
+        "failure_loss": {
+          "oneOf": [{"type": "integer"}, {"type": "string"}],
+          "default": 0
+        },
+        "result_branches": {
+          "type": "object",
+          "required": ["critical", "special", "success", "failure", "fumble"],
+          "properties": {
+            "critical": {"$ref": "#/$defs/branch"},
+            "special": {"$ref": "#/$defs/branch"},
+            "success": {"$ref": "#/$defs/branch"},
+            "failure": {"$ref": "#/$defs/branch"},
+            "fumble": {"$ref": "#/$defs/branch"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "object",
+      "required": [
+        "status_id",
+        "display_name",
+        "persistence",
+        "scope",
+        "numeric_penalty",
+        "lost_on_investigator_lost",
+        "usage"
+      ],
+      "properties": {
+        "status_id": {"$ref": "#/$defs/statusId"},
+        "display_name": {"type": "string", "minLength": 1},
+        "persistence": {
+          "type": "string",
+          "enum": ["temporary", "persistent"]
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["session", "investigator"]
+        },
+        "numeric_penalty": {"type": "boolean", "default": false},
+        "lost_on_investigator_lost": {"type": "boolean", "default": false},
+        "usage": {"type": "string", "default": ""}
+      },
+      "additionalProperties": false
+    },
+    "ending": {
+      "type": "object",
+      "required": [
+        "ending_id",
+        "name",
+        "classification",
+        "body",
+        "lost",
+        "priority",
+        "titles",
+        "requirements",
+        "via_choice_id",
+        "on_reach_effects",
+        "rewards"
+      ],
+      "properties": {
+        "ending_id": {"$ref": "#/$defs/endingId"},
+        "name": {"type": "string", "minLength": 1},
+        "classification": {"type": "string"},
+        "body": {"type": "string", "minLength": 1},
+        "lost": {"type": "boolean"},
+        "priority": {"type": "integer", "minimum": 1},
+        "titles": {"type": "array", "items": {"type": "string"}},
+        "requirements": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/condition"}
+        },
+        "via_choice_id": {"type": "string"},
+        "on_reach_effects": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/effect"}
+        },
+        "rewards": {"type": "array"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+	"scenario_id": "DEV_TEST_001",
+	"schema_version": "1",
+	"title": "【開発用】閉ざされた観測室",
+	"summary": "分岐、判定、状態変化、複数エンディングを確認する技術検証専用データです。",
+	"difficulty": "開発用",
+	"danger_level": "可変",
+	"estimated_minutes": 5,
+	"initial_scene_id": "entrance",
+	"development_only": true,
+	"recommended_skills": ["目星"],
+	"recommended_items": [],
+	"attempt_rules": {"once_per_investigator": true},
+	"flags": [{"flag_id": "panel_found"}],
+	"clues": [{"clue_id": "observation_note", "name": "観測記録"}],
+	"items": [{"item_id": "test_lamp", "name": "検証用ランプ"}],
+	"enemies": [{"enemy_id": "test_shadow", "name": "検証用の影"}],
+	"flavor_texts": [],
+	"source_notes": ["技術検証専用。正式シナリオではありません。"],
+	"checks": [
+		{
+			"check_id": "find_panel",
+			"type": "skill",
+			"target_skill": "目星",
+			"growth_eligible": true,
+			"result_branches": {
+				"critical": {
+					"text": "隠し区画を即座に発見した。",
+					"effects": [
+						{"type": "set_flag", "key": "panel_found", "value": true},
+						{"type": "add_clue", "clue_id": "observation_note"},
+						{"type": "add_item", "item_id": "test_lamp"},
+						{"type": "damage_san", "amount": 1}
+					],
+					"next_scene_id": "panel"
+				},
+				"special": {
+					"text": "隠し区画と記録を発見した。",
+					"effects": [
+						{"type": "set_flag", "key": "panel_found", "value": true},
+						{"type": "add_clue", "clue_id": "observation_note"},
+						{"type": "add_item", "item_id": "test_lamp"},
+						{"type": "damage_san", "amount": 1}
+					],
+					"next_scene_id": "panel"
+				},
+				"success": {
+					"text": "壁面の継ぎ目を見つけた。",
+					"effects": [
+						{"type": "set_flag", "key": "panel_found", "value": true},
+						{"type": "add_clue", "clue_id": "observation_note"},
+						{"type": "add_item", "item_id": "test_lamp"},
+						{"type": "damage_san", "amount": 1}
+					],
+					"next_scene_id": "panel"
+				},
+				"failure": {
+					"text": "暗闇の影に傷つけられた。",
+					"effects": [
+						{"type": "damage_hp", "amount": 2},
+						{"type": "damage_san", "amount": 4}
+					],
+					"next_scene_id": "darkness"
+				},
+				"fumble": {
+					"text": "暗闇に呑まれた。",
+					"effects": [{"type": "damage_hp", "amount": 99}],
+					"ending_id": "lost"
+				}
+			}
+		}
+	],
+	"conditions": [],
+	"effects": [],
+	"scenes": [
+		{
+			"scene_id": "entrance",
+			"body": "開発用観測室の扉が閉じた。壁面を調べれば、判定処理と分岐を確認できる。",
+			"background_id": "",
+			"character_portrait_id": "",
+			"visible_conditions": [],
+			"enter_effects": [{"type": "advance_time", "amount": 5}],
+			"choices": [
+				{
+					"choice_id": "inspect_wall",
+					"label": "壁面を調べる",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "find_panel",
+					"immediate_effects": [],
+					"result_branches": {}
+				},
+				{
+					"choice_id": "leave_now",
+					"label": "調査を中断して退出する",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {
+						"default": {"ending_id": "escape", "effects": []}
+					}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once"
+		},
+		{
+			"scene_id": "darkness",
+			"body": "非常灯だけが残る。検証用ランプを回収して奥へ進むか、ここで退くことができる。",
+			"visible_conditions": [],
+			"enter_effects": [{"type": "advance_time", "amount": 10}],
+			"choices": [
+				{
+					"choice_id": "take_lamp",
+					"label": "ランプを回収して進む",
+					"visible_conditions": [],
+					"enabled_conditions": [{"type": "resource", "key": "HP", "operator": "gt", "value": 0}],
+					"disabled_reason": "行動できない。",
+					"required_check": "",
+					"immediate_effects": [{"type": "add_item", "item_id": "test_lamp"}],
+					"result_branches": {"default": {"next_scene_id": "panel", "effects": []}}
+				},
+				{
+					"choice_id": "retreat",
+					"label": "退出する",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {"default": {"ending_id": "escape", "effects": []}}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once"
+		},
+		{
+			"scene_id": "panel",
+			"body": "観測盤が脈動している。ランプと魔力を使えば停止できる。手掛かりを得た場合だけ記録を解読できる。",
+			"visible_conditions": [],
+			"enter_effects": [{"type": "advance_time", "amount": 15}],
+			"choices": [
+				{
+					"choice_id": "seal_panel",
+					"label": "ランプを消費し、魔力で観測盤を停止する",
+					"visible_conditions": [{"type": "has_item", "item_id": "test_lamp"}],
+					"enabled_conditions": [{"type": "resource", "key": "MP", "operator": "gte", "value": 2}],
+					"disabled_reason": "MPが不足している。",
+					"required_check": "",
+					"immediate_effects": [
+						{"type": "remove_item", "item_id": "test_lamp"},
+						{"type": "spend_mp", "amount": 2},
+						{"type": "add_nox_affinity", "amount": 1}
+					],
+					"result_branches": {"default": {"ending_id": "sealed", "effects": []}}
+				},
+				{
+					"choice_id": "read_note",
+					"label": "観測記録を解読する",
+					"visible_conditions": [{"type": "has_clue", "clue_id": "observation_note"}],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"immediate_effects": [{"type": "damage_san", "amount": 2}],
+					"result_branches": {"default": {"ending_id": "truth", "effects": []}}
+				},
+				{
+					"choice_id": "leave_panel",
+					"label": "これ以上触れずに退出する",
+					"visible_conditions": [],
+					"enabled_conditions": [],
+					"disabled_reason": "",
+					"required_check": "",
+					"immediate_effects": [],
+					"result_branches": {"default": {"ending_id": "escape", "effects": []}}
+				}
+			],
+			"terminal_ending_id": "",
+			"revisit_policy": "once"
+		}
+	],
+	"choices": [],
+	"endings": [
+		{
+			"ending_id": "sealed",
+			"name": "封鎖完了",
+			"classification": "生還",
+			"body": "観測盤は停止した。状態変更とアイテム消費の検証完了。",
+			"lost": false,
+			"rewards": []
+		},
+		{
+			"ending_id": "truth",
+			"name": "観測記録",
+			"classification": "生還",
+			"body": "記録の解読に成功した。手掛かり条件とSAN減少の検証完了。",
+			"lost": false,
+			"rewards": []
+		},
+		{
+			"ending_id": "escape",
+			"name": "撤退",
+			"classification": "逃亡",
+			"body": "観測室から退出した。挑戦済み処理の検証完了。",
+			"lost": false,
+			"rewards": []
+		},
+		{
+			"ending_id": "lost",
+			"name": "暗闇への消失",
+			"classification": "ロスト",
+			"body": "探索者は戻らなかった。不可逆ロスト処理の検証完了。",
+			"lost": true,
+			"rewards": []
+		}
+	]
+}

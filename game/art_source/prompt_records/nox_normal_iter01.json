@@ -1,0 +1,28 @@
+{
+  "asset_id": "nox_normal",
+  "iteration": 1,
+  "tool": "rembg 2.0.76 and Pillow 12.2.0",
+  "model": "isnet-general-use",
+  "generated_at": "2026-08-15T00:00:00+09:00",
+  "prompt": "No generative prompt was used in this production pass. The user-approved Nox normal illustration was identity-locked and its baked backdrop was removed.",
+  "negative_prompt": "No repainting, no facial change, no body-proportion change, no costume change, no added text.",
+  "seed": null,
+  "reference_assets": [
+    "art_source/characters/nox/legacy_candidates/nox_normal_background_candidate.png"
+  ],
+  "source_output": "art_source/characters/nox/masters/nox_normal.png",
+  "post_process": [
+    "ISNet backdrop isolation",
+    "transparent 1024x1536 canvas normalization",
+    "Lanczos fit without identity repainting",
+    "alpha values 250-255 normalized to fully opaque"
+  ],
+  "rights": {
+    "source": "internal_derived",
+    "license": "project_owned"
+  },
+  "qc": {
+    "decision": "approved",
+    "notes": "Identity matches the user-selected normal Nox. Transparent runtime export contains no baked UI or text. Fine magical wisps remain intentionally attached to the character silhouette; opaque fur and props reach alpha 255."
+  }
+}

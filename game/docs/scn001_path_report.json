@@ -1,0 +1,108 @@
+{
+  "scenario_id": "SCN_001",
+  "states_explored": 100000,
+  "max_depth": 48,
+  "reachable_scenes": [
+    "s_climax",
+    "s_entrance",
+    "s_hallway_3f",
+    "s_intro",
+    "s_manager",
+    "s_neighbor",
+    "s_phone_sister",
+    "s_room_kitchen",
+    "s_room_living",
+    "s_sync_check"
+  ],
+  "unreachable_scenes": [],
+  "unreferenced_scenes": [],
+  "reachable_endings": [
+    "e_flee",
+    "e_linger",
+    "e_partial",
+    "e_release",
+    "e_survive",
+    "e_vanish"
+  ],
+  "unreachable_endings": [],
+  "ending_routes": {
+    "e_flee": [
+      "s_intro_c1",
+      "s_entrance_c2",
+      "action_s_hallway_3f_k3",
+      "s_hallway_3f_c2",
+      "s_room_living_c3",
+      "s_climax_c4"
+    ],
+    "e_partial": [
+      "s_intro_c1",
+      "action_s_entrance_k1",
+      "s_entrance_c2",
+      "action_s_hallway_3f_k3",
+      "s_hallway_3f_c2",
+      "s_room_living_c3",
+      "s_climax_c2"
+    ],
+    "e_release": [
+      "s_intro_c1",
+      "s_entrance_c2",
+      "action_s_hallway_3f_k3",
+      "s_hallway_3f_c2",
+      "action_s_room_living_k1",
+      "s_room_living_c3",
+      "s_climax_c1"
+    ],
+    "e_survive": [
+      "s_intro_c1",
+      "s_entrance_c2",
+      "action_s_hallway_3f_k3",
+      "s_hallway_3f_c2",
+      "action_s_room_living_k3",
+      "s_room_living_c3",
+      "s_climax_c3"
+    ],
+    "e_linger": [
+      "s_intro_c1",
+      "s_entrance_c2",
+      "action_s_hallway_3f_k3",
+      "s_hallway_3f_c2",
+      "s_room_living_c3",
+      "s_climax_c5",
+      "action_s_sync_check_k1_o1"
+    ],
+    "e_vanish": [
+      "s_intro_c1",
+      "s_entrance_c2",
+      "action_s_hallway_3f_k3",
+      "s_hallway_3f_c2",
+      "s_room_living_c3",
+      "s_climax_c5",
+      "action_s_sync_check_k1_o1",
+      "s_sync_check_c2"
+    ]
+  },
+  "dead_end_scenes": [],
+  "never_visible_choices": [
+    "action_s_room_kitchen_k2"
+  ],
+  "never_enabled_choices": [
+    "action_s_room_kitchen_k2"
+  ],
+  "conditional_always_true_choices": [],
+  "duplicate_effects": [],
+  "missing_flag_references": [],
+  "missing_clue_references": [],
+  "missing_item_references": [],
+  "missing_ending_references": [],
+  "unavoidable_loop_scenes": [],
+  "required_clue_path_counts": {
+    "clue_routine": 4,
+    "clue_promise": 3,
+    "clue_absence": 3,
+    "clue_closure": 3
+  },
+  "loop_state_revisits": 255723,
+  "depth_truncated_states": 0,
+  "state_limit_reached": true,
+  "validation_errors": []
+}

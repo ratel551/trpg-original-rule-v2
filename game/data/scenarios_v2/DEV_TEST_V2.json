@@ -1,0 +1,223 @@
+{
+  "schema_version": "2.0",
+  "schema_major": 2,
+  "ruleset_id": "original_rule_system_v1",
+  "scenario_id": "DEV_TEST_V2",
+  "scenario_version": "0.1.0",
+  "title": "Original Runtime Development Test",
+  "summary": "固定RNGでOriginal Scenario Runtimeの全責務を検証する開発専用シナリオ。",
+  "development_only": true,
+  "initial_scene_id": "scene_start",
+  "statuses": [
+    {"status_id": "status_test_mark", "name": "試験刻印", "persistence": "persistent", "description": "永続状態試験。"},
+    {"status_id": "status_breakpoint", "name": "侵食限界痕", "persistence": "persistent", "description": "侵食ブレークポイント試験。"},
+    {"status_id": "status_battered", "name": "一時疲弊", "persistence": "temporary", "description": "終了時除去試験。"}
+  ],
+  "items": [
+    {"item_id": "item_test_token", "name": "試験用トークン", "description": "セッション所持品試験。"}
+  ],
+  "magic": [
+    {"magic_id": "magic_test_sight", "name": "試験視界", "description": "習得処理試験。"}
+  ],
+  "erosion_breakpoint": {
+    "effects": [
+      {"type": "add_status", "status_id": "status_breakpoint"},
+      {"type": "set_flag", "flag_id": "flag_breakpoint", "value": true}
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_start",
+      "title": "開始",
+      "text": "実行する検証経路を選ぶ。",
+      "choices": [
+        {"choice_id": "choice_normal", "text": "通常判定", "check_id": "chk_normal"},
+        {"choice_id": "choice_skill_any", "text": "選択技能判定", "check_id": "chk_skill_any"},
+        {"choice_id": "choice_auto_success", "text": "自動成功", "check_id": "chk_auto_success"},
+        {"choice_id": "choice_auto_failure", "text": "自動失敗", "check_id": "chk_auto_failure"},
+        {
+          "choice_id": "choice_resources",
+          "text": "資源・状態・侵食限界・回復",
+          "effects": [
+            {"type": "modify_vitality", "amount": -999},
+            {"type": "modify_focus", "amount": -2},
+            {"type": "modify_erosion", "amount": 100},
+            {"type": "modify_boundary_knowledge", "amount": 1, "reason": "DEV_TEST_V2"},
+            {"type": "add_status", "status_id": "status_battered"},
+            {"type": "add_item", "item_id": "item_test_token", "inventory_slot": "scenario"},
+            {"type": "learn_magic", "magic_id": "magic_test_sight"},
+            {"type": "set_scenario_state", "state": "resource_test"},
+            {"type": "modify_nox_affinity", "amount": 1},
+            {"type": "page_fragment_hook", "hook_id": "hook_page_placeholder"}
+          ],
+          "next_scene_id": "scene_recovery"
+        },
+        {"choice_id": "choice_resume", "text": "保存再開判定", "check_id": "chk_resume"},
+        {"choice_id": "choice_loss", "text": "ロスト終了", "ending_id": "end_loss"}
+      ]
+    },
+    {
+      "scene_id": "scene_resonance",
+      "title": "共鳴",
+      "text": "共鳴分岐。",
+      "choices": [{"choice_id": "choice_end_resonance", "text": "終了", "ending_id": "end_safe"}]
+    },
+    {
+      "scene_id": "scene_connection",
+      "title": "接続",
+      "text": "接続分岐。",
+      "choices": [{"choice_id": "choice_end_connection", "text": "終了", "ending_id": "end_safe"}]
+    },
+    {
+      "scene_id": "scene_severance",
+      "title": "断絶",
+      "text": "断絶分岐。",
+      "choices": [{"choice_id": "choice_end_severance", "text": "終了", "ending_id": "end_safe"}]
+    },
+    {
+      "scene_id": "scene_erosion",
+      "title": "侵食",
+      "text": "侵食分岐。",
+      "choices": [{"choice_id": "choice_end_erosion", "text": "終了", "ending_id": "end_safe"}]
+    },
+    {
+      "scene_id": "scene_skill",
+      "title": "技能選択",
+      "text": "選んだ技能だけを記録する。",
+      "choices": [{"choice_id": "choice_end_skill", "text": "終了", "ending_id": "end_safe"}]
+    },
+    {
+      "scene_id": "scene_recovery",
+      "title": "回復",
+      "text": "ダウン状態から明示的に回復する。",
+      "choices": [
+        {
+          "choice_id": "choice_recover",
+          "text": "回復して帰還",
+          "conditions": [{"type": "status_present", "status_id": "status_breakpoint"}],
+          "effects": [
+            {"type": "recover_downed", "add_critical_injury": true},
+            {"type": "remove_item", "item_id": "item_test_token"},
+            {"type": "add_growth_points", "amount": 2},
+            {"type": "ending_archive_hook", "hook_id": "hook_runtime_recovery"}
+          ],
+          "ending_id": "end_recovered"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_resume",
+      "title": "保存再開",
+      "text": "解決済み判定を再抽選しない。",
+      "choices": [
+        {"choice_id": "choice_retry_resume", "text": "解決済み判定を再要求", "check_id": "chk_resume"},
+        {"choice_id": "choice_end_resume", "text": "終了", "ending_id": "end_safe"}
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "chk_normal",
+      "type": "original_check",
+      "ability_id": "sense",
+      "skill_id": "observation",
+      "difficulty": "normal",
+      "scenario_modifier": 0,
+      "modifiers": [
+        {"source": "equipment", "amount": 1, "reason": "test equipment"},
+        {"source": "status", "amount": -1, "reason": "test status"},
+        {"source": "scenario", "amount": 0, "reason": "test scenario"}
+      ],
+      "records_skill_use": true,
+      "critical_margin_presentation": {"show_margin": true},
+      "outcomes": {
+        "resonance": {"text": "共鳴", "effects": [{"type": "set_flag", "flag_id": "flag_resonance", "value": true}], "next_scene_id": "scene_resonance"},
+        "connection": {"text": "接続", "effects": [{"type": "set_flag", "flag_id": "flag_connection", "value": true}], "next_scene_id": "scene_connection"},
+        "severance": {"text": "断絶", "effects": [{"type": "set_flag", "flag_id": "flag_severance", "value": true}], "next_scene_id": "scene_severance"},
+        "erosion": {"text": "侵食", "effects": [{"type": "modify_erosion", "amount": 5}], "next_scene_id": "scene_erosion"}
+      }
+    },
+    {
+      "check_id": "chk_skill_any",
+      "type": "skill_any",
+      "skill_ids": ["observation", "listening"],
+      "difficulty": "normal",
+      "scenario_modifier": 0,
+      "modifiers": [],
+      "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "共鳴", "next_scene_id": "scene_skill"},
+        "connection": {"text": "接続", "next_scene_id": "scene_skill"},
+        "severance": {"text": "断絶", "next_scene_id": "scene_skill"},
+        "erosion": {"text": "侵食", "next_scene_id": "scene_skill"}
+      }
+    },
+    {
+      "check_id": "chk_auto_success",
+      "type": "automatic_success",
+      "difficulty": "normal",
+      "records_skill_use": false,
+      "outcomes": {
+        "resonance": {"text": "未使用", "next_scene_id": "scene_resonance"},
+        "connection": {"text": "自動接続", "next_scene_id": "scene_connection"},
+        "severance": {"text": "未使用", "next_scene_id": "scene_severance"},
+        "erosion": {"text": "未使用", "next_scene_id": "scene_erosion"}
+      }
+    },
+    {
+      "check_id": "chk_auto_failure",
+      "type": "automatic_failure",
+      "difficulty": "normal",
+      "records_skill_use": false,
+      "outcomes": {
+        "resonance": {"text": "未使用", "next_scene_id": "scene_resonance"},
+        "connection": {"text": "未使用", "next_scene_id": "scene_connection"},
+        "severance": {"text": "自動断絶", "next_scene_id": "scene_severance"},
+        "erosion": {"text": "未使用", "next_scene_id": "scene_erosion"}
+      }
+    },
+    {
+      "check_id": "chk_resume",
+      "type": "original_check",
+      "ability_id": "intellect",
+      "skill_id": "investigation",
+      "difficulty": "easy",
+      "scenario_modifier": 0,
+      "modifiers": [],
+      "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "共鳴", "next_scene_id": "scene_resume"},
+        "connection": {"text": "接続", "next_scene_id": "scene_resume"},
+        "severance": {"text": "断絶", "next_scene_id": "scene_resume"},
+        "erosion": {"text": "侵食", "next_scene_id": "scene_resume"}
+      }
+    }
+  ],
+  "endings": [
+    {
+      "ending_id": "end_safe",
+      "title": "安全終了",
+      "text": "通常の終了処理。",
+      "lost": false,
+      "effects": [
+        {"type": "add_growth_points", "amount": 3},
+        {"type": "add_status", "status_id": "status_test_mark"}
+      ]
+    },
+    {
+      "ending_id": "end_recovered",
+      "title": "回復終了",
+      "text": "回復後の終了処理。",
+      "lost": false,
+      "effects": [{"type": "add_status", "status_id": "status_test_mark"}]
+    },
+    {
+      "ending_id": "end_loss",
+      "title": "ロスト終了",
+      "text": "アーカイブ処理を検証する。",
+      "lost": true,
+      "loss_reason": "death",
+      "effects": [{"type": "apply_loss", "loss_reason": "death"}]
+    }
+  ]
+}

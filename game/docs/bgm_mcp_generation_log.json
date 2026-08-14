@@ -1,0 +1,161 @@
+{
+  "generator": "SongForge MCP 0.5.0 / ACE-Step 1.5",
+  "mcp_transport": "stdio",
+  "checkpoint": "acestep-v15-sft",
+  "started_at": "2026-08-11T09:58:34.594498+00:00",
+  "tracks": {
+    "nox_office": {
+      "title": "The First Record",
+      "caption": "instrumental game background music, quiet cosmic horror in an old underground investigation office, felt piano, bass clarinet, warm cello harmonics, a barely audible clock-like pulse, dusty intimate room, restrained low dynamics, sparse arrangement, mysterious but safe enough to return to, dialogue-friendly, seamless ambient development, no vocals, no choir, no jump scares, no trailer hits",
+      "bpm": 58,
+      "key": "D minor",
+      "job_id": "87bebc0b-4bcf-4f4b-bd0e-0a689a0af73c",
+      "elapsed_seconds": 737.34,
+      "result": {
+        "status": "complete",
+        "audio_path": "C:\\Users\\qcraz\\Desktop\\claude-projects\\tools\\SongForge-MCP\\output\\trpg_bgm\\renders\\trpg-nox-office-the-first-record_1786442314.wav",
+        "diagnostics": {
+          "generation_seconds": 737.1,
+          "duration_seconds": 96.0,
+          "used_reference_audio": false,
+          "used_remix_source": false,
+          "output_format": "wav"
+        }
+      }
+    },
+    "apartment": {
+      "title": "The Empty Room",
+      "caption": "instrumental psychological horror game background music, a contemporary apartment corridor at night, prepared piano, soft room-tone drones, faint bowed metal, distant plumbing resonance, domestic familiarity becoming subtly wrong, very sparse, low dynamics, slow unease, dialogue-friendly, no vocals, no choir, no jump scares, no trailer percussion",
+      "bpm": 54,
+      "key": "A minor",
+      "job_id": "6218a73b-9c79-4d9e-ad1b-59fe6da4b8e8",
+      "elapsed_seconds": 59.69,
+      "result": {
+        "status": "complete",
+        "audio_path": "C:\\Users\\qcraz\\Desktop\\claude-projects\\tools\\SongForge-MCP\\output\\trpg_bgm\\renders\\trpg-apartment-the-empty-room_1786443434.wav",
+        "diagnostics": {
+          "generation_seconds": 59.4,
+          "duration_seconds": 64.0,
+          "used_reference_audio": false,
+          "used_remix_source": false,
+          "output_format": "wav"
+        }
+      }
+    },
+    "mansion": {
+      "title": "Inherited Silence",
+      "caption": "instrumental gothic investigation game background music, old manor and inherited memories, antique upright piano, viola and muted cello, a subtle incomplete waltz pulse, faded elegance, restrained dread, fragile human warmth under cold architecture, sparse chamber arrangement, dialogue-friendly, no vocals, no choir, no bombast",
+      "bpm": 62,
+      "key": "C minor",
+      "job_id": "4c61ab0b-fef4-407c-8646-410d0dcc17d0",
+      "elapsed_seconds": 59.59,
+      "result": {
+        "status": "complete",
+        "audio_path": "C:\\Users\\qcraz\\Desktop\\claude-projects\\tools\\SongForge-MCP\\output\\trpg_bgm\\renders\\trpg-mansion-inherited-silence_1786443530.wav",
+        "diagnostics": {
+          "generation_seconds": 59.4,
+          "duration_seconds": 64.0,
+          "used_reference_audio": false,
+          "used_remix_source": false,
+          "output_format": "wav"
+        }
+      }
+    },
+    "index_room": {
+      "title": "Catalogue Without End",
+      "caption": "instrumental cosmic horror game background music, impossible archive extending beyond space, glass harmonics, contrabass drones, distant prepared piano, slow irregular pulse, cold air and endless shelves, intellectual terror rather than action, sparse dissonance, very restrained, dialogue-friendly, no vocals, no choir, no jump scares",
+      "bpm": 48,
+      "key": "F-sharp minor",
+      "job_id": "dc21148e-919d-408a-b478-788d0811a657",
+      "elapsed_seconds": 59.61,
+      "result": {
+        "status": "complete",
+        "audio_path": "C:\\Users\\qcraz\\Desktop\\claude-projects\\tools\\SongForge-MCP\\output\\trpg_bgm\\renders\\trpg-index-room-catalogue-without-end_1786443589.wav",
+        "diagnostics": {
+          "generation_seconds": 59.4,
+          "duration_seconds": 64.0,
+          "used_reference_audio": false,
+          "used_remix_source": false,
+          "output_format": "wav"
+        }
+      }
+    },
+    "coast": {
+      "title": "Harbor Before the Bell",
+      "caption": "instrumental mystery horror game background music, quiet Japanese fishing village before an unnatural calm, low strings, dry wooden percussion, distant weathered bell motif, sea wind suggested by soft breathy texture, melancholy human warmth and unease, sparse acoustic palette, dialogue-friendly, no vocals, no choir, no cinematic bombast",
+      "bpm": 64,
+      "key": "E minor",
+      "job_id": "54d1e5ad-3ec2-49fa-bab9-d3c1cf6f62b3",
+      "elapsed_seconds": 59.8,
+      "result": {
+        "status": "complete",
+        "audio_path": "C:\\Users\\qcraz\\Desktop\\claude-projects\\tools\\SongForge-MCP\\output\\trpg_bgm\\renders\\trpg-coast-harbor-before-the-bell_1786443649.wav",
+        "diagnostics": {
+          "generation_seconds": 59.4,
+          "duration_seconds": 64.0,
+          "used_reference_audio": false,
+          "used_remix_source": false,
+          "output_format": "wav"
+        }
+      }
+    },
+    "coast_tension": {
+      "title": "The Bell Below",
+      "caption": "instrumental cosmic horror tension music for a fishing village, continuation of a distant weathered bell motif, muted low drum pulse, bowed metal, low strings, rising pressure beneath a silent sea, controlled suspense without action-trailer cliches, layered but dialogue-friendly, no vocals, no choir, no huge impacts",
+      "bpm": 76,
+      "key": "E minor",
+      "job_id": "d7bb06bc-4db8-45f5-9b7b-e88ed0fe2af1",
+      "elapsed_seconds": 59.58,
+      "result": {
+        "status": "complete",
+        "audio_path": "C:\\Users\\qcraz\\Desktop\\claude-projects\\tools\\SongForge-MCP\\output\\trpg_bgm\\renders\\trpg-coast-tension-the-bell-below_1786443709.wav",
+        "diagnostics": {
+          "generation_seconds": 59.5,
+          "duration_seconds": 64.0,
+          "used_reference_audio": false,
+          "used_remix_source": false,
+          "output_format": "wav"
+        }
+      }
+    },
+    "still_sea": {
+      "title": "Sea Without Sound",
+      "caption": "instrumental deep-time cosmic horror ambience, an impossibly still sea where sound and time overlap, sub-bass drones, sparse bell partials, glassy harmonics, suspended unresolved harmony, almost no rhythm, vast indifferent space, quiet awe and dread, dialogue-friendly, no vocals, no choir, no jump scares",
+      "bpm": 42,
+      "key": "B minor",
+      "job_id": "fc1157a5-6dbc-4b88-b84f-ee52269860a1",
+      "elapsed_seconds": 59.77,
+      "result": {
+        "status": "complete",
+        "audio_path": "C:\\Users\\qcraz\\Desktop\\claude-projects\\tools\\SongForge-MCP\\output\\trpg_bgm\\renders\\trpg-still-sea-sea-without-sound_1786443768.wav",
+        "diagnostics": {
+          "generation_seconds": 59.5,
+          "duration_seconds": 64.0,
+          "used_reference_audio": false,
+          "used_remix_source": false,
+          "output_format": "wav"
+        }
+      }
+    },
+    "still_sea_combat": {
+      "title": "What Failed to Cross",
+      "caption": "instrumental cosmic horror boss battle music, restrained seven-beat pulse, deep drums, urgent low strings, distorted weathered bell motif, fragile heroic resolve against an incomprehensible crossing entity, tense and propulsive but not triumphant, human courage inside cosmic terror, dialogue-friendly mix, no vocals, no choir, no trailer braams",
+      "bpm": 112,
+      "key": "B minor",
+      "job_id": "45145b16-8142-49a9-86e9-3df3bbba5532",
+      "elapsed_seconds": 59.58,
+      "result": {
+        "status": "complete",
+        "audio_path": "C:\\Users\\qcraz\\Desktop\\claude-projects\\tools\\SongForge-MCP\\output\\trpg_bgm\\renders\\trpg-still-sea-combat-what-failed-to-cross_1786443828.wav",
+        "diagnostics": {
+          "generation_seconds": 59.4,
+          "duration_seconds": 64.0,
+          "used_reference_audio": false,
+          "used_remix_source": false,
+          "output_format": "wav"
+        }
+      }
+    }
+  },
+  "completed_at": "2026-08-11T10:24:47.939959+00:00"
+}

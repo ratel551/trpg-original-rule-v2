@@ -1,0 +1,33 @@
+# Godot-generated data
+**/.godot/
+**/.import/
+*.import
+
+# Exported builds and temporary work products
+game/builds/
+**/.codex_tmp/
+session-logs/
+*.tmp
+*.log
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Archived screenshot bundles and historical capture sets
+game/docs/screenshots/**
+!game/docs/screenshots/pc_visual_finish_2026-08-15/
+!game/docs/screenshots/pc_visual_finish_2026-08-15/after/
+!game/docs/screenshots/pc_visual_finish_2026-08-15/after/*.png
+*.zip
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+

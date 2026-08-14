@@ -1,0 +1,214 @@
+{
+  "_comment": "Presentation-only assets. Canonical scenario JSON and save data remain unchanged.",
+  "SCN_001": {
+    "_default": {
+      "background_image": "res://assets/ui/backgrounds/apartment_corridor_review_v1.png",
+      "ambience": "apartment"
+    },
+    "s_intro": {
+      "background_image": "res://assets/ui/backgrounds/apartment_entrance_v3.png"
+    },
+    "s_entrance": {
+      "background_image": "res://assets/ui/backgrounds/apartment_entrance_v3.png"
+    },
+    "s_manager": {
+      "background_image": "res://assets/ui/backgrounds/apartment_manager_room_v3.png",
+      "character_portrait_ids": ["npc_mori"],
+      "voice_cue": "mori"
+    },
+    "s_hallway_3f": {
+      "background_image": "res://assets/ui/backgrounds/apartment_corridor_review_v1.png"
+    },
+    "s_neighbor": {
+      "background_image": "res://assets/ui/backgrounds/apartment_corridor_review_v1.png",
+      "character_portrait_ids": ["npc_tachibana"],
+      "voice_cue": "tachibana"
+    },
+    "s_room_living": {
+      "background_image": "res://assets/ui/backgrounds/apartment_living_v2.png"
+    },
+    "s_room_kitchen": {
+      "background_image": "res://assets/ui/backgrounds/apartment_kitchen_v2.png"
+    },
+    "s_phone_sister": {
+      "background_image": "res://assets/ui/backgrounds/apartment_living_v2.png",
+      "character_portrait_ids": ["npc_chizuru"],
+      "voice_cue": "chizuru"
+    },
+    "s_climax": {
+      "background_image": "res://assets/ui/backgrounds/apartment_living_v2.png"
+    },
+    "s_sync_check": {
+      "background_image": "res://assets/ui/backgrounds/apartment_living_v2.png"
+    },
+    "loc_exterior": {"background_image": "res://assets/ui/backgrounds/apartment_entrance_v3.png"},
+    "loc_entrance": {"background_image": "res://assets/ui/backgrounds/apartment_entrance_v3.png"},
+    "loc_manager": {"background_image": "res://assets/ui/backgrounds/apartment_manager_room_v3.png", "character_portrait_ids": ["npc_mori"], "voice_cue": "mori"},
+    "loc_hallway_3f": {"background_image": "res://assets/ui/backgrounds/apartment_corridor_review_v1.png"},
+    "loc_room_living": {"background_image": "res://assets/ui/backgrounds/apartment_living_v2.png"},
+    "loc_room_kitchen": {"background_image": "res://assets/ui/backgrounds/apartment_kitchen_v2.png"}
+  },
+  "SCN_002": {
+    "_default": {
+      "background_image": "res://assets/ui/backgrounds/mansion_hall_v2.png",
+      "ambience": "mansion"
+    },
+    "s_intro": {
+      "background_image": "res://assets/ui/backgrounds/mansion_gate_v3.png",
+      "character_portrait_ids": ["npc_seno", "npc_kuze"],
+      "voice_cue": "kuze"
+    },
+    "s_foyer": {
+      "background_image": "res://assets/ui/backgrounds/mansion_hall_v2.png",
+      "voice_cue": "seno"
+    },
+    "s_gallery": {
+      "background_image": "res://assets/ui/backgrounds/mansion_gallery_v3.png"
+    },
+    "s_study": {
+      "background_image": "res://assets/ui/backgrounds/mansion_study_v3.png",
+      "voice_cue": "takamine"
+    },
+    "s_dining": {
+      "background_image": "res://assets/ui/backgrounds/mansion_dining_v3.png"
+    },
+    "s_guestroom": {
+      "background_image": "res://assets/ui/backgrounds/mansion_guestroom_v3.png",
+      "voice_cue": "seno"
+    },
+    "s_west_archive": {
+      "background_image": "res://assets/ui/backgrounds/mansion_west_archive_v3.png"
+    },
+    "s_impossible_corridor": {
+      "background_image": "res://assets/ui/backgrounds/mansion_impossible_corridor_v3.png"
+    },
+    "s_chase": {
+      "background_image": "res://assets/ui/backgrounds/mansion_impossible_corridor_v3.png"
+    },
+    "s_index_room": {
+      "background_image": "res://assets/ui/backgrounds/mansion_index_room_v2.png",
+      "ambience": "index_room"
+    },
+    "s_resolution": {
+      "background_image": "res://assets/ui/backgrounds/mansion_index_room_v2.png",
+      "ambience": "index_room"
+    },
+    "s_lost_warning": {
+      "background_image": "res://assets/ui/backgrounds/mansion_index_room_v2.png",
+      "ambience": "index_room"
+    },
+    "s_lost_confirm": {
+      "background_image": "res://assets/ui/backgrounds/mansion_index_room_v2.png",
+      "ambience": "index_room"
+    },
+    "loc_gate": {"background_image": "res://assets/ui/backgrounds/mansion_gate_v3.png", "character_portrait_ids": ["npc_seno", "npc_kuze"], "voice_cue": "kuze"},
+    "loc_foyer": {"background_image": "res://assets/ui/backgrounds/mansion_hall_v2.png", "voice_cue": "seno"},
+    "loc_gallery": {"background_image": "res://assets/ui/backgrounds/mansion_gallery_v3.png"},
+    "loc_study": {"background_image": "res://assets/ui/backgrounds/mansion_study_v3.png", "voice_cue": "takamine"},
+    "loc_dining": {"background_image": "res://assets/ui/backgrounds/mansion_dining_v3.png"},
+    "loc_guestroom": {"background_image": "res://assets/ui/backgrounds/mansion_guestroom_v3.png", "voice_cue": "seno"},
+    "loc_west_archive": {"background_image": "res://assets/ui/backgrounds/mansion_west_archive_v3.png"},
+    "loc_impossible_corridor": {"background_image": "res://assets/ui/backgrounds/mansion_impossible_corridor_v3.png"},
+    "loc_index_room": {"background_image": "res://assets/ui/backgrounds/mansion_index_room_v2.png", "ambience": "index_room"}
+  },
+  "SCN_003": {
+    "_default": {
+      "background_image": "res://assets/ui/backgrounds/coast_harbor_v1.png",
+      "ambience": "coast"
+    },
+    "s_intro": {
+      "background_image": "res://assets/ui/backgrounds/coast_harbor_v1.png",
+      "character_portrait_ids": ["npc_katase", "npc_kuze_scn003"],
+      "voice_cue": "katase",
+      "objective": "無人で帰港した凪丸を調べ、消えた乗員の手掛かりを探す"
+    },
+    "s_ship": {
+      "background_image": "res://assets/ui/backgrounds/coast_ship_v1.png",
+      "objective": "船内の時間のずれと、残された航海記録を調べる"
+    },
+    "s_playback": {
+      "background_image": "res://assets/ui/backgrounds/coast_ship_v1.png",
+      "objective": "無音の録音が時計へ及ぼす異常を確認する"
+    },
+    "s_harbor": {
+      "background_image": "res://assets/ui/backgrounds/coast_harbor_v1.png",
+      "character_portrait_ids": ["npc_katase", "npc_kuze_scn003"],
+      "voice_cue": "katase",
+      "objective": "村を巡って証言と観測記録を集め、凪の正体へ近づく"
+    },
+    "s_miwa_house": {
+      "background_image": "res://assets/ui/backgrounds/coast_miwa_house_v1.png",
+      "character_portrait_ids": ["npc_miwa"],
+      "voice_cue": "miwa",
+      "objective": "海斗から湊が鐘を鳴らした理由を聞き出す"
+    },
+    "s_hall": {
+      "background_image": "res://assets/ui/backgrounds/coast_hall_v1.png",
+      "character_portrait_ids": ["npc_katase", "npc_kuze_scn003"],
+      "voice_cue": "kuze_scn003",
+      "objective": "食い違う証言を整理し、記憶が分かれる規則を見つける"
+    },
+    "s_belfry": {
+      "background_image": "res://assets/ui/backgrounds/coast_belfry_v1.png",
+      "character_portrait_ids": ["npc_makihara"],
+      "voice_cue": "makihara",
+      "objective": "牧原から帰港鐘の正しい打ち方を学ぶ"
+    },
+    "s_lighthouse": {
+      "background_image": "res://assets/ui/backgrounds/coast_lighthouse_v1.png",
+      "character_portrait_ids": ["npc_kuze_scn003"],
+      "voice_cue": "kuze_scn003",
+      "objective": "観測値から鐘の音源と潮の時間差を特定する"
+    },
+    "s_cave": {
+      "background_image": "res://assets/ui/backgrounds/coast_cave_v1.png",
+      "objective": "潮洞の刻みを追い、海底構造の正体を確かめる"
+    },
+    "s_breakwater": {
+      "background_image": "res://assets/ui/backgrounds/coast_breakwater_v1.png",
+      "character_portrait_ids": ["npc_minato"],
+      "voice_cue": "minato",
+      "objective": "別の時間にいる湊と交信し、救出方法を探る"
+    },
+    "s_prepare": {
+      "background_image": "res://assets/ui/backgrounds/coast_harbor_v1.png",
+      "character_portrait_ids": ["npc_katase", "npc_miwa"],
+      "voice_cue": "katase",
+      "ambience": "coast_tension",
+      "objective": "集めた情報と仲間の支援を確認し、沖へ出るか決断する"
+    },
+    "s_bell_platform": {
+      "background_image": "res://assets/ui/backgrounds/coast_offshore_bell_v1.png",
+      "ambience": "coast_tension",
+      "objective": "誰を帰し、何を閉じるか――鐘の扱いを決断する"
+    },
+    "s_ring_bell": {
+      "background_image": "res://assets/ui/backgrounds/coast_offshore_bell_v1.png",
+      "ambience": "coast_tension",
+      "objective": "牧原から学んだ順序で鐘を鳴らし、帰路をつなぐ"
+    },
+    "s_break_plate": {
+      "background_image": "res://assets/ui/backgrounds/coast_offshore_bell_v1.png",
+      "ambience": "still_sea",
+      "objective": "共鳴板を海へ返し、異常をこの場所へ封じる"
+    },
+    "s_into_calm": {
+      "background_image": "res://assets/ui/backgrounds/coast_offshore_bell_v1.png",
+      "ambience": "still_sea",
+      "objective": "偽の水平線へ進むか、まだ戻れるうちに引き返す"
+    },
+    "s_combat_prep": {
+      "background_image": "res://assets/ui/backgrounds/coast_offshore_bell_v1.png",
+      "character_portrait_ids": ["npc_miwa", "nox_combat"],
+      "voice_cue": "miwa",
+      "ambience": "still_sea_combat",
+      "objective": "調査成果と仲間の支援を戦いへ持ち込み、退路も確保する"
+    },
+    "s_combat": {
+      "background_image": "res://assets/ui/backgrounds/coast_offshore_bell_v1.png",
+      "character_portrait_ids": ["enemy_crossing_vessel"],
+      "ambience": "still_sea_combat",
+      "objective": "渡り損ねたものを退ける。勝てない時は確保した退路から離脱する"
+    }
+  }
+}

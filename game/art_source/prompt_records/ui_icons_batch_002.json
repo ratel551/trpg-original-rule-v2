@@ -1,0 +1,46 @@
+{
+  "batch_id": "ui_icons_batch_002",
+  "generated_at": "2026-08-15T00:00:00+09:00",
+  "tool": "Godot 4.6.3 SVG renderer and Lanczos image normalizer",
+  "model": null,
+  "prompt": "Extend the existing formal UI icon system using muted brass, old record materials, warm gray-white, and restrained boundary violet. Keep every icon readable at 24-32px and distinguish variants by silhouette and geometry rather than color alone.",
+  "negative_prompt": "No embedded rarity letters, no Japanese text, no pseudo-writing, no pure white, no bright yellow gold, no neon, no modern app-icon background, no trademarked occult symbol.",
+  "source_assets": [
+    "res://assets/ui/formal_reference_v2/slices/resource_vitality.png",
+    "res://assets/ui/formal_reference_v2/slices/resource_focus.png",
+    "res://assets/ui/formal_reference_v2/slices/resource_erosion.png",
+    "res://assets/ui/formal_reference_v2/slices/icon_growth.png",
+    "res://assets/ui/formal_reference_v2/slices/icon_scenario.png",
+    "res://assets/ui/formal_reference_v2/slices/icon_grimoire.png",
+    "res://assets/ui/formal_reference_v2/slices/icon_archive.png",
+    "res://assets/ui/formal_reference_v2/slices/icon_settings.png"
+  ],
+  "original_svg_masters": [
+    "icon_boundary_knowledge",
+    "icon_page_fragment",
+    "icon_page",
+    "icon_investigator",
+    "icon_danger_low",
+    "icon_danger_mid",
+    "icon_danger_high",
+    "icon_rarity_n",
+    "icon_rarity_r",
+    "icon_rarity_sr",
+    "icon_rarity_ssr",
+    "icon_rarity_ex"
+  ],
+  "post_process": [
+    "256x256 transparent canvas normalization",
+    "text and pseudo-writing exclusion",
+    "dark-background contact sheet review",
+    "Godot import and 24px presentation check"
+  ],
+  "rights": {
+    "source": "internal_derived",
+    "license": "project_owned"
+  },
+  "qc": {
+    "decision": "approved",
+    "notes": "All 20 formal UI icons have stable runtime exports. Danger and rarity variants remain distinguishable without their colors; labels are rendered by Godot."
+  }
+}

@@ -1,0 +1,6 @@
+[gd_resource type="SystemFont" format=3]
+
+[resource]
+font_names = PackedStringArray("Yu Gothic Light", "Yu Gothic", "Meiryo")
+font_weight = 300
+allow_system_fallback = true

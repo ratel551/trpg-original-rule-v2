@@ -1,0 +1,370 @@
+{
+  "scenario_id": "SCN_002",
+  "schema_version": "1.0",
+  "source_schema_version": "1.0",
+  "source_parent_schema_version": "1.0",
+  "scenario_version": "v1.0",
+  "title": "蒐集家の家",
+  "title_kana": "しゅうしゅうかのいえ",
+  "summary": "旧家の遺品目録を作るため、探索者は助手の瀬野と郊外の洋館へ入る。家族写真の人数、台帳の番号、廊下の部屋数は互いに一致しない。館は家族が選ばなかった人生を部屋として保存し、来訪者まで空欄へ分類しようとしている。",
+  "difficulty": "標準",
+  "danger_level": "★★☆☆☆",
+  "estimated_minutes": 120,
+  "estimated_minutes_min": 90,
+  "estimated_minutes_max": 150,
+  "initial_scene_id": "s_intro",
+  "development_only": false,
+  "ending_visibility": "discovered_only",
+  "recommended_skills": ["目星", "聞き耳", "図書館", "心理学", "説得", "言いくるめ", "鍵開け", "応急手当", "回避"],
+  "recommended_items": [],
+  "attempt_rules": {"once_per_investigator": true},
+  "scenes": [
+    {
+      "scene_id": "s_intro",
+      "body": "遺品整理会社の助手・瀬野梓と、郊外の高峰邸を訪れた。依頼は収蔵品の目録作成。相続人の久世は電話で「家族の物だけは捨てないで」と繰り返す。門柱の表札は四人分の跡があるのに、残る名は三つ。玄関が閉じる前から、食堂では五人分の食器が触れ合っていた。",
+      "background_id": "loc_gate",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [{"type": "advance_time", "amount": 5}],
+      "enter_check_id": "",
+      "choices": [
+        {"choice_id": "s_intro_c1", "label": "玄関ホールへ入る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_foyer"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "once",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_foyer",
+      "body": "玄関ホールは八角形だ。瀬野が平面図を広げる。紙では四角い。傘立て脇の目録箱には札が百二十七枚あり、収蔵印は百二十八番まで押されている。正面階段の家族写真には、両親と二人の子。その端に、切り取られた肩だけが残る。",
+      "background_id": "loc_foyer",
+      "character_portrait_id": "npc_seno",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "",
+      "choices": [
+        {"choice_id": "action_s_foyer_k1", "label": "目録箱と玄関錠を調べる", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_foyer_k1", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_foyer_k1", "immediate_effects": [], "result_branches": {}, "check_skill_option": "目星"},
+        {"choice_id": "action_s_foyer_k2", "label": "平面図と実際の角を比べる", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_foyer_k2", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_foyer_k2", "immediate_effects": [], "result_branches": {}},
+        {"choice_id": "s_foyer_c1", "label": "肖像画廊へ", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_gallery"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_foyer_c2", "label": "書斎へ", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_study"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_foyer_c3", "label": "食堂へ", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_dining"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_foyer_c4", "label": "瀬野の呼ぶ客間へ", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_guestroom"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_foyer_c5", "label": "今すぐ館を出る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "ending_id": "e_escape"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": true,
+      "exit_ending_id": "e_escape",
+      "voluntary_exit_label": "調査を切り上げて館を出る"
+    },
+    {
+      "scene_id": "s_gallery",
+      "body": "年代順の肖像が十二枚並ぶ。古い絵では五人家族、次は四人、その次は三人。消えた人物の位置だけ、背景の椅子や窓枠が不自然につながる。最後の写真では、瀬野が立つ場所に見知らぬ少女が写り、瞬きをすると少女の輪郭が薄くなった。",
+      "background_id": "loc_gallery",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "s_gallery_san",
+      "choices": [
+        {"choice_id": "action_s_gallery_k1", "label": "肖像の人数と修正跡を調べる", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_gallery_k1", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_gallery_k1", "immediate_effects": [], "result_branches": {}, "check_skill_option": "目星"},
+        {"choice_id": "action_s_gallery_k2", "label": "額裏の年記を照合する", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_gallery_k2", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_gallery_k2", "immediate_effects": [], "result_branches": {}},
+        {"choice_id": "s_gallery_c1", "label": "消された少女「澪」の名を調査記録へ書き戻す", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "f_mio_restored", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [{"type": "set_flag", "key": "f_mio_restored", "value": true}, {"type": "add_nox_affinity", "amount": 1}], "result_branches": {"default": {"text": "理由: 家の分類より、消された個人の記録を優先した。", "effects": []}}, "return_to_previous_scene": false},
+        {"choice_id": "s_gallery_c2", "label": "増えた廊下を追う", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_impossible_corridor"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_gallery_c3", "label": "玄関ホールへ戻る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_foyer"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_study",
+      "body": "書斎の机には、高峰宗一郎の蒐集日誌と家系図が重なっている。日誌は品物ではなく「長男が画家になった午後」「妻が家を出なかった冬」と出来事を分類していた。家系図の枝は削られているのに、紙の厚みだけが削る前の形を覚えている。",
+      "background_id": "loc_study",
+      "character_portrait_id": "npc_takamine",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "",
+      "choices": [
+        {"choice_id": "action_s_study_k1", "label": "蒐集日誌を読み解く", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_study_k1", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_study_k1", "immediate_effects": [], "result_branches": {}, "check_skill_option": "図書館"},
+        {"choice_id": "action_s_study_k2", "label": "宗一郎の分類癖を推測する", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_study_k2", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_study_k2", "immediate_effects": [], "result_branches": {}, "check_skill_option": "心理学"},
+        {"choice_id": "s_study_c1", "label": "西収蔵庫へ", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_west_archive"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_study_c2", "label": "玄関ホールへ戻る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_foyer"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_dining",
+      "body": "長卓には五人分の夕食が湯気を立てる。宗一郎の録音が流れ、「澪は遅いな」と空席へ皿を寄せる。電話の久世は、叔母は一人もいないと言った。空席のスープだけが少しずつ減り、同じ食器音が十二分ごとに最初へ戻る。",
+      "background_id": "loc_dining",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "s_dining_san",
+      "choices": [
+        {"choice_id": "action_s_dining_k1", "label": "録音と食器音を聞き比べる", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_dining_k1", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_dining_k1", "immediate_effects": [], "result_branches": {}, "check_skill_option": "聞き耳"},
+        {"choice_id": "action_s_dining_k2", "label": "食事が繰り返す意味を考える", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_dining_k2", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_dining_k2", "immediate_effects": [], "result_branches": {}},
+        {"choice_id": "s_dining_c1", "label": "食器音の先の廊下へ", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_impossible_corridor"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_dining_c2", "label": "玄関ホールへ戻る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_foyer"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_guestroom",
+      "body": "客間の扉は内側から家具で塞がれている。瀬野の声がする。「先に入った覚えがないのに、ここで一晩待ってた気がする」。腕には棚で擦った傷。壁の写真では、彼女の顔が高峰家の助手だった別人へ半分だけ置き換わっている。",
+      "background_id": "loc_guestroom",
+      "character_portrait_id": "npc_seno",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "",
+      "choices": [
+        {"choice_id": "action_s_guestroom_k1", "label": "瀬野を現在の記憶へ引き戻す", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_guestroom_k1", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_guestroom_k1", "immediate_effects": [], "result_branches": {}, "check_skill_option": "説得"},
+        {"choice_id": "action_s_guestroom_k2", "label": "瀬野の腕を手当てする", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_guestroom_k2", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_guestroom_k2", "immediate_effects": [], "result_branches": {}, "check_skill_option": "応急手当"},
+        {"choice_id": "s_guestroom_c1", "label": "目録より瀬野の救出を優先し、そのまま館外へ出る", "visible_conditions": [{"type": "flag", "key": "f_assistant_contact", "operator": "eq", "value": true}, {"type": "not", "condition": {"type": "flag", "key": "f_assistant_rescued", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [{"type": "set_flag", "key": "f_assistant_rescued", "value": true}, {"type": "add_nox_affinity", "amount": 1}], "result_branches": {"default": {"text": "理由: 調査成果より、同行者を館の記憶から連れ戻すことを優先した。", "effects": [], "ending_id": "e_rescue"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_guestroom_c2", "label": "玄関ホールへ戻る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_foyer"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_west_archive",
+      "body": "西収蔵庫の棚札は、一、二、三、五と続く。四番の隙間には埃がない。扉の鍵穴へ光を当てると、向こう側に廊下ではなく夕暮れの庭が見え、幼い少女が家へ入らない選択を何度も繰り返している。棚の奥には「人物は出来事より上位」と記された分類規則がある。",
+      "background_id": "loc_west_archive",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "",
+      "choices": [
+        {"choice_id": "action_s_west_archive_k1", "label": "棚番号と分類規則を照合する", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_west_archive_k1", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_west_archive_k1", "immediate_effects": [], "result_branches": {}, "check_skill_option": "図書館"},
+        {"choice_id": "action_s_west_archive_k2", "label": "四番棚の錠を外す", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_west_archive_k2", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_west_archive_k2", "immediate_effects": [], "result_branches": {}, "check_skill_option": "鍵開け"},
+        {"choice_id": "s_west_archive_c1", "label": "棚の裏の廊下へ", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_impossible_corridor"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_west_archive_c2", "label": "書斎へ戻る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_study"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_impossible_corridor",
+      "body": "廊下には扉が七つある。振り返るたび一つ増え、増えた扉の先では高峰家の別の選択が同時に続いている。結婚しなかった母、帰宅した長男、庭から戻らなかった澪。どの部屋にも同じ食卓があり、空席の位置だけが違う。突き当たりに「未選択目録室」の札が下がる。",
+      "background_id": "loc_impossible_corridor",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "s_impossible_corridor_san",
+      "choices": [
+        {"choice_id": "action_s_impossible_corridor_k1", "label": "部屋が増える規則を見抜く", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_impossible_corridor_k1", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_impossible_corridor_k1", "immediate_effects": [], "result_branches": {}},
+        {"choice_id": "action_s_impossible_corridor_k2", "label": "本物の食器音を追う", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_impossible_corridor_k2", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_impossible_corridor_k2", "immediate_effects": [], "result_branches": {}, "check_skill_option": "聞き耳"},
+        {"choice_id": "s_impossible_corridor_c1", "label": "未選択目録室へ", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_index_room"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_impossible_corridor_c2", "label": "印を付けた道で玄関へ戻る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_foyer"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_index_room",
+      "body": "目録室の中央に、百二十八番の空欄が開かれている。周囲の引き出しには、家族が選ばなかった人生が人名順に収められていた。宗一郎の最終記録は「最後の一点は、目録を読む者自身」と結ぶ。館は品物を集めたのではない。家族であり得た人と時間を、欠番へ保存してきた。",
+      "background_id": "loc_index_room",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [{"type": "set_flag", "key": "f_reached_index", "value": true}],
+      "enter_check_id": "",
+      "choices": [
+        {"choice_id": "action_s_index_room_k1", "label": "空欄と分類規則を読み切る", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_index_room_k1", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_index_room_k1", "immediate_effects": [], "result_branches": {}, "check_skill_option": "図書館"},
+        {"choice_id": "action_s_index_room_k2", "label": "館を終わらせる操作を組み立てる", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_index_room_k2", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_index_room_k2", "immediate_effects": [], "result_branches": {}, "check_skill_option": "説得"},
+        {"choice_id": "s_index_room_c1", "label": "結末を選ぶ", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_resolution"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_index_room_c2", "label": "分類札を引き剥がし、追跡者から逃げる", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [{"type": "set_flag", "key": "f_chase_started", "value": true}], "result_branches": {"default": {"effects": [], "next_scene_id": "s_chase"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_index_room_c3", "label": "廊下へ戻る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_impossible_corridor"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_resolution",
+      "body": "空欄の紙面が、呼吸のようにわずかに上下する。名前を書く、欠番を棚から外す、扉を閉じる、自分を収める。どの操作も館には正しい。違うのは、誰の人生を現実へ残し、誰の記憶をここへ置いていくかだけだ。",
+      "background_id": "loc_index_room",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "",
+      "choices": [
+        {"choice_id": "s_resolution_c1", "label": "澪の名を戻し、百二十八番を館外へ持ち出す", "visible_conditions": [], "enabled_conditions": [{"type": "flag", "key": "f_clue_catalog_gap", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_family_mismatch", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_room_rule", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_classification_key", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_release_method", "operator": "eq", "value": true}], "disabled_reason": "五つの手掛かりを結び、館の分類を反転させる必要がある", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "ending_id": "e_release"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_resolution_c2", "label": "未選択目録室だけを封じる", "visible_conditions": [], "enabled_conditions": [{"type": "flag", "key": "f_clue_room_rule", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_classification_key", "operator": "eq", "value": true}], "disabled_reason": "増室規則と分類規則の理解が必要", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "ending_id": "e_seal"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_resolution_c3", "label": "空目録を報酬として持ち帰り、依頼を完了扱いにする", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [{"type": "add_item", "item_id": "item_blank_index"}, {"type": "add_nox_affinity", "amount": -1}], "result_branches": {"default": {"text": "理由: 人物の回復より、希少資料と報酬を優先した。", "effects": [], "ending_id": "e_profit"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_resolution_c4", "label": "空欄の管理者となり、館を監視する", "visible_conditions": [], "enabled_conditions": [{"type": "flag", "key": "f_clue_classification_key", "operator": "eq", "value": true}], "disabled_reason": "分類規則の理解が必要", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "ending_id": "e_curator"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_resolution_c5", "label": "自分を最後の収蔵品として空欄へ記す", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_lost_warning"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_chase",
+      "body": "札を剥がすと、廊下の全扉が開いた。顔のない分類係が、真鍮札を鳴らしながら歩いてくる。捕まれば死ぬのではない。高峰家の記録に、最初からいた人物として収められる。床の食器音と平面図の折り目だけが、玄関までの順路を示す。",
+      "background_id": "loc_impossible_corridor",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "s_chase_san",
+      "choices": [
+        {"choice_id": "action_s_chase_k1", "label": "分類係をかわして玄関へ走る", "visible_conditions": [{"type": "not", "condition": {"type": "flag", "key": "_check_completed_s_chase_k1", "operator": "eq", "value": true}}], "enabled_conditions": [], "disabled_reason": "", "required_check": "s_chase_k1", "immediate_effects": [], "result_branches": {}, "check_skill_option": "回避"},
+        {"choice_id": "s_chase_c1", "label": "館外へ逃れる", "visible_conditions": [{"type": "flag", "key": "f_chase_done", "operator": "eq", "value": true}], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "ending_id": "e_escape"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "once",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_lost_warning",
+      "body": "【警告】空欄へ名前を書けば、探索者は高峰家の「選ばれなかった一員」として館に固定される。これは探索者ロストに直結する。館外の記録から名前が薄れ、調査を続ける機会も失う。それでも、自分を収蔵品にする意思があるか。",
+      "background_id": "loc_index_room",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "",
+      "choices": [
+        {"choice_id": "s_lost_warning_c1", "label": "思い直して目録室へ戻る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_resolution"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_lost_warning_c2", "label": "危険を理解し、記名の準備をする", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_lost_confirm"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    },
+    {
+      "scene_id": "s_lost_confirm",
+      "body": "【最終確認】ペン先が空欄へ触れている。ここから先は取り消せない。瀬野の声も、玄関の位置も遠ざかり、紙面には探索者の幼少期から現在までの索引が現れ始めた。ロストを確定せず戻るなら、今が最後だ。",
+      "background_id": "loc_index_room",
+      "character_portrait_id": "",
+      "visible_conditions": [],
+      "enter_effects": [],
+      "enter_check_id": "",
+      "choices": [
+        {"choice_id": "s_lost_confirm_c1", "label": "ペンを置き、目録室へ戻る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "next_scene_id": "s_resolution"}}, "return_to_previous_scene": false},
+        {"choice_id": "s_lost_confirm_c2", "label": "ロストを承知で自分の名を書き切る", "visible_conditions": [], "enabled_conditions": [], "disabled_reason": "", "required_check": "", "immediate_effects": [], "result_branches": {"default": {"effects": [], "ending_id": "e_cataloged"}}, "return_to_previous_scene": false}
+      ],
+      "terminal_ending_id": "",
+      "revisit_policy": "always",
+      "allow_voluntary_exit": false,
+      "exit_ending_id": ""
+    }
+  ],
+  "choices": [],
+  "checks": [
+    {"check_id": "s_foyer_k1", "type": "skill_any", "target_skill": ["目星", "鍵開け"], "selection_mode": "player_select", "growth_eligible": true, "result_branches": {"critical": {"text": "欠番と、内側から閉じ直す玄関錠の構造まで把握した。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}]}, "special": {"text": "百二十八番だけ札がない。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}]}, "success": {"text": "収蔵印と札の数が一つ合わない。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}]}, "failure": {"text": "瀬野が数え直し、欠番だけを確認した。十分かかる。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "advance_time", "amount": 10}]}, "fumble": {"text": "箱を落としたが、散った札から欠番が判明する。十五分を失う。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "advance_time", "amount": 15}]}}},
+    {"check_id": "s_foyer_k2", "type": "characteristic", "target_skill": ["@IDEA"], "selection_mode": "automatic", "growth_eligible": false, "result_branches": {"critical": {"text": "館は平面ではなく、選択の分岐を角として足している。", "effects": [{"type": "set_flag", "key": "f_room_suspicion", "value": true}]}, "special": {"text": "八角形のうち四面は図面に存在しない。", "effects": [{"type": "set_flag", "key": "f_room_suspicion", "value": true}]}, "success": {"text": "図面と空間の形が一致しない。", "effects": [{"type": "set_flag", "key": "f_room_suspicion", "value": true}]}, "failure": {"text": "形の違いだけは分かる。", "effects": []}, "fumble": {"text": "図面を読み違え、五分を失う。", "effects": [{"type": "advance_time", "amount": 5}]}}},
+    {"check_id": "s_gallery_san", "type": "san", "target_skill": ["@SAN"], "selection_mode": "automatic", "growth_eligible": false, "success_loss": 0, "failure_loss": 1, "result_branches": {"critical": {"text": "写真の変化を観察対象として保つ。", "effects": []}, "special": {"text": "自分の記憶と画像を切り分ける。", "effects": []}, "success": {"text": "消える人物を直視する。", "effects": []}, "failure": {"text": "顔を思い出せない感覚にSANを1失う。", "effects": []}, "fumble": {"text": "家族の一人を最初から知らなかった気がする。SANを1失う。", "effects": []}}},
+    {"check_id": "s_gallery_k1", "type": "skill_any", "target_skill": ["目星", "心理学"], "selection_mode": "player_select", "growth_eligible": true, "result_branches": {"critical": {"text": "修正ではなく、人物が後世の記憶から順に減っている。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}]}, "special": {"text": "同じ少女だけが年代順に薄くなる。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}]}, "success": {"text": "家族記録と肖像の人数が一致しない。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}]}, "failure": {"text": "額裏の人数メモから不一致だけ分かる。十分かかる。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}, {"type": "advance_time", "amount": 10}]}, "fumble": {"text": "自分まで写真にいた錯覚でSANを1失うが、人数差は記録できた。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}, {"type": "damage_san", "amount_expression": 1}]}}},
+    {"check_id": "s_gallery_k2", "type": "skill", "target_skill": ["図書館"], "selection_mode": "automatic", "growth_eligible": true, "result_branches": {"critical": {"text": "肖像の追加年と部屋の増築年が、家族の重大な選択日に一致する。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}]}, "special": {"text": "人物が減るたび、額と部屋が一つ増えた。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}]}, "success": {"text": "家族記録の変化と増室が連動している。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}]}, "failure": {"text": "額裏の施工票から増室の順だけ得る。十分かかる。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "advance_time", "amount": 10}]}, "fumble": {"text": "額を掛け直す間に十五分失うが、増室順は判明する。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "advance_time", "amount": 15}]}}},
+    {"check_id": "s_study_k1", "type": "skill", "target_skill": ["図書館"], "selection_mode": "automatic", "growth_eligible": true, "result_branches": {"critical": {"text": "分類は品物、出来事、人物の順。人物名の復元で下位記録を解放できる。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}]}, "special": {"text": "人物が出来事より上位という分類規則を得る。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}]}, "success": {"text": "館は人物を最上位に分類する。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}]}, "failure": {"text": "索引だけ写し取り、規則を得る。十五分かかる。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "advance_time", "amount": 15}]}, "fumble": {"text": "日誌の順を崩すが、瀬野が索引を復元する。二十分失う。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "advance_time", "amount": 20}]}}},
+    {"check_id": "s_study_k2", "type": "skill_any", "target_skill": ["心理学", "目星"], "selection_mode": "player_select", "growth_eligible": true, "result_branches": {"critical": {"text": "宗一郎は保存と家族愛を区別できず、名前を分類鍵にした。", "effects": [{"type": "set_flag", "key": "f_collector_motive", "value": true}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}]}, "special": {"text": "消失を防ぐため、名を索引にしたと分かる。", "effects": [{"type": "set_flag", "key": "f_collector_motive", "value": true}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}]}, "success": {"text": "宗一郎の執着が分類規則を作った。", "effects": [{"type": "set_flag", "key": "f_collector_motive", "value": true}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}]}, "failure": {"text": "遺書の反復語から「人物」「名前」だけ拾う。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "advance_time", "amount": 5}]}, "fumble": {"text": "宗一郎の声を自分の記憶と誤認しSANを1失うが、鍵語は残る。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "damage_san", "amount_expression": 1}]}}},
+    {"check_id": "s_dining_san", "type": "san", "target_skill": ["@SAN"], "selection_mode": "automatic", "growth_eligible": false, "success_loss": 0, "failure_loss": "1D2", "result_branches": {"critical": {"text": "空席を観察対象として記録する。", "effects": []}, "special": {"text": "食事の反復を冷静に数える。", "effects": []}, "success": {"text": "減るスープから目を逸らさない。", "effects": []}, "failure": {"text": "存在しない家族の食事にSANを失う。", "effects": []}, "fumble": {"text": "自分の席が用意されている錯覚にSANを失う。", "effects": []}}},
+    {"check_id": "s_dining_k1", "type": "skill_any", "target_skill": ["聞き耳", "心理学"], "selection_mode": "player_select", "growth_eligible": true, "result_branches": {"critical": {"text": "録音の呼名と皿の数から、澪が家族記録から後退している順を得る。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}]}, "special": {"text": "「澪」という第五の家族名を特定した。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}]}, "success": {"text": "五人目の家族が記録から欠けている。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}]}, "failure": {"text": "録音を書き起こし、第五の呼名だけ得る。十分かかる。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}, {"type": "advance_time", "amount": 10}]}, "fumble": {"text": "空席へ返事をしてSANを1失うが、呼名は確認できた。", "effects": [{"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}, {"type": "damage_san", "amount_expression": 1}]}}},
+    {"check_id": "s_dining_k2", "type": "characteristic", "target_skill": ["@IDEA"], "selection_mode": "automatic", "growth_eligible": false, "result_branches": {"critical": {"text": "最後の空欄を館外へ出し、人物名を上位索引へ戻せば反復は閉じる。", "effects": [{"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}]}, "special": {"text": "空席と欠番を同時に館外へ出す必要がある。", "effects": [{"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}]}, "success": {"text": "反復を終えるには、空欄を館の外へ移す。", "effects": [{"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}]}, "failure": {"text": "録音の末尾に「最後の皿を下げる」とあり、操作だけ得る。十分かかる。", "effects": [{"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}, {"type": "advance_time", "amount": 10}]}, "fumble": {"text": "空席の料理を片付ける間に十五分失うが、操作は分かる。", "effects": [{"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}, {"type": "advance_time", "amount": 15}]}}},
+    {"check_id": "s_guestroom_k1", "type": "skill_any", "target_skill": ["説得", "心理学"], "selection_mode": "player_select", "growth_eligible": true, "result_branches": {"critical": {"text": "瀬野に現在の依頼と本人の経歴を語らせ、完全に引き戻す。", "effects": [{"type": "set_flag", "key": "f_assistant_contact", "value": true}]}, "special": {"text": "瀬野は自分の名を繰り返し、扉を開ける。", "effects": [{"type": "set_flag", "key": "f_assistant_contact", "value": true}]}, "success": {"text": "瀬野を館の助手記憶から引き戻す。", "effects": [{"type": "set_flag", "key": "f_assistant_contact", "value": true}]}, "failure": {"text": "電話の履歴を見せ、時間をかけて引き戻す。十分かかる。", "effects": [{"type": "set_flag", "key": "f_assistant_contact", "value": true}, {"type": "advance_time", "amount": 10}]}, "fumble": {"text": "一時的に自分まで旧助手と思い込みSANを1失うが、瀬野は応答する。", "effects": [{"type": "set_flag", "key": "f_assistant_contact", "value": true}, {"type": "damage_san", "amount_expression": 1}]}}},
+    {"check_id": "s_guestroom_k2", "type": "skill", "target_skill": ["応急手当"], "selection_mode": "automatic", "growth_eligible": true, "result_branches": {"critical": {"text": "傷を処置し、瀬野の動揺も収める。", "effects": [{"type": "set_flag", "key": "f_assistant_treated", "value": true}]}, "special": {"text": "瀬野の腕を確実に処置する。", "effects": [{"type": "set_flag", "key": "f_assistant_treated", "value": true}]}, "success": {"text": "擦過傷を手当てする。", "effects": [{"type": "set_flag", "key": "f_assistant_treated", "value": true}]}, "failure": {"text": "止血だけ行う。瀬野は行動できる。", "effects": []}, "fumble": {"text": "包帯を巻き直して五分失う。", "effects": [{"type": "advance_time", "amount": 5}]}}},
+    {"check_id": "s_west_archive_k1", "type": "skill_any", "target_skill": ["図書館", "目星"], "selection_mode": "player_select", "growth_eligible": true, "result_branches": {"critical": {"text": "欠番四と空欄百二十八が同じ人物索引を指す。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}]}, "special": {"text": "欠番と人物優先規則を同時に得る。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}]}, "success": {"text": "棚の欠番と分類規則を確認する。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}]}, "failure": {"text": "瀬野と分担し、二十分かけて二つの情報を得る。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "advance_time", "amount": 20}]}, "fumble": {"text": "棚を崩してHPを1失うが、落ちた札から規則が判明する。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "damage_hp", "amount_expression": 1}]}}},
+    {"check_id": "s_west_archive_k2", "type": "skill", "target_skill": ["鍵開け"], "selection_mode": "automatic", "growth_eligible": true, "result_branches": {"critical": {"text": "錠を保ったまま四番棚を開き、庭の分岐を観察する。", "effects": [{"type": "add_item", "item_id": "item_shelf_tag"}]}, "special": {"text": "四番棚を静かに開く。", "effects": [{"type": "add_item", "item_id": "item_shelf_tag"}]}, "success": {"text": "四番棚から真鍮札を得る。", "effects": [{"type": "add_item", "item_id": "item_shelf_tag"}]}, "failure": {"text": "蝶番を外して開く。十五分かかる。", "effects": [{"type": "add_item", "item_id": "item_shelf_tag"}, {"type": "advance_time", "amount": 15}]}, "fumble": {"text": "棚角で手を切りHPを1失うが、札は得る。", "effects": [{"type": "add_item", "item_id": "item_shelf_tag"}, {"type": "damage_hp", "amount_expression": 1}]}}},
+    {"check_id": "s_impossible_corridor_san", "type": "san", "target_skill": ["@SAN"], "selection_mode": "automatic", "growth_eligible": false, "success_loss": 1, "failure_loss": "1D3", "result_branches": {"critical": {"text": "同時に続く家族史を構造として捉える。", "effects": []}, "special": {"text": "扉ごとの差を記録する。", "effects": []}, "success": {"text": "選ばれなかった時間の実在にSANを1失う。", "effects": []}, "failure": {"text": "複数の過去が同時に自分を知る感覚にSANを失う。", "effects": []}, "fumble": {"text": "どの過去が自分のものか揺らぎSANを失う。", "effects": []}}},
+    {"check_id": "s_impossible_corridor_k1", "type": "characteristic", "target_skill": ["@IDEA"], "selection_mode": "automatic", "growth_eligible": false, "result_branches": {"critical": {"text": "選択を観察するたび未選択側が一室として固定される。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}]}, "special": {"text": "扉を開ける行為が次の部屋を増やす。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}]}, "success": {"text": "館は過去の選択肢ごとに部屋を増やす。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}]}, "failure": {"text": "扉へ番号を振り、二十分かけて増室順を得る。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "advance_time", "amount": 20}]}, "fumble": {"text": "同じ廊下を一周しSANを1失うが、増室規則は確認できた。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "damage_san", "amount_expression": 1}]}}},
+    {"check_id": "s_impossible_corridor_k2", "type": "skill_any", "target_skill": ["聞き耳", "目星"], "selection_mode": "player_select", "growth_eligible": true, "result_branches": {"critical": {"text": "反復しない一音を追い、目録室と帰路を同時に特定する。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "set_flag", "key": "f_safe_route", "value": true}]}, "special": {"text": "食器音のずれが本来の廊下を示す。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "set_flag", "key": "f_safe_route", "value": true}]}, "success": {"text": "増室規則と目録室への道を確認する。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "set_flag", "key": "f_safe_route", "value": true}]}, "failure": {"text": "壁へ印を付け、十五分かけて道を固定する。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "advance_time", "amount": 15}]}, "fumble": {"text": "別の食堂へ迷い込みSANを1失うが、戻り道で規則を得る。", "effects": [{"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "damage_san", "amount_expression": 1}]}}},
+    {"check_id": "s_index_room_k1", "type": "skill", "target_skill": ["図書館"], "selection_mode": "automatic", "growth_eligible": true, "result_branches": {"critical": {"text": "空欄は収蔵品ではなく、目録を読む人物を指す可変索引だ。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "add_item", "item_id": "item_blank_index"}]}, "special": {"text": "百二十八番は来訪者を人物索引へ変える。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "add_item", "item_id": "item_blank_index"}]}, "success": {"text": "空欄が人物を分類する鍵だと分かる。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "add_item", "item_id": "item_blank_index"}]}, "failure": {"text": "全頁を撮影し、二十分かけて可変索引を特定する。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "add_item", "item_id": "item_blank_index"}, {"type": "advance_time", "amount": 20}]}, "fumble": {"text": "一瞬自分の名が印字されSANを1失うが、空欄を回収する。", "effects": [{"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "add_item", "item_id": "item_blank_index"}, {"type": "damage_san", "amount_expression": 1}]}}},
+    {"check_id": "s_index_room_k2", "type": "skill_any", "target_skill": ["説得", "言いくるめ"], "selection_mode": "player_select", "growth_eligible": true, "result_branches": {"critical": {"text": "宗一郎の最終記録を分類語で返し、欠番・家族・増室・人物索引・搬出を一つの終了手順へ統合した。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}, {"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}]}, "special": {"text": "最終記録の参照番号をたどり、五つの観察事実を終了手順へ統合した。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}, {"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}]}, "success": {"text": "記録済みの欠番、第五の家族、増室、人物索引を結び、名前を戻して空欄を外へ出す手順を得た。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}, {"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}]}, "failure": {"text": "参照頁を一枚ずつ並べ、十五分かけて五つの事実と終了文を再構成した。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}, {"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}, {"type": "advance_time", "amount": 15}]}, "fumble": {"text": "分類係を呼び寄せSANを1失うが、散った参照頁から五つの事実と終了文が完成した。", "effects": [{"type": "set_flag", "key": "f_clue_catalog_gap", "value": true}, {"type": "add_clue", "clue_id": "clue_catalog_gap"}, {"type": "set_flag", "key": "f_clue_family_mismatch", "value": true}, {"type": "add_clue", "clue_id": "clue_family_mismatch"}, {"type": "set_flag", "key": "f_clue_room_rule", "value": true}, {"type": "add_clue", "clue_id": "clue_room_rule"}, {"type": "set_flag", "key": "f_clue_classification_key", "value": true}, {"type": "add_clue", "clue_id": "clue_classification_key"}, {"type": "set_flag", "key": "f_clue_release_method", "value": true}, {"type": "add_clue", "clue_id": "clue_release_method"}, {"type": "damage_san", "amount_expression": 1}]}}},
+    {"check_id": "s_chase_san", "type": "san", "target_skill": ["@SAN"], "selection_mode": "automatic", "growth_eligible": false, "success_loss": 0, "failure_loss": "1D3", "result_branches": {"critical": {"text": "分類係を館の機能として見定める。", "effects": []}, "special": {"text": "札の音から距離を測る。", "effects": []}, "success": {"text": "追跡を現実の危険として受け止める。", "effects": []}, "failure": {"text": "自分の過去へ札が付く幻覚にSANを失う。", "effects": []}, "fumble": {"text": "家族名で呼ばれるたび記憶が揺らぎSANを失う。", "effects": []}}},
+    {"check_id": "s_chase_k1", "type": "skill_or_characteristic", "target_skill": ["回避", "@POW*5"], "selection_mode": "player_select", "growth_eligible": true, "result_branches": {"critical": {"text": "分類札を逆に扉へ掛け、最短路で玄関へ出る。", "effects": [{"type": "set_flag", "key": "f_chase_done", "value": true}]}, "special": {"text": "分類係を完全にかわす。", "effects": [{"type": "set_flag", "key": "f_chase_done", "value": true}]}, "success": {"text": "追跡を振り切り玄関へ着く。", "effects": [{"type": "set_flag", "key": "f_chase_done", "value": true}]}, "failure": {"text": "真鍮札で腕を切りHPを1失うが、玄関へ転がり出る。", "effects": [{"type": "set_flag", "key": "f_chase_done", "value": true}, {"type": "damage_hp", "amount_expression": 1}]}, "fumble": {"text": "札を付けられHPを1失うが、瀬野の声を頼りに脱出する。印が残る。", "effects": [{"type": "set_flag", "key": "f_chase_done", "value": true}, {"type": "damage_hp", "amount_expression": 1}, {"type": "add_status", "status_id": "marked_for_catalog", "scope": "session"}]}}}
+  ],
+  "conditions": [],
+  "effects": [],
+  "statuses": [
+    {"status_id": "marked_for_catalog", "display_name": "目録札の印", "persistence": "temporary", "scope": "session", "numeric_penalty": false, "lost_on_investigator_lost": true, "usage": "追跡失敗の物語記録。シナリオ終了時に消える。"},
+    {"status_id": "keeper_of_blank_index", "display_name": "空目録の管理者", "persistence": "persistent", "scope": "investigator", "numeric_penalty": false, "lost_on_investigator_lost": true, "usage": "館や目録、選ばれなかった履歴に関する後続シナリオの特殊テキスト条件。"}
+  ],
+  "flags": [
+    {"flag_id": "f_clue_catalog_gap", "description": "目録の欠番を把握", "requires": []},
+    {"flag_id": "f_clue_family_mismatch", "description": "家族人数の不一致を把握", "requires": []},
+    {"flag_id": "f_clue_room_rule", "description": "選択と増室の規則を把握", "requires": []},
+    {"flag_id": "f_clue_classification_key", "description": "人物優先の分類規則を把握", "requires": []},
+    {"flag_id": "f_clue_release_method", "description": "人物名復元と空欄搬出の終了手順を把握", "requires": []},
+    {"flag_id": "f_mio_restored", "description": "澪の名を記録へ戻した", "requires": []},
+    {"flag_id": "f_assistant_contact", "description": "瀬野を現在へ引き戻した", "requires": []},
+    {"flag_id": "f_assistant_rescued", "description": "瀬野の救出を優先した", "requires": ["f_assistant_contact"]},
+    {"flag_id": "f_assistant_treated", "description": "瀬野を手当てした", "requires": []},
+    {"flag_id": "f_reached_index", "description": "未選択目録室へ到達", "requires": []},
+    {"flag_id": "f_chase_started", "description": "任意追跡を開始", "requires": ["f_reached_index"]},
+    {"flag_id": "f_chase_done", "description": "任意追跡を完了", "requires": ["f_chase_started"]}
+  ],
+  "clues": [
+    {"clue_id": "clue_catalog_gap", "name": "欠番の目録", "flag_id": "f_clue_catalog_gap", "required": true, "paths": [{"scene": "s_foyer", "check": "s_foyer_k1"}, {"scene": "s_west_archive", "check": "s_west_archive_k1"}, {"scene": "s_index_room", "check": "s_index_room_k2"}], "requires": []},
+    {"clue_id": "clue_family_mismatch", "name": "家族人数の不一致", "flag_id": "f_clue_family_mismatch", "required": true, "paths": [{"scene": "s_gallery", "check": "s_gallery_k1"}, {"scene": "s_dining", "check": "s_dining_k1"}, {"scene": "s_index_room", "check": "s_index_room_k2"}], "requires": []},
+    {"clue_id": "clue_room_rule", "name": "選択と増室の規則", "flag_id": "f_clue_room_rule", "required": true, "paths": [{"scene": "s_gallery", "check": "s_gallery_k2"}, {"scene": "s_impossible_corridor", "check": "s_impossible_corridor_k1"}, {"scene": "s_impossible_corridor", "check": "s_impossible_corridor_k2"}, {"scene": "s_index_room", "check": "s_index_room_k2"}], "requires": []},
+    {"clue_id": "clue_classification_key", "name": "人物優先の分類規則", "flag_id": "f_clue_classification_key", "required": true, "paths": [{"scene": "s_study", "check": "s_study_k1"}, {"scene": "s_study", "check": "s_study_k2"}, {"scene": "s_west_archive", "check": "s_west_archive_k1"}, {"scene": "s_index_room", "check": "s_index_room_k1"}, {"scene": "s_index_room", "check": "s_index_room_k2"}], "requires": []},
+    {"clue_id": "clue_release_method", "name": "館を閉じる手順", "flag_id": "f_clue_release_method", "required": true, "paths": [{"scene": "s_dining", "check": "s_dining_k2"}, {"scene": "s_index_room", "check": "s_index_room_k2"}], "requires": []}
+  ],
+  "items": [
+    {"item_id": "item_shelf_tag", "name": "四番棚の真鍮札", "category": "key_item", "start_owned": false, "source": "s_west_archive_k2", "also_grants": []},
+    {"item_id": "item_blank_index", "name": "百二十八番の空目録", "category": "document", "start_owned": false, "source": ["s_index_room_k1", "s_resolution_c3"], "also_grants": []}
+  ],
+  "npcs": [
+    {"npc_id": "npc_seno", "name": "瀬野 梓", "role": "遺品整理会社の助手・同行者", "present": true},
+    {"npc_id": "npc_kuze", "name": "久世 遼", "role": "相続人・電話連絡", "present": false},
+    {"npc_id": "npc_takamine", "name": "高峰 宗一郎", "role": "故人の蒐集家・記録越し", "present": false},
+    {"npc_id": "npc_mio", "name": "高峰 澪", "role": "家族記録から消された娘・別の時間の像", "present": false}
+  ],
+  "locations": [
+    {"location_id": "loc_gate", "name": "高峰邸の門前", "scene_ids": ["s_intro"]},
+    {"location_id": "loc_foyer", "name": "八角形の玄関ホール", "scene_ids": ["s_foyer"]},
+    {"location_id": "loc_gallery", "name": "肖像画廊", "scene_ids": ["s_gallery"]},
+    {"location_id": "loc_study", "name": "宗一郎の書斎", "scene_ids": ["s_study"]},
+    {"location_id": "loc_dining", "name": "五人分の食堂", "scene_ids": ["s_dining"]},
+    {"location_id": "loc_guestroom", "name": "記憶を保存する客間", "scene_ids": ["s_guestroom"]},
+    {"location_id": "loc_west_archive", "name": "西収蔵庫", "scene_ids": ["s_west_archive"]},
+    {"location_id": "loc_impossible_corridor", "name": "増え続ける廊下", "scene_ids": ["s_impossible_corridor", "s_chase"]},
+    {"location_id": "loc_index_room", "name": "未選択目録室", "scene_ids": ["s_index_room", "s_resolution", "s_lost_warning", "s_lost_confirm"]}
+  ],
+  "enemies": [{"enemy_id": "enemy_cataloger", "name": "分類係", "combat": false, "usage": "任意追跡のみ。倒す対象ではない。"}],
+  "flavor_texts": [
+    {"flavor_id": "flavor_threshold", "text": "敷居の傷が、出入りした人数より一筋多い。"},
+    {"flavor_id": "flavor_lost_future", "text": "選ばなかった人生にも、食卓と帰宅時刻がある。"}
+  ],
+  "source_notes": [
+    {"type": "original", "note": "舞台、人物、事件、文章、分類と増室のギミックはすべて本作オリジナル。"},
+    {"type": "rights", "note": "既存邦訳、既存TRPGシナリオ、第三者固有設定の引用・流用なし。神格名は本文に出さない。"}
+  ],
+  "endings": [
+    {"ending_id": "e_release", "name": "家族を数え直す", "classification": "完全解決", "body": "探索者は澪の名を人物索引へ戻し、百二十八番の空目録を玄関の外へ運ぶ。廊下の扉は一つずつ閉じ、写真には五人が残った。選ばれなかった人生は消えない。ただ、現実の家族を押し退ける保存をやめた。夜明け、高峰邸は図面どおりの四角へ戻る。", "lost": false, "priority": 1, "titles": ["家族を数える者"], "requirements": [{"type": "flag", "key": "f_clue_catalog_gap", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_family_mismatch", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_room_rule", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_classification_key", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_release_method", "operator": "eq", "value": true}], "via_choice_id": "s_resolution_c1", "on_reach_effects": [], "rewards": [{"type": "title", "value": "家族を数える者"}]},
+    {"ending_id": "e_seal", "name": "閉じた目録室", "classification": "部分解決", "body": "真鍮札を裏返し、未選択目録室の扉を封じた。増えた廊下は壁へ沈む。肖像の人数は戻らず、空席の食事も止まらない。それでも館は、次の来訪者を空欄へ呼び込めなくなった。久世は何も知らず、売却の手続きを進める。", "lost": false, "priority": 2, "titles": [], "requirements": [{"type": "flag", "key": "f_clue_room_rule", "operator": "eq", "value": true}, {"type": "flag", "key": "f_clue_classification_key", "operator": "eq", "value": true}], "via_choice_id": "s_resolution_c2", "on_reach_effects": [], "rewards": []},
+    {"ending_id": "e_escape", "name": "敷居の外", "classification": "生還・退去", "body": "探索者は玄関を抜け、門の外へ出た。館は追ってこない。目録も家族の数も合わないままだが、完全解決しなくても生きて帰れる。翌朝、久世から不在着信が三件入る。そのうち一件の発信者名だけが、高峰澪になっていた。", "lost": false, "priority": 3, "titles": [], "requirements": [], "via_choice_id": "s_foyer_c5", "on_reach_effects": [], "rewards": []},
+    {"ending_id": "e_rescue", "name": "二人分の帰路", "classification": "生還・救出", "body": "瀬野は門を越えてから、自分の名をもう一度言った。写真に残った旧助手の顔は消え、彼女の履歴は現在へ戻る。館の真相は未解決でも、同行者を一人で空席にしなかった。二人の背後で、五人分の食器音が朝まで続く。", "lost": false, "priority": 4, "titles": ["同行者"], "requirements": [{"type": "flag", "key": "f_assistant_rescued", "operator": "eq", "value": true}], "via_choice_id": "s_guestroom_c1", "on_reach_effects": [], "rewards": [{"type": "title", "value": "同行者"}]},
+    {"ending_id": "e_profit", "name": "価値ある空欄", "classification": "失敗・利益", "body": "空目録は希少資料として高く評価され、依頼は完了扱いになった。だが高峰邸の部屋は翌月も増え、内覧者が一人、家族写真へ加わる。探索者の書庫では、百二十八番の紙面が毎夜新しい名前を試している。利益は得た。館の分類も持ち帰った。", "lost": false, "priority": 5, "titles": ["空欄の値付け人"], "requirements": [], "via_choice_id": "s_resolution_c3", "on_reach_effects": [], "rewards": [{"type": "title", "value": "空欄の値付け人"}]},
+    {"ending_id": "e_curator", "name": "空欄の管理者", "classification": "特殊", "body": "探索者は空欄を誰にも渡さず、増える部屋を一つずつ閉じる管理者になった。館外へは戻れる。ただし、選ばれなかった履歴を見つけるたび、どの人生を記録しどれを閉じるか判断する役目が残る。掌には白紙の索引だけが消えずに残った。", "lost": false, "priority": 6, "titles": ["空欄の管理者"], "requirements": [{"type": "flag", "key": "f_clue_classification_key", "operator": "eq", "value": true}], "via_choice_id": "s_resolution_c4", "on_reach_effects": [{"type": "add_status", "status_id": "keeper_of_blank_index", "scope": "investigator"}], "rewards": [{"type": "title", "value": "空欄の管理者"}]},
+    {"ending_id": "e_cataloged", "name": "百二十八番", "classification": "収蔵・ロスト", "body": "名を書き終えると、探索者の人生は高峰家の一室になった。外の記録から名が薄れ、写真には最初からいた家族が一人増える。毎晩、存在しない席へ食事を運び、来訪者が空欄を読むのを待つ。探索者は死亡ではなく、選ばれなかった人物として固定された。", "lost": true, "priority": 7, "titles": ["百二十八番"], "requirements": [], "via_choice_id": "s_lost_confirm_c2", "on_reach_effects": [], "rewards": [{"type": "title", "value": "百二十八番"}]}
+  ],
+  "metadata": {
+    "production_state": "frozen",
+    "authored_for": "canonical schema 1.0",
+    "markdown_source_of_truth": true,
+    "allow_survival_without_full_resolution": true,
+    "nox_foreshadowing": ["threshold", "lost_future"],
+    "nox_affinity_reason_logging": "各add_nox_affinityは固有choice_id・選択ラベル・default branch textに理由を保持し、choiceイベントとeffectイベントの連続記録で監査する。",
+    "myth_skill_award": 0,
+    "optional_chase": true,
+    "direct_deity_encounter": false,
+    "first_time_kill": false
+  }
+}

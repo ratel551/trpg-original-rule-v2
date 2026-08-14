@@ -1,0 +1,416 @@
+{
+  "schema_version": "2.0",
+  "schema_major": 2,
+  "ruleset_id": "original_rule_system_v1",
+  "scenario_id": "SCN_001",
+  "scenario_version": "2.0.0-draft.1",
+  "title": "空室の灯",
+  "summary": "二か月前に失踪した知人・深瀬累の部屋を片付けるため、探索者は陽和荘を訪れる。空室のはずの三〇五号室には毎夜灯りがつき、誰もいない生活だけが今日を繰り返している。",
+  "development_only": false,
+  "initial_scene_id": "scene_intro",
+  "statuses": [
+    {"status_id": "status_wound_minor", "name": "軽傷", "persistence": "temporary", "description": "暗い台所で負った浅い切り傷。数値ペナルティはない。"},
+    {"status_id": "echo_of_empty_room", "name": "空室の残響", "persistence": "persistent", "description": "今日を終える瞬間、誰もいない部屋へ留まりたい名残を感じる。数値ペナルティはない。"}
+  ],
+  "items": [
+    {"item_id": "item_flashlight", "name": "懐中電灯", "description": "暗所調査用の小型灯。"},
+    {"item_id": "item_bandage", "name": "包帯", "description": "軽傷の手当に使える。"},
+    {"item_id": "item_key_305", "name": "三〇五号室の合鍵", "description": "管理人・森が預かる合鍵。"},
+    {"item_id": "item_fukase_notebook", "name": "深瀬の手帳", "description": "翌日の約束と毎日の支度が記されている。"},
+    {"item_id": "item_household_notes", "name": "家計簿とカレンダー", "description": "失踪後も続いた生活の規則を示す。"},
+    {"item_id": "item_chizuru_number", "name": "千鶴の連絡先", "description": "深瀬累の姉へつながる番号。"}
+  ],
+  "magic": [],
+  "scenes": [
+    {
+      "scene_id": "scene_intro",
+      "title": "陽和荘・夕暮れ",
+      "text": "二か月前、深瀬累は消えた。事件でも事故でもないと警察は言い、それきりになった。\nあなたに届いたのは、彼の部屋を片付けてほしいという事務的な依頼だ。かつて同じ職場にいた、それだけの縁。\n夕暮れの陽和荘は、外壁の塗装がまだらに剥げている。三階のいちばん端――三〇五号室の窓に、灯りがついていた。\n空室のはずだった。",
+      "enter_effects": [
+        {"type": "add_item", "item_id": "item_flashlight", "inventory_slot": "scenario"},
+        {"type": "add_item", "item_id": "item_bandage", "inventory_slot": "scenario"}
+      ],
+      "choices": [
+        {"choice_id": "choice_intro_examine", "text": "郵便受けと外観を確かめる", "next_scene_id": "scene_entrance"},
+        {"choice_id": "choice_intro_manager", "text": "すぐ管理人を訪ねる", "next_scene_id": "scene_manager"}
+      ],
+      "metadata": {"background_id": "loc_exterior"}
+    },
+    {
+      "scene_id": "scene_entrance",
+      "title": "陽和荘・エントランス",
+      "text": "曇りガラスの自動扉は半分しか開かない。ロビーは蛍光灯の白い光で、床のリノリウムが濡れたように光っている。\n壁一面の集合郵便受け。三〇五の投入口だけが、口を薄く開けていた。",
+      "choices": [
+        {"choice_id": "choice_entrance_mailbox", "text": "三〇五号室の郵便受けを調べる", "check_id": "chk_entrance_mailbox"},
+        {"choice_id": "choice_entrance_manager", "text": "管理人室へ向かう", "next_scene_id": "scene_manager"},
+        {"choice_id": "choice_entrance_hallway", "text": "階段で三階へ向かう", "next_scene_id": "scene_hallway"}
+      ],
+      "metadata": {"background_id": "loc_entrance"}
+    },
+    {
+      "scene_id": "scene_manager",
+      "title": "管理人室",
+      "text": "窓口の奥で、管理人の森敬三は湯呑みを両手で包んでいた。合鍵の束が壁で小さく鳴る。\n「三〇五ね……ええ、片付けの方。聞いてます」\n視線が一度だけ、天井の――三階の方へ動いた。",
+      "choices": [
+        {"choice_id": "choice_manager_key", "text": "事情を説明して合鍵を借りる", "check_id": "chk_manager_key"},
+        {"choice_id": "choice_manager_records", "text": "検針記録を見せてもらう", "check_id": "chk_manager_records"},
+        {"choice_id": "choice_manager_motive", "text": "森が隠している不安を読む", "check_id": "chk_manager_motive"},
+        {"choice_id": "choice_manager_entrance", "text": "エントランスへ戻る", "next_scene_id": "scene_entrance"},
+        {"choice_id": "choice_manager_hallway", "text": "三階へ向かう", "next_scene_id": "scene_hallway"}
+      ],
+      "metadata": {"background_id": "loc_manager", "speaker_id": "npc_mori", "speaker_name": "森 敬三"}
+    },
+    {
+      "scene_id": "scene_hallway",
+      "title": "三階廊下",
+      "text": "三階の廊下は、蛍光灯が一本だけ切れかけて明滅している。\n三〇四と三〇五の扉が並ぶ。三〇五の扉の下から細く光が漏れていた。足元には点々と、濡れた小さな足跡。犬でも人でもない。爪の跡が四つある。\n見つめるほど、足跡の間隔が自分の呼吸と揃っていく。",
+      "enter_effects": [{"type": "modify_erosion", "amount": 2, "once_per_session": true, "effect_once_key": "once_hallway_boundary_exposure"}],
+      "choices": [
+        {"choice_id": "choice_hallway_listen", "text": "扉越しに耳を澄ます", "check_id": "chk_hallway_listen"},
+        {"choice_id": "choice_hallway_tracks", "text": "濡れた足跡の違和感を追う", "check_id": "chk_hallway_tracks"},
+        {"choice_id": "choice_hallway_lock", "text": "扉の錠を工具で開ける", "check_id": "chk_hallway_lock"},
+        {"choice_id": "choice_hallway_neighbor", "text": "三〇四号室を訪ねる", "next_scene_id": "scene_neighbor"},
+        {
+          "choice_id": "choice_hallway_enter",
+          "text": "三〇五号室に入る",
+          "conditions": [{"type": "any", "conditions": [
+            {"type": "flag_equals", "flag_id": "flag_has_key", "value": true},
+            {"type": "flag_equals", "flag_id": "flag_lock_picked", "value": true},
+            {"type": "flag_equals", "flag_id": "flag_neighbor_help", "value": true}
+          ]}],
+          "next_scene_id": "scene_living"
+        },
+        {"choice_id": "choice_hallway_entrance", "text": "一階へ戻る", "next_scene_id": "scene_entrance"}
+      ],
+      "metadata": {"background_id": "loc_hallway_3f"}
+    },
+    {
+      "scene_id": "scene_neighbor",
+      "title": "三〇四号室・立花綾乃",
+      "text": "ドアチェーンの隙間から、寝不足の目がのぞく。\n「……深瀬さんの知り合いですか。あの音、あなたにも聞こえます？　毎晩、判で押したみたいに同じ時間に」\n立花綾乃の手は、ドアノブを握ったまま白くなっている。",
+      "choices": [
+        {"choice_id": "choice_neighbor_reassure", "text": "綾乃を落ち着かせて話を聞く", "check_id": "chk_neighbor_reassure"},
+        {"choice_id": "choice_neighbor_last_night", "text": "最後の夜の音と様子を確かめる", "check_id": "chk_neighbor_last_night"},
+        {
+          "choice_id": "choice_neighbor_phone",
+          "text": "教えられた番号へ電話する",
+          "conditions": [{"type": "item_present", "item_id": "item_chizuru_number"}],
+          "next_scene_id": "scene_phone"
+        },
+        {"choice_id": "choice_neighbor_return", "text": "廊下へ戻る", "next_scene_id": "scene_hallway"}
+      ],
+      "metadata": {"background_id": "loc_hallway_3f", "speaker_id": "npc_tachibana", "speaker_name": "立花 綾乃"}
+    },
+    {
+      "scene_id": "scene_living",
+      "title": "三〇五号室・居室",
+      "text": "鍵を回すと、扉は思ったより軽く開いた。中は生活の途中のようだった。\n畳まれかけた洗濯物。読みさしの文庫。机の電気スタンドが、誰も触れていないのに灯っている。\n空気は締め切った部屋の匂いがしない。ついさっきまで人がいた――そう錯覚させる、かすかな体温のようなもの。",
+      "enter_effects": [{"type": "modify_erosion", "amount": 4}],
+      "choices": [
+        {"choice_id": "choice_living_search", "text": "机と生活の痕跡を詳しく調べる", "check_id": "chk_living_search"},
+        {
+          "choice_id": "choice_living_closure",
+          "text": "手帳と生活の規則から、終わらせ方を組み立てる",
+          "conditions": [{"type": "all", "conditions": [
+            {"type": "flag_equals", "flag_id": "flag_clue_routine", "value": true},
+            {"type": "flag_equals", "flag_id": "flag_clue_promise", "value": true}
+          ]}],
+          "check_id": "chk_living_closure"
+        },
+        {"choice_id": "choice_living_cleanup", "text": "依頼どおり部屋を片付ける", "check_id": "chk_living_cleanup"},
+        {"choice_id": "choice_living_kitchen", "text": "台所と浴室を見る", "next_scene_id": "scene_kitchen"},
+        {"choice_id": "choice_living_hallway", "text": "いったん廊下へ出る", "next_scene_id": "scene_hallway"},
+        {"choice_id": "choice_living_climax", "text": "灯りの呼吸が深くなるまで見届ける", "next_scene_id": "scene_climax"}
+      ],
+      "metadata": {"background_id": "loc_room_living"}
+    },
+    {
+      "scene_id": "scene_kitchen",
+      "title": "三〇五号室・台所",
+      "text": "台所は暗い。窓の外の常夜灯が、流しのステンレスに細く反射している。\nコンロの上で薬缶が傾いだまま止まっていた。触れると、まだ生ぬるい。冷蔵庫の牛乳も切りかけの林檎も、二か月前のはずなのに傷んでいない。",
+      "choices": [
+        {"choice_id": "choice_kitchen_search", "text": "懐中電灯で台所を調べる", "check_id": "chk_kitchen_search"},
+        {"choice_id": "choice_kitchen_dark", "text": "灯りを点けず、奥へ手を伸ばす", "check_id": "chk_kitchen_hazard"},
+        {
+          "choice_id": "choice_kitchen_treat",
+          "text": "包帯で軽傷を手当てする",
+          "conditions": [{"type": "all", "conditions": [
+            {"type": "status_present", "status_id": "status_wound_minor"},
+            {"type": "item_present", "item_id": "item_bandage"}
+          ]}],
+          "check_id": "chk_kitchen_treat"
+        },
+        {"choice_id": "choice_kitchen_return", "text": "居室へ戻る", "next_scene_id": "scene_living"}
+      ],
+      "metadata": {"background_id": "loc_room_kitchen"}
+    },
+    {
+      "scene_id": "scene_phone",
+      "title": "深瀬千鶴への電話",
+      "text": "呼び出し音が五つ。掠れた女の声が応じる。\n「……累の？　あの子、まだあの部屋に？」\n沈黙のあと、姉の千鶴は低く言った。\n「約束してたんです。翌日、みどり橋で。あの子、来なかった。いつもそう。先延ばしにして」",
+      "choices": [
+        {"choice_id": "choice_phone_truth", "text": "急かさず、果たされなかった約束を聞く", "check_id": "chk_phone_truth"},
+        {"choice_id": "choice_phone_return", "text": "通話を終えて三〇五号室へ戻る", "next_scene_id": "scene_living"}
+      ],
+      "metadata": {"background_id": "loc_room_living", "speaker_id": "npc_chizuru", "speaker_name": "深瀬 千鶴"}
+    },
+    {
+      "scene_id": "scene_climax",
+      "title": "終わらない今日",
+      "text": "時計の針が、深瀬の帰宅時刻をなぞる。スタンドの光が呼吸するように強くなる。\n誰もいない部屋で、洗濯物が畳まれていく。薬缶がまた火にかかろうとする。輪郭だけの誰かが、明日の支度をしている。\nその輪郭が、ふとあなたの方を向いた。空いた場所を譲るように。ここにいれば、明日はずっと来ない。",
+      "enter_effects": [{"type": "modify_erosion", "amount": 6}],
+      "choices": [
+        {
+          "choice_id": "choice_climax_release",
+          "text": "支度を終え、深瀬を見送って灯りを消す",
+          "conditions": [{"type": "flag_equals", "flag_id": "flag_clue_closure", "value": true}],
+          "ending_id": "end_release"
+        },
+        {
+          "choice_id": "choice_climax_partial",
+          "text": "深瀬の名を呼び、そっと立ち去る",
+          "conditions": [{"type": "any", "conditions": [
+            {"type": "flag_equals", "flag_id": "flag_clue_routine", "value": true},
+            {"type": "flag_equals", "flag_id": "flag_clue_promise", "value": true}
+          ]}],
+          "ending_id": "end_partial"
+        },
+        {
+          "choice_id": "choice_climax_survive",
+          "text": "依頼された片付けだけを終えて出る",
+          "conditions": [{"type": "flag_equals", "flag_id": "flag_cleanup_done", "value": true}],
+          "ending_id": "end_survive"
+        },
+        {"choice_id": "choice_climax_flee", "text": "説明のつかないものから逃げる", "ending_id": "end_flee"},
+        {"choice_id": "choice_climax_sit", "text": "譲られた場所に座ってみる", "next_scene_id": "scene_sync"}
+      ],
+      "metadata": {"background_id": "loc_room_living"}
+    },
+    {
+      "scene_id": "scene_sync",
+      "title": "空いた場所",
+      "text": "座った瞬間、時間の縁がやわらかくなる。今日がずっと続く。誰にも会わなくていい。約束も、明日もいらない。\n――ふいに廊下で足音。濡れた、小さな足音が近づき、扉の前で止まった。今なら、まだ立てる。",
+      "enter_effects": [{"type": "modify_erosion", "amount": 8}],
+      "choices": [
+        {"choice_id": "choice_sync_evade", "text": "身体を投げ出すように椅子から離れる", "check_id": "chk_sync_evade"},
+        {"choice_id": "choice_sync_will", "text": "自分の明日を思い出し、意志で立ち上がる", "check_id": "chk_sync_will"},
+        {"choice_id": "choice_sync_vanish", "text": "このまま今日に留まる", "ending_id": "end_vanish"}
+      ],
+      "metadata": {"background_id": "loc_room_living"}
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "chk_entrance_mailbox", "type": "original_check", "ability_id": "sense", "skill_id": "observation", "difficulty": "easy", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "投入口の奥から、翌日の待ち合わせを記した走り書きまで見つける。郵便物は二か月分あるのに、生活だけが途切れていない。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_absence", "value": true}, {"type": "set_flag", "flag_id": "flag_clue_promise", "value": true}]},
+        "connection": {"text": "未回収の郵便物と、深瀬が戻った形跡のなさを確認する。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_absence", "value": true}]},
+        "severance": {"text": "古い郵便物が詰まっていることしか分からない。"},
+        "erosion": {"text": "投入口の闇から、自分宛ての封筒が押し返された気がした。", "effects": [{"type": "modify_erosion", "amount": 2}]}
+      }
+    },
+    {
+      "check_id": "chk_manager_key", "type": "skill_any", "skill_ids": ["persuasion", "deception"], "difficulty": "normal", "scenario_modifier": 5, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "森は合鍵を渡し、自分も毎夜の灯りを見ていたと打ち明ける。", "effects": [{"type": "set_flag", "flag_id": "flag_has_key", "value": true}, {"type": "add_item", "item_id": "item_key_305", "inventory_slot": "scenario"}, {"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}]},
+        "connection": {"text": "依頼の正当性を認めた森から合鍵を借りる。", "effects": [{"type": "set_flag", "flag_id": "flag_has_key", "value": true}, {"type": "add_item", "item_id": "item_key_305", "inventory_slot": "scenario"}]},
+        "severance": {"text": "森は責任を恐れ、合鍵を渡さない。隣人の協力か工具が必要だ。"},
+        "erosion": {"text": "合鍵の束が、三〇五の鍵だけを避けるように揺れた。森は窓口を閉める。", "effects": [{"type": "modify_erosion", "amount": 2}]}
+      }
+    },
+    {
+      "check_id": "chk_manager_records", "type": "original_check", "ability_id": "intellect", "skill_id": "investigation", "difficulty": "normal", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "検針値が失踪後も同じ周期で増え、部屋へ人が入った記録がないことまで突き止める。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}, {"type": "set_flag", "flag_id": "flag_clue_absence", "value": true}]},
+        "connection": {"text": "電気と水道が、毎日ほぼ同じ時刻にわずかだけ使われている。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}]},
+        "severance": {"text": "古い帳面の数字を意味ある形に整理できない。"},
+        "erosion": {"text": "今日の欄に、自分がこれから使うはずの水量が記されている。", "effects": [{"type": "modify_erosion", "amount": 3}]}
+      }
+    },
+    {
+      "check_id": "chk_manager_motive", "type": "original_check", "ability_id": "social", "skill_id": "psychology", "difficulty": "easy", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "森が灯りを恐れながら、誰かが帰宅しているのだと思いたがっていることが分かる。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}]},
+        "connection": {"text": "森は三階の異常を知り、責任問題を恐れている。"},
+        "severance": {"text": "森は事務的な態度を崩さない。"},
+        "erosion": {"text": "一瞬だけ、森の口が自分と同じ言葉を先に発したように見えた。", "effects": [{"type": "modify_erosion", "amount": 2}]}
+      }
+    },
+    {
+      "check_id": "chk_hallway_listen", "type": "original_check", "ability_id": "sense", "skill_id": "listening", "difficulty": "normal", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "薬缶、洗濯物、ページをめくる音が毎回まったく同じ間隔で繰り返されている。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}]},
+        "connection": {"text": "生活音には、人の迷いや偶然がない。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}]},
+        "severance": {"text": "遠くで薬缶が鳴ったようにしか聞こえない。"},
+        "erosion": {"text": "扉の向こうから、自分の呼吸だけが一拍早く返ってくる。", "effects": [{"type": "modify_erosion", "amount": 3}]}
+      }
+    },
+    {
+      "check_id": "chk_hallway_tracks", "type": "original_check", "ability_id": "sense", "skill_id": "intuition", "difficulty": "normal", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "足跡は部屋から出たのではない。『明日』から戻り、扉の前で消えている。", "effects": [{"type": "set_flag", "flag_id": "flag_tracks_understood", "value": true}, {"type": "modify_boundary_knowledge", "amount": 1, "reason": "時間の継ぎ目を体系的に理解した"}]},
+        "connection": {"text": "足跡はどの生物とも合わず、扉の手前で突然始まっている。", "effects": [{"type": "set_flag", "flag_id": "flag_tracks_seen", "value": true}]},
+        "severance": {"text": "濡れた跡は蛍光灯の明滅に紛れて見失う。"},
+        "erosion": {"text": "自分の足元にも四つ爪の濡れ跡が重なる。", "effects": [{"type": "modify_erosion", "amount": 3}]}
+      }
+    },
+    {
+      "check_id": "chk_hallway_lock", "type": "original_check", "ability_id": "agility", "skill_id": "craft", "difficulty": "hard", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "錠を傷つけず開け、内側から何度も施錠された摩耗にも気づく。", "effects": [{"type": "set_flag", "flag_id": "flag_lock_picked", "value": true}, {"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}]},
+        "connection": {"text": "工具で錠を開ける。", "effects": [{"type": "set_flag", "flag_id": "flag_lock_picked", "value": true}]},
+        "severance": {"text": "錠は開かない。合鍵か隣人の協力が必要だ。"},
+        "erosion": {"text": "触れていないはずの工具が、内側から回された。", "effects": [{"type": "modify_erosion", "amount": 2}]}
+      }
+    },
+    {
+      "check_id": "chk_neighbor_reassure", "type": "skill_any", "skill_ids": ["persuasion", "psychology"], "difficulty": "normal", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "綾乃は毎夜の生活音と、千鶴の連絡先を渡し、非常用の解錠具も貸してくれる。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}, {"type": "set_flag", "flag_id": "flag_neighbor_help", "value": true}, {"type": "add_item", "item_id": "item_chizuru_number", "inventory_slot": "scenario"}]},
+        "connection": {"text": "綾乃は同じ生活音が毎夜繰り返されると証言し、千鶴の番号を教える。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}, {"type": "set_flag", "flag_id": "flag_neighbor_help", "value": true}, {"type": "add_item", "item_id": "item_chizuru_number", "inventory_slot": "scenario"}]},
+        "severance": {"text": "綾乃は怯え、ドアを閉じる。だが少しして、三〇五から毎夜音がするという走り書きと非常用の解錠具が、ドアの下から押し出される。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}, {"type": "set_flag", "flag_id": "flag_neighbor_help", "value": true}]},
+        "erosion": {"text": "綾乃の声に、扉の向こうの生活音がぴたりと重なる。", "effects": [{"type": "modify_erosion", "amount": 3}]}
+      }
+    },
+    {
+      "check_id": "chk_neighbor_last_night", "type": "skill_any", "skill_ids": ["listening", "psychology"], "difficulty": "easy", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "深瀬は『明日は行く』と何度も言い、翌朝を迎える直前に生活音だけを残して消えた。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_promise", "value": true}]},
+        "connection": {"text": "最後の夜、深瀬は姉との約束を気にしていた。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_promise", "value": true}]},
+        "severance": {"text": "綾乃の記憶は恐怖で途切れている。"},
+        "erosion": {"text": "話を聞くうち、自分が扉の内側にいた記憶が混じる。", "effects": [{"type": "modify_erosion", "amount": 3}]}
+      }
+    },
+    {
+      "check_id": "chk_living_search", "type": "original_check", "ability_id": "sense", "skill_id": "observation", "difficulty": "normal", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "手帳、家計簿、千鶴の番号を見つける。記録はすべて『明日は終わらせる』という同じ支度へ収束している。", "effects": [{"type": "add_item", "item_id": "item_fukase_notebook", "inventory_slot": "scenario"}, {"type": "add_item", "item_id": "item_household_notes", "inventory_slot": "scenario"}, {"type": "add_item", "item_id": "item_chizuru_number", "inventory_slot": "scenario"}, {"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}, {"type": "set_flag", "flag_id": "flag_clue_promise", "value": true}]},
+        "connection": {"text": "深瀬の手帳と家計簿を見つけ、繰り返す支度と翌日の約束を知る。", "effects": [{"type": "add_item", "item_id": "item_fukase_notebook", "inventory_slot": "scenario"}, {"type": "add_item", "item_id": "item_household_notes", "inventory_slot": "scenario"}, {"type": "add_item", "item_id": "item_chizuru_number", "inventory_slot": "scenario"}, {"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}, {"type": "set_flag", "flag_id": "flag_clue_promise", "value": true}]},
+        "severance": {"text": "読みさしの文庫と日用品しか目に入らない。"},
+        "erosion": {"text": "手帳の今日の日付に、自分の筆跡で『帰らない』と書かれていた。", "effects": [{"type": "modify_erosion", "amount": 4}]}
+      }
+    },
+    {
+      "check_id": "chk_living_closure", "type": "original_check", "ability_id": "intellect", "skill_id": "investigation", "difficulty": "hard", "scenario_modifier": 5, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "この現象は深瀬を留める部屋ではなく、深瀬が終えられなかった『今日』だ。支度を完成させ、明日へ送り出せば灯りを消せる。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_closure", "value": true}, {"type": "modify_boundary_knowledge", "amount": 1, "reason": "反復する時間境界の閉じ方を理解した"}]},
+        "connection": {"text": "支度を終え、約束を引き受けて灯りを消すことが、深瀬を明日へ送る方法だと理解する。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_closure", "value": true}]},
+        "severance": {"text": "二つの手掛かりはつながるが、終わらせ方を確信できない。"},
+        "erosion": {"text": "理解しかけた瞬間、自分の明日まで部屋の支度に組み込まれる。", "effects": [{"type": "modify_erosion", "amount": 5}]}
+      }
+    },
+    {
+      "check_id": "chk_living_cleanup", "type": "automatic_success", "difficulty": "normal", "records_skill_use": false,
+      "outcomes": {
+        "resonance": {"text": "未使用。"},
+        "connection": {"text": "段ボールへ日用品を収め、依頼された片付けを終える。", "effects": [{"type": "set_flag", "flag_id": "flag_cleanup_done", "value": true}]},
+        "severance": {"text": "未使用。"},
+        "erosion": {"text": "未使用。"}
+      }
+    },
+    {
+      "check_id": "chk_kitchen_search", "type": "original_check", "ability_id": "sense", "skill_id": "observation", "difficulty": "normal", "scenario_modifier": 5, "modifiers": [{"source": "equipment", "amount": 5, "reason": "懐中電灯"}], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "食品も水滴も腐敗せず、薬缶だけが毎夜同じ温度へ戻る。『暮らし』には実体がない。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_absence", "value": true}, {"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}]},
+        "connection": {"text": "二か月前の食品が傷まず、誰も食べていない。不在だけが明白になる。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_absence", "value": true}]},
+        "severance": {"text": "薄暗さの中では、古い台所にしか見えない。"},
+        "erosion": {"text": "冷蔵庫を閉じても、青白い光が自分の影の中に残る。", "effects": [{"type": "modify_erosion", "amount": 3}]}
+      }
+    },
+    {
+      "check_id": "chk_kitchen_hazard", "type": "automatic_failure", "difficulty": "normal", "records_skill_use": false,
+      "outcomes": {
+        "resonance": {"text": "未使用。"},
+        "connection": {"text": "未使用。"},
+        "severance": {"text": "割れた林檎切りで指を切る。浅い傷だが、確かに生命力を奪う。", "effects": [{"type": "modify_vitality", "amount": -1}, {"type": "add_status", "status_id": "status_wound_minor"}]},
+        "erosion": {"text": "未使用。"}
+      }
+    },
+    {
+      "check_id": "chk_kitchen_treat", "type": "original_check", "ability_id": "intellect", "skill_id": "medicine", "difficulty": "easy", "scenario_modifier": 10, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "傷を手早く処置し、部屋の冷たさが血流を遅らせていたことにも気づく。", "effects": [{"type": "modify_vitality", "amount": 1}, {"type": "remove_status", "status_id": "status_wound_minor"}, {"type": "remove_item", "item_id": "item_bandage"}]},
+        "connection": {"text": "傷を洗い、包帯で処置する。", "effects": [{"type": "modify_vitality", "amount": 1}, {"type": "remove_status", "status_id": "status_wound_minor"}, {"type": "remove_item", "item_id": "item_bandage"}]},
+        "severance": {"text": "手が震え、うまく包帯を巻けない。傷は重くならない。"},
+        "erosion": {"text": "包帯の下に、自分のものではない古い傷跡が一瞬浮かぶ。", "effects": [{"type": "modify_erosion", "amount": 2}]}
+      }
+    },
+    {
+      "check_id": "chk_phone_truth", "type": "skill_any", "skill_ids": ["persuasion", "psychology"], "difficulty": "normal", "scenario_modifier": 5, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "千鶴は、累が『明日こそ全部終わらせる』と約束した声を再現する。明日へ送り出す言葉まで分かる。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_promise", "value": true}, {"type": "set_flag", "flag_id": "flag_clue_routine", "value": true}]},
+        "connection": {"text": "みどり橋で果たされなかった約束と、累が毎晩続けていた支度を聞き出す。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_promise", "value": true}]},
+        "severance": {"text": "千鶴は約束の存在だけを告げ、通話を切る。", "effects": [{"type": "set_flag", "flag_id": "flag_clue_promise", "value": true}]},
+        "erosion": {"text": "受話口の向こうから、自分の声で『明日は行く』と返事がある。", "effects": [{"type": "modify_erosion", "amount": 4}]}
+      }
+    },
+    {
+      "check_id": "chk_sync_evade", "type": "original_check", "ability_id": "agility", "skill_id": "evasion", "difficulty": "hard", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "濡れた足跡が扉へ届く瞬間に身を投げ、今日の縁から抜け出す。", "ending_id": "end_linger"},
+        "connection": {"text": "椅子を倒しながら立ち上がり、廊下へ転がり出る。", "ending_id": "end_linger"},
+        "severance": {"text": "身体が椅子から離れない。別の方法で自分を取り戻す必要がある。", "effects": [{"type": "modify_erosion", "amount": 3}]},
+        "erosion": {"text": "立ち上がったはずの身体が、座った自分を外から眺めている。", "effects": [{"type": "modify_erosion", "amount": 6}]}
+      }
+    },
+    {
+      "check_id": "chk_sync_will", "type": "original_check", "ability_id": "will", "skill_id": "intuition", "difficulty": "hard", "scenario_modifier": 0, "modifiers": [], "records_skill_use": true,
+      "outcomes": {
+        "resonance": {"text": "深瀬と自分の未練を切り分け、自分だけの明日を選び直す。", "ending_id": "end_linger"},
+        "connection": {"text": "失いたくない名前を思い出し、椅子から立つ。", "ending_id": "end_linger"},
+        "severance": {"text": "思い出した名前が、深瀬の記憶に呑まれていく。", "effects": [{"type": "modify_erosion", "amount": 3}]},
+        "erosion": {"text": "自分の明日が何だったのか、輪郭を失う。", "effects": [{"type": "modify_erosion", "amount": 6}]}
+      }
+    }
+  ],
+  "endings": [
+    {
+      "ending_id": "end_release", "title": "見送り", "text": "あなたは薬缶を火から下ろし、スタンドに手を伸ばした。深瀬がきっと毎晩そうしたように、静かに灯りを消す。\n「もう、行っていい」\n部屋がふっと軽くなる。それはただの、誰もいない部屋になった。窓の外が白み始める。みどり橋のことは、あなたが千鶴へ伝えよう。", "lost": false,
+      "effects": [{"type": "add_growth_points", "amount": 4}, {"type": "page_fragment_hook", "hook_id": "hook_scn001_release", "metadata": {"amount": 4, "classification": "complete_resolution"}}],
+      "metadata": {"classification": "完全解決", "reward_fragments": 4}
+    },
+    {
+      "ending_id": "end_partial", "title": "立ち去る", "text": "あなたは何も終わらせなかった。ただ、頭を下げて後ずさりに部屋を出た。扉を閉める間際、スタンドの光がわずかに揺れた。責めるでも、引き止めるでもなく。灯りはまだ点いている。明日も点くのだろう。", "lost": false,
+      "effects": [{"type": "add_growth_points", "amount": 3}, {"type": "page_fragment_hook", "hook_id": "hook_scn001_partial", "metadata": {"amount": 2, "classification": "normal_clear"}}],
+      "metadata": {"classification": "部分解決", "reward_fragments": 2}
+    },
+    {
+      "ending_id": "end_survive", "title": "片付けだけ", "text": "あなたは段ボールを積み、鍵を返した。灯りのことは管理会社の問題だと自分に言い聞かせる。依頼は果たした。それだけだ。――ただ、しばらくは夜に灯りのついた窓を見上げる癖がついた。", "lost": false,
+      "effects": [{"type": "add_growth_points", "amount": 2}, {"type": "page_fragment_hook", "hook_id": "hook_scn001_survive", "metadata": {"amount": 2, "classification": "normal_clear"}}],
+      "metadata": {"classification": "生還", "reward_fragments": 2}
+    },
+    {
+      "ending_id": "end_flee", "title": "逃亡", "text": "説明のつかないものに背を向け、あなたは階段を駆け下りた。エントランスの自動扉は、やはり半分しか開かない。依頼も鍵も放り出したまま。灯りは、まだそこにある。", "lost": false,
+      "effects": [{"type": "add_growth_points", "amount": 1}, {"type": "page_fragment_hook", "hook_id": "hook_scn001_flee", "metadata": {"amount": 2, "classification": "normal_clear"}}],
+      "metadata": {"classification": "逃亡", "reward_fragments": 2}
+    },
+    {
+      "ending_id": "end_linger", "title": "留まりかけ", "text": "椅子が倒れる音で、ようやく現実に戻った。廊下には小さな濡れた足跡が一列。追うように部屋を出て、外の空気を吸い込む。――それ以来、あなたは今日を終える瞬間に妙な名残を感じる。「もう少し、ここにいても」と。", "lost": false,
+      "effects": [{"type": "modify_erosion", "amount": 5}, {"type": "add_status", "status_id": "echo_of_empty_room"}, {"type": "add_growth_points", "amount": 3}, {"type": "page_fragment_hook", "hook_id": "hook_scn001_linger", "metadata": {"amount": 3, "classification": "special"}}],
+      "metadata": {"classification": "特殊", "reward_fragments": 3}
+    },
+    {
+      "ending_id": "end_vanish", "title": "消失", "text": "立たないと決めた瞬間、迷いが消えた。明日は来ない。約束も名前もいらない。洗濯物を畳む手が、いつのまにか自分の手になっている。\nそれから毎晩、三〇五号室の窓には灯りがつく。近隣は言うだろう――あそこは、もう空室のはずだ、と。", "lost": true, "loss_reason": "disappearance",
+      "effects": [{"type": "apply_loss", "loss_reason": "disappearance"}, {"type": "page_fragment_hook", "hook_id": "hook_scn001_vanish", "metadata": {"amount": 1, "classification": "loss"}}],
+      "metadata": {"classification": "消失", "reward_fragments": 1}
+    }
+  ],
+  "metadata": {
+    "formal_revision": true,
+    "source_identity": "v1:SCN_001",
+    "scene_count": 10,
+    "ending_count": 6,
+    "mandatory_clues": {
+      "flag_clue_routine": ["chk_manager_records", "chk_hallway_listen", "chk_neighbor_reassure", "chk_living_search", "chk_kitchen_search"],
+      "flag_clue_promise": ["chk_entrance_mailbox", "chk_neighbor_last_night", "chk_living_search", "chk_phone_truth"],
+      "flag_clue_absence": ["chk_entrance_mailbox", "chk_manager_records", "chk_kitchen_search"],
+      "flag_clue_closure": ["chk_living_closure"]
+    },
+    "npcs": [
+      {"npc_id": "npc_mori", "name": "森 敬三", "role": "陽和荘の管理人"},
+      {"npc_id": "npc_tachibana", "name": "立花 綾乃", "role": "三〇四号室の隣人"},
+      {"npc_id": "npc_fukase", "name": "深瀬 累", "role": "失踪者・記録と現象の中心"},
+      {"npc_id": "npc_chizuru", "name": "深瀬 千鶴", "role": "電話で登場する累の姉"}
+    ]
+  }
+}

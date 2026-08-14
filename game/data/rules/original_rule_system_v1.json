@@ -1,0 +1,62 @@
+{
+  "rule_system_id": "original_rule_system_v1",
+  "rule_system_version": "1.0",
+  "schema_major": 2,
+  "base_success_rate": 30,
+  "ability_modifier_per_point": 5,
+  "skill_modifier_per_level": 8,
+  "min_success_rate": 5,
+  "max_success_rate": 95,
+  "difficulty_modifiers": {
+    "easy": 0,
+    "normal": 10,
+    "hard": 25,
+    "extreme": 40,
+    "anomalous": 55
+  },
+  "resonance_rate": 3,
+  "erosion_rate": 3,
+  "critical_margin": 3,
+  "ability_min": 1,
+  "ability_max": 10,
+  "creation_ability_base": 3,
+  "creation_bonus_points": 12,
+  "creation_ability_cap": 8,
+  "skill_min": 0,
+  "skill_max": 5,
+  "creation_skill_cap": 4,
+  "occupation_skill_points": 10,
+  "free_skill_points": 5,
+  "investigator_name_max_length": 30,
+  "investigator_age_min": 18,
+  "investigator_age_max": 90,
+  "growth_cost": {
+    "0_to_1": 1,
+    "1_to_2": 2,
+    "2_to_3": 3,
+    "3_to_4": 5,
+    "4_to_5": 8
+  },
+  "vitality_base": 10,
+  "vitality_per_body": 2,
+  "focus_base": 3,
+  "focus_per_will": 1,
+  "downed_recovery_vitality": 1,
+  "erosion_min": 0,
+  "erosion_max": 100,
+  "erosion_thresholds": [
+    {"state": "stable", "minimum": 0},
+    {"state": "unease", "minimum": 25},
+    {"state": "eroding", "minimum": 50},
+    {"state": "near_collapse", "minimum": 75},
+    {"state": "limit", "minimum": 100}
+  ],
+  "boundary_knowledge_min": 0,
+  "boundary_knowledge_max": 10,
+  "page_fragments_per_page": 10,
+  "scenario_draw": {
+    "page_cost": 1,
+    "rarity_rates": {"N": 50, "R": 25, "SR": 14, "SSR": 8, "EX": 3},
+    "duplicate_fragment_compensation": {"N": 2, "R": 3, "SR": 5, "SSR": 8, "EX": 12}
+  }
+}

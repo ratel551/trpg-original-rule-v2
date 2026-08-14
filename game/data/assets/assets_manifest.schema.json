@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nox-talis.local/schemas/assets_manifest.schema.json",
+  "title": "TRPG Visual Assets Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_version", "visual_direction", "defaults", "assets"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "manifest_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "visual_direction": {"type": "string", "minLength": 1},
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "license", "status"],
+      "properties": {
+        "source": {"enum": ["generated_original", "commissioned_original", "user_owned", "internal_derived"]},
+        "license": {"enum": ["project_owned", "user_provided", "third_party_licensed", "pending_review"]},
+        "status": {"$ref": "#/$defs/status"}
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/asset"}
+    }
+  },
+  "$defs": {
+    "status": {"enum": ["planned", "candidate", "approved", "rejected", "superseded"]},
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "type", "scope", "tier", "status", "path", "resolution", "transparent", "use", "prompt_template"],
+      "properties": {
+        "asset_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "type": {"enum": ["portrait", "background", "evidence", "item_icon", "magic_icon", "status_icon", "overlay", "page", "grimoire", "thumbnail", "lost_stamp", "ending_illustration", "ui_icon"]},
+        "scope": {"enum": ["shared", "SCN_001", "SCN_002"]},
+        "scenario_id": {"enum": ["SCN_001", "SCN_002"]},
+        "entity_id": {"type": "string", "minLength": 1},
+        "variant": {"type": "string", "minLength": 1},
+        "tier": {"type": "integer", "minimum": 1, "maximum": 3},
+        "status": {"$ref": "#/$defs/status"},
+        "path": {"type": "string", "pattern": "^res://assets/"},
+        "master_path": {"type": "string", "pattern": "^art_source/"},
+        "reference_path": {"type": "string", "pattern": "^art_source/"},
+        "prompt_record_path": {"type": "string", "pattern": "^art_source/"},
+        "resolution": {
+          "type": "array",
+          "prefixItems": [{"type": "integer", "minimum": 32}, {"type": "integer", "minimum": 32}],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "aspect_ratio": {"type": "string", "pattern": "^[0-9]+:[0-9]+$"},
+        "transparent": {"type": "boolean"},
+        "use": {"type": "string", "minLength": 1},
+        "prompt_template": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "prompt_notes": {"type": "string"},
+        "existing_candidates": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^res://assets/"}
+        },
+        "fixed_text_source": {"type": "string"},
+        "source": {"enum": ["generated_original", "commissioned_original", "user_owned", "internal_derived"]},
+        "license": {"enum": ["project_owned", "user_provided", "third_party_licensed", "pending_review"]}
+      }
+    }
+  }
+}

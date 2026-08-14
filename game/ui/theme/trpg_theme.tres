@@ -1,0 +1,635 @@
+[gd_resource type="Theme" load_steps=36 format=3]
+
+[ext_resource type="Font" path="res://ui/fonts/font_title_latin.tres" id="1_latin"]
+[ext_resource type="Font" path="res://ui/fonts/font_title_japanese.tres" id="2_title_jp"]
+[ext_resource type="Font" path="res://ui/fonts/font_body_japanese.tres" id="3_body_jp"]
+[ext_resource type="Font" path="res://ui/fonts/font_numeric.tres" id="4_numeric"]
+[ext_resource type="Font" path="res://ui/fonts/font_small_japanese.tres" id="5_small_jp"]
+[ext_resource type="Font" path="res://ui/fonts/font_body_latin.tres" id="6_body_latin"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.035, 0.039, 0.035, 0.46)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.322, 0.275, 0.184, 0.32)
+
+[sub_resource type="StyleBoxFlat" id="PanelMajor"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.025, 0.027, 0.024, 0.55)
+border_width_left = 1
+border_width_top = 1
+border_color = Color(0.322, 0.275, 0.184, 0.42)
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.025, 0.027, 0.024, 0.04)
+border_width_bottom = 1
+border_color = Color(0.322, 0.275, 0.184, 0.28)
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 19.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.075, 0.06, 0.16)
+border_width_left = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.43, 0.28, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+content_margin_left = 19.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.075, 0.06, 0.2)
+border_width_left = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.43, 0.28, 0.82)
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.02, 0.022, 0.02, 0.01)
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+content_margin_left = 19.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.075, 0.06, 0.12)
+border_width_left = 1
+border_color = Color(0.52, 0.43, 0.28, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="Danger"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12, 0.055, 0.05, 0.22)
+border_width_bottom = 1
+border_color = Color(0.553, 0.306, 0.29, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="Back"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.025, 0.027, 0.024, 0.02)
+border_width_bottom = 1
+border_color = Color(0.322, 0.275, 0.184, 0.24)
+
+[sub_resource type="StyleBoxFlat" id="Nox"]
+content_margin_left = 18.0
+content_margin_top = 15.0
+content_margin_right = 18.0
+content_margin_bottom = 15.0
+bg_color = Color(0.208, 0.18, 0.314, 0.82)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.718, 0.647, 0.91, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Tooltip"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.035, 0.055, 0.09, 0.99)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.49, 0.843, 0.784, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="LineEdit"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.025, 0.027, 0.024, 0.52)
+border_width_bottom = 1
+border_color = Color(0.322, 0.275, 0.184, 0.42)
+
+[sub_resource type="StyleBoxFlat" id="Grabber"]
+bg_color = Color(0.322, 0.275, 0.184, 0.45)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Scroll"]
+bg_color = Color(0.025, 0.027, 0.024, 0.16)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="NoxOverlay"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.035, 0.039, 0.035, 0.46)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.322, 0.275, 0.184, 0.32)
+
+[sub_resource type="StyleBoxFlat" id="NoxDialogue"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.025, 0.027, 0.024, 0.55)
+border_width_left = 1
+border_width_top = 1
+border_color = Color(0.322, 0.275, 0.184, 0.42)
+
+[sub_resource type="StyleBoxFlat" id="NoxMenuNormal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.02, 0.022, 0.02, 0.02)
+
+[sub_resource type="StyleBoxFlat" id="NoxMenuHover"]
+content_margin_left = 19.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.075, 0.06, 0.16)
+border_width_left = 1
+border_color = Color(0.52, 0.43, 0.28, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="NoxMenuPressed"]
+content_margin_left = 19.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.075, 0.06, 0.2)
+border_width_left = 1
+border_color = Color(0.52, 0.43, 0.28, 0.82)
+
+[sub_resource type="StyleBoxFlat" id="NoxMenuDisabled"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.02, 0.022, 0.02, 0.01)
+
+[sub_resource type="StyleBoxFlat" id="NoxScenarioRow"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.025, 0.027, 0.024, 0.34)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.322, 0.275, 0.184, 0.3)
+
+[sub_resource type="StyleBoxFlat" id="NoxChoiceNormal"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.025, 0.027, 0.024, 0.04)
+border_width_bottom = 1
+border_color = Color(0.322, 0.275, 0.184, 0.28)
+
+[sub_resource type="StyleBoxFlat" id="NoxChoiceHover"]
+content_margin_left = 21.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.07, 0.05, 0.16)
+border_width_left = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.43, 0.28, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="NoxChoicePressed"]
+content_margin_left = 21.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.07, 0.05, 0.2)
+border_width_left = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.43, 0.28, 0.82)
+
+[sub_resource type="StyleBoxFlat" id="NoxSkillList"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0.025, 0.027, 0.024, 0.78)
+border_width_left = 1
+border_color = Color(0.52, 0.43, 0.28, 0.62)
+
+[sub_resource type="StyleBoxFlat" id="NoxDangerChoice"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12, 0.055, 0.05, 0.22)
+border_width_bottom = 1
+border_color = Color(0.553, 0.306, 0.29, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="NoxBarBackground"]
+bg_color = Color(0.02, 0.022, 0.02, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="ArchiveRowNormal"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.026, 0.025, 0.021, 0.08)
+border_width_bottom = 1
+border_color = Color(0.55, 0.45, 0.28, 0.25)
+
+[sub_resource type="StyleBoxFlat" id="ArchiveRowSelected"]
+content_margin_left = 19.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.09, 0.075, 0.05, 0.2)
+border_width_left = 2
+border_width_bottom = 1
+border_color = Color(0.61, 0.506, 0.318, 0.78)
+
+[sub_resource type="StyleBoxFlat" id="ArchiveTextChoiceNormal"]
+content_margin_left = 34.0
+content_margin_top = 12.0
+content_margin_right = 28.0
+content_margin_bottom = 12.0
+bg_color = Color(0.026, 0.025, 0.021, 0.08)
+border_width_bottom = 1
+border_color = Color(0.55, 0.45, 0.28, 0.18)
+
+[sub_resource type="StyleBoxFlat" id="ArchiveTextChoiceHover"]
+content_margin_left = 34.0
+content_margin_top = 12.0
+content_margin_right = 28.0
+content_margin_bottom = 12.0
+bg_color = Color(0.09, 0.075, 0.05, 0.18)
+border_width_left = 2
+border_width_bottom = 1
+border_color = Color(0.61, 0.506, 0.318, 0.82)
+
+[sub_resource type="StyleBoxFlat" id="ParchmentPanel"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.48, 0.43, 0.34, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.18, 0.15, 0.1, 0.85)
+
+[sub_resource type="StyleBoxFlat" id="ArchiveTooltip"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.026, 0.025, 0.021, 0.94)
+border_width_left = 1
+border_color = Color(0.61, 0.506, 0.318, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="ArchiveStoryPanel"]
+content_margin_left = 30.0
+content_margin_top = 20.0
+content_margin_right = 30.0
+content_margin_bottom = 20.0
+bg_color = Color(0.026, 0.025, 0.021, 0.24)
+border_width_left = 1
+border_color = Color(0.55, 0.45, 0.28, 0.3)
+
+[sub_resource type="StyleBoxEmpty" id="ArchiveEmpty"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxFlat" id="NoxHPFill"]
+bg_color = Color(0.467, 0.314, 0.294, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="NoxSANFill"]
+bg_color = Color(0.459, 0.416, 0.525, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="NoxMPFill"]
+bg_color = Color(0.271, 0.42, 0.412, 0.9)
+
+[resource]
+default_font = ExtResource("3_body_jp")
+default_font_size = 22
+Label/colors/font_color = Color(0.76, 0.737, 0.682, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.45)
+Label/constants/line_spacing = 10
+Button/colors/font_color = Color(0.72, 0.694, 0.631, 1)
+Button/colors/font_hover_color = Color(0.898, 0.878, 0.824, 1)
+Button/colors/font_pressed_color = Color(0.898, 0.878, 0.824, 1)
+Button/colors/font_disabled_color = Color(0.467, 0.455, 0.408, 0.55)
+Button/fonts/font = ExtResource("3_body_jp")
+Button/font_sizes/font_size = 20
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/pressed = SubResource("ButtonPressed")
+Button/styles/disabled = SubResource("ButtonDisabled")
+Button/styles/focus = SubResource("Focus")
+PanelContainer/styles/panel = SubResource("Panel")
+LineEdit/colors/font_color = Color(0.8, 0.773, 0.71, 1)
+LineEdit/colors/font_placeholder_color = Color(0.467, 0.455, 0.408, 0.72)
+LineEdit/fonts/font = ExtResource("3_body_jp")
+LineEdit/font_sizes/font_size = 20
+LineEdit/styles/normal = SubResource("LineEdit")
+LineEdit/styles/focus = SubResource("ButtonHover")
+SpinBox/styles/updown_background = SubResource("LineEdit")
+RichTextLabel/colors/default_color = Color(0.76, 0.737, 0.682, 1)
+RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 0.35)
+RichTextLabel/fonts/normal_font = ExtResource("3_body_jp")
+RichTextLabel/fonts/bold_font = ExtResource("2_title_jp")
+RichTextLabel/font_sizes/normal_font_size = 22
+RichTextLabel/font_sizes/bold_font_size = 22
+RichTextLabel/constants/line_separation = 10
+VScrollBar/styles/scroll = SubResource("Scroll")
+VScrollBar/styles/grabber = SubResource("Grabber")
+VScrollBar/styles/grabber_highlight = SubResource("Grabber")
+VScrollBar/styles/grabber_pressed = SubResource("Grabber")
+HScrollBar/styles/scroll = SubResource("Scroll")
+HScrollBar/styles/grabber = SubResource("Grabber")
+HScrollBar/styles/grabber_highlight = SubResource("Grabber")
+HScrollBar/styles/grabber_pressed = SubResource("Grabber")
+ItemList/colors/font_color = Color(0.56, 0.537, 0.486, 1)
+ItemList/colors/font_hovered_color = Color(0.76, 0.737, 0.682, 1)
+ItemList/colors/font_selected_color = Color(0.898, 0.878, 0.824, 1)
+ItemList/fonts/font = ExtResource("3_body_jp")
+ItemList/font_sizes/font_size = 16
+ItemList/styles/panel = SubResource("NoxOverlay")
+ItemList/styles/focus = SubResource("Focus")
+ItemList/styles/cursor = SubResource("ButtonHover")
+ItemList/styles/cursor_unfocused = SubResource("ButtonNormal")
+ItemList/styles/selected = SubResource("ButtonPressed")
+ItemList/styles/selected_focus = SubResource("ButtonPressed")
+TabBar/colors/font_unselected_color = Color(0.62, 0.675, 0.745, 1)
+TabBar/colors/font_selected_color = Color(0.929, 0.949, 0.969, 1)
+TabBar/colors/font_hovered_color = Color(0.49, 0.843, 0.784, 1)
+TabBar/styles/tab_unselected = SubResource("Back")
+TabBar/styles/tab_hovered = SubResource("ButtonHover")
+TabBar/styles/tab_selected = SubResource("ButtonPressed")
+TabContainer/styles/panel = SubResource("Panel")
+Window/styles/embedded_border = SubResource("PanelMajor")
+TooltipPanel/base_type = &"PanelContainer"
+TooltipPanel/styles/panel = SubResource("Tooltip")
+HeadingLabel/base_type = &"Label"
+HeadingLabel/colors/font_color = Color(0.78, 0.733, 0.631, 1)
+HeadingLabel/fonts/font = ExtResource("2_title_jp")
+HeadingLabel/font_sizes/font_size = 36
+SectionLabel/base_type = &"Label"
+SectionLabel/colors/font_color = Color(0.52, 0.43, 0.28, 1)
+SectionLabel/fonts/font = ExtResource("1_latin")
+SectionLabel/font_sizes/font_size = 22
+CaptionLabel/base_type = &"Label"
+CaptionLabel/colors/font_color = Color(0.56, 0.537, 0.486, 1)
+CaptionLabel/fonts/font = ExtResource("5_small_jp")
+CaptionLabel/font_sizes/font_size = 16
+CaptionLabel/constants/line_spacing = 10
+MetricLabel/base_type = &"Label"
+MetricLabel/colors/font_color = Color(0.82, 0.796, 0.733, 1)
+MetricLabel/fonts/font = ExtResource("4_numeric")
+MetricLabel/font_sizes/font_size = 19
+MajorPanel/base_type = &"PanelContainer"
+MajorPanel/styles/panel = SubResource("PanelMajor")
+ChoiceButton/base_type = &"Button"
+ChoiceButton/fonts/font = ExtResource("3_body_jp")
+ChoiceButton/font_sizes/font_size = 20
+DangerButton/base_type = &"Button"
+DangerButton/colors/font_color = Color(1, 0.91, 0.92, 1)
+DangerButton/styles/normal = SubResource("Danger")
+DangerButton/styles/hover = SubResource("Danger")
+BackButton/base_type = &"Button"
+BackButton/colors/font_color = Color(0.56, 0.537, 0.486, 1)
+BackButton/fonts/font = ExtResource("3_body_jp")
+BackButton/font_sizes/font_size = 18
+BackButton/styles/normal = SubResource("Back")
+NoxPanel/base_type = &"PanelContainer"
+NoxPanel/styles/panel = SubResource("Nox")
+NoxLabel/base_type = &"Label"
+NoxLabel/colors/font_color = Color(0.68, 0.584, 0.396, 1)
+NoxLabel/fonts/font = ExtResource("2_title_jp")
+HPLabel/base_type = &"Label"
+HPLabel/colors/font_color = Color(0.65, 0.48, 0.46, 1)
+HPLabel/fonts/font = ExtResource("4_numeric")
+SANLabel/base_type = &"Label"
+SANLabel/colors/font_color = Color(0.55, 0.5, 0.62, 1)
+SANLabel/fonts/font = ExtResource("4_numeric")
+MPLabel/base_type = &"Label"
+MPLabel/colors/font_color = Color(0.36, 0.55, 0.53, 1)
+MPLabel/fonts/font = ExtResource("4_numeric")
+StatusLabel/base_type = &"Label"
+StatusLabel/colors/font_color = Color(0.67, 0.56, 0.39, 1)
+StatusLabel/fonts/font = ExtResource("2_title_jp")
+ClueLabel/base_type = &"Label"
+ClueLabel/colors/font_color = Color(0.49, 0.58, 0.52, 1)
+ClueLabel/fonts/font = ExtResource("2_title_jp")
+EndingTitle/base_type = &"Label"
+EndingTitle/colors/font_color = Color(0.78, 0.733, 0.631, 1)
+EndingTitle/fonts/font = ExtResource("2_title_jp")
+EndingTitle/font_sizes/font_size = 36
+NoxOverlayPanel/base_type = &"PanelContainer"
+NoxOverlayPanel/styles/panel = SubResource("NoxOverlay")
+NoxDialoguePanel/base_type = &"PanelContainer"
+NoxDialoguePanel/styles/panel = SubResource("NoxDialogue")
+NoxChoicesPanel/base_type = &"PanelContainer"
+NoxChoicesPanel/styles/panel = SubResource("NoxOverlay")
+NoxSkillListPanel/base_type = &"PanelContainer"
+NoxSkillListPanel/styles/panel = SubResource("NoxSkillList")
+NoxMenuButton/base_type = &"Button"
+NoxMenuButton/colors/font_color = Color(0.898, 0.878, 0.824, 1)
+NoxMenuButton/colors/font_hover_color = Color(0.898, 0.878, 0.824, 1)
+NoxMenuButton/colors/font_pressed_color = Color(0.898, 0.878, 0.824, 1)
+NoxMenuButton/colors/font_disabled_color = Color(0.467, 0.455, 0.408, 0.55)
+NoxMenuButton/fonts/font = ExtResource("3_body_jp")
+NoxMenuButton/font_sizes/font_size = 21
+NoxMenuButton/styles/normal = SubResource("NoxMenuNormal")
+NoxMenuButton/styles/hover = SubResource("NoxMenuHover")
+NoxMenuButton/styles/pressed = SubResource("NoxMenuPressed")
+NoxMenuButton/styles/disabled = SubResource("NoxMenuDisabled")
+NoxMenuButton/styles/focus = SubResource("NoxMenuHover")
+NoxScenarioRow/base_type = &"PanelContainer"
+NoxScenarioRow/styles/panel = SubResource("NoxScenarioRow")
+NoxChoiceButton/base_type = &"Button"
+NoxChoiceButton/colors/font_color = Color(0.72, 0.694, 0.631, 1)
+NoxChoiceButton/colors/font_hover_color = Color(0.898, 0.878, 0.824, 1)
+NoxChoiceButton/fonts/font = ExtResource("3_body_jp")
+NoxChoiceButton/font_sizes/font_size = 20
+NoxChoiceButton/styles/normal = SubResource("NoxChoiceNormal")
+NoxChoiceButton/styles/hover = SubResource("NoxChoiceHover")
+NoxChoiceButton/styles/pressed = SubResource("NoxChoicePressed")
+NoxChoiceButton/styles/disabled = SubResource("NoxMenuDisabled")
+NoxChoiceButton/styles/focus = SubResource("NoxChoiceHover")
+NoxSkillChoiceButton/base_type = &"Button"
+NoxSkillChoiceButton/colors/font_color = Color(0.76, 0.737, 0.682, 1)
+NoxSkillChoiceButton/colors/font_hover_color = Color(0.898, 0.878, 0.824, 1)
+NoxSkillChoiceButton/fonts/font = ExtResource("3_body_jp")
+NoxSkillChoiceButton/font_sizes/font_size = 22
+NoxSkillChoiceButton/styles/normal = SubResource("NoxChoiceNormal")
+NoxSkillChoiceButton/styles/hover = SubResource("NoxChoiceHover")
+NoxSkillChoiceButton/styles/pressed = SubResource("NoxChoicePressed")
+NoxSkillChoiceButton/styles/focus = SubResource("NoxChoiceHover")
+NoxDangerChoiceButton/base_type = &"Button"
+NoxDangerChoiceButton/colors/font_color = Color(0.67, 0.49, 0.46, 1)
+NoxDangerChoiceButton/fonts/font = ExtResource("3_body_jp")
+NoxDangerChoiceButton/font_sizes/font_size = 20
+NoxDangerChoiceButton/styles/normal = SubResource("NoxDangerChoice")
+NoxDangerChoiceButton/styles/hover = SubResource("NoxDangerChoice")
+NoxDangerChoiceButton/styles/pressed = SubResource("NoxDangerChoice")
+NoxHPBar/base_type = &"ProgressBar"
+NoxHPBar/styles/background = SubResource("NoxBarBackground")
+NoxHPBar/styles/fill = SubResource("NoxHPFill")
+NoxSANBar/base_type = &"ProgressBar"
+NoxSANBar/styles/background = SubResource("NoxBarBackground")
+NoxSANBar/styles/fill = SubResource("NoxSANFill")
+NoxMPBar/base_type = &"ProgressBar"
+NoxMPBar/styles/background = SubResource("NoxBarBackground")
+NoxMPBar/styles/fill = SubResource("NoxMPFill")
+ArchiveListRow/base_type = &"Button"
+ArchiveListRow/colors/font_color = Color(0.72, 0.69, 0.62, 1)
+ArchiveListRow/colors/font_hover_color = Color(0.85, 0.82, 0.75, 1)
+ArchiveListRow/fonts/font = ExtResource("3_body_jp")
+ArchiveListRow/font_sizes/font_size = 20
+ArchiveListRow/styles/normal = SubResource("ArchiveRowNormal")
+ArchiveListRow/styles/hover = SubResource("ArchiveRowSelected")
+ArchiveListRow/styles/pressed = SubResource("ArchiveRowSelected")
+ArchiveListRow/styles/focus = SubResource("ArchiveRowSelected")
+ArchiveTextChoice/base_type = &"Button"
+ArchiveTextChoice/colors/font_color = Color(0.76, 0.737, 0.682, 1)
+ArchiveTextChoice/colors/font_hover_color = Color(0.898, 0.878, 0.824, 1)
+ArchiveTextChoice/fonts/font = ExtResource("3_body_jp")
+ArchiveTextChoice/font_sizes/font_size = 22
+ArchiveTextChoice/styles/normal = SubResource("ArchiveTextChoiceNormal")
+ArchiveTextChoice/styles/hover = SubResource("ArchiveTextChoiceHover")
+ArchiveTextChoice/styles/pressed = SubResource("ArchiveTextChoiceHover")
+ArchiveTextChoice/styles/focus = SubResource("ArchiveTextChoiceHover")
+ParchmentPanel/base_type = &"PanelContainer"
+ParchmentPanel/styles/panel = SubResource("ParchmentPanel")
+ArchiveTooltip/base_type = &"PanelContainer"
+ArchiveTooltip/styles/panel = SubResource("ArchiveTooltip")
+ArchiveToast/base_type = &"PanelContainer"
+ArchiveToast/styles/panel = SubResource("NoxSkillList")
+ArchiveSectionHeading/base_type = &"Label"
+ArchiveSectionHeading/colors/font_color = Color(0.61, 0.506, 0.318, 1)
+ArchiveSectionHeading/fonts/font = ExtResource("2_title_jp")
+ArchiveSectionHeading/font_sizes/font_size = 22
+ArchiveTitle/base_type = &"Label"
+ArchiveTitle/colors/font_color = Color(0.85, 0.82, 0.75, 1)
+ArchiveTitle/fonts/font = ExtResource("2_title_jp")
+ArchiveTitle/font_sizes/font_size = 30
+ArchiveBody/base_type = &"Label"
+ArchiveBody/colors/font_color = Color(0.76, 0.737, 0.682, 1)
+ArchiveBody/fonts/font = ExtResource("3_body_jp")
+ArchiveBody/font_sizes/font_size = 22
+ArchiveBody/constants/line_spacing = 11
+ArchiveMeta/base_type = &"Label"
+ArchiveMeta/colors/font_color = Color(0.56, 0.537, 0.486, 1)
+ArchiveMeta/fonts/font = ExtResource("5_small_jp")
+ArchiveMeta/font_sizes/font_size = 16
+ArchiveResourceValue/base_type = &"Label"
+ArchiveResourceValue/colors/font_color = Color(0.8, 0.773, 0.71, 1)
+ArchiveResourceValue/fonts/font = ExtResource("4_numeric")
+ArchiveResourceValue/font_sizes/font_size = 19
+ArchiveStatusInline/base_type = &"Label"
+ArchiveStatusInline/colors/font_color = Color(0.72, 0.69, 0.62, 1)
+ArchiveStatusInline/fonts/font = ExtResource("4_numeric")
+ArchiveStatusInline/font_sizes/font_size = 18
+ArchiveStoryPanel/base_type = &"PanelContainer"
+ArchiveStoryPanel/styles/panel = SubResource("ArchiveStoryPanel")
+ArchiveChoiceListPanel/base_type = &"PanelContainer"
+ArchiveChoiceListPanel/styles/panel = SubResource("ArchiveEmpty")
+NoxLatinTitle/base_type = &"Label"
+NoxLatinTitle/colors/font_color = Color(0.78, 0.733, 0.631, 1)
+NoxLatinTitle/colors/font_shadow_color = Color(0, 0, 0, 0.7)
+NoxLatinTitle/fonts/font = ExtResource("1_latin")
+NoxLatinTitle/font_sizes/font_size = 40
+NoxLatinCaption/base_type = &"Label"
+NoxLatinCaption/colors/font_color = Color(0.52, 0.43, 0.28, 1)
+NoxLatinCaption/fonts/font = ExtResource("6_body_latin")
+NoxLatinCaption/font_sizes/font_size = 16
+NoxDiceValueLabel/base_type = &"Label"
+NoxDiceValueLabel/colors/font_color = Color(0.8, 0.773, 0.71, 1)
+NoxDiceValueLabel/fonts/font = ExtResource("4_numeric")
+NoxDiceValueLabel/font_sizes/font_size = 32
+NoxHubTitle/base_type = &"Label"
+NoxHubTitle/colors/font_color = Color(0.78, 0.733, 0.631, 1)
+NoxHubTitle/colors/font_shadow_color = Color(0, 0, 0, 0.7)
+NoxHubTitle/fonts/font = ExtResource("2_title_jp")
+NoxHubTitle/font_sizes/font_size = 38
+NoxMobileTitle/base_type = &"Label"
+NoxMobileTitle/colors/font_color = Color(0.78, 0.733, 0.631, 1)
+NoxMobileTitle/colors/font_shadow_color = Color(0, 0, 0, 0.7)
+NoxMobileTitle/fonts/font = ExtResource("2_title_jp")
+NoxMobileTitle/font_sizes/font_size = 28
+NoxSectionLabel/base_type = &"Label"
+NoxSectionLabel/colors/font_color = Color(0.52, 0.43, 0.28, 1)
+NoxSectionLabel/fonts/font = ExtResource("2_title_jp")
+NoxSectionLabel/font_sizes/font_size = 22
+NoxNameLabel/base_type = &"Label"
+NoxNameLabel/colors/font_color = Color(0.82, 0.796, 0.733, 1)
+NoxNameLabel/fonts/font = ExtResource("2_title_jp")
+NoxNameLabel/font_sizes/font_size = 24
+NoxValueLabel/base_type = &"Label"
+NoxValueLabel/colors/font_color = Color(0.8, 0.773, 0.71, 1)
+NoxValueLabel/fonts/font = ExtResource("4_numeric")
+NoxValueLabel/font_sizes/font_size = 19
+NoxCaptionLabel/base_type = &"Label"
+NoxCaptionLabel/colors/font_color = Color(0.56, 0.537, 0.486, 1)
+NoxCaptionLabel/fonts/font = ExtResource("5_small_jp")
+NoxCaptionLabel/font_sizes/font_size = 16
+NoxCaptionLabel/constants/line_spacing = 10
+NoxBodyLabel/base_type = &"Label"
+NoxBodyLabel/colors/font_color = Color(0.76, 0.737, 0.682, 1)
+NoxBodyLabel/fonts/font = ExtResource("3_body_jp")
+NoxBodyLabel/font_sizes/font_size = 22
+NoxBodyLabel/constants/line_spacing = 11
+NoxDialogueLabel/base_type = &"Label"
+NoxDialogueLabel/colors/font_color = Color(0.8, 0.773, 0.71, 1)
+NoxDialogueLabel/fonts/font = ExtResource("3_body_jp")
+NoxDialogueLabel/font_sizes/font_size = 23
+NoxDialogueLabel/constants/line_spacing = 11
+NoxScenarioTitle/base_type = &"Label"
+NoxScenarioTitle/colors/font_color = Color(0.68, 0.584, 0.396, 1)
+NoxScenarioTitle/fonts/font = ExtResource("2_title_jp")
+NoxScenarioTitle/font_sizes/font_size = 30
+NoxLocationLabel/base_type = &"Label"
+NoxLocationLabel/colors/font_color = Color(0.68, 0.584, 0.396, 1)
+NoxLocationLabel/fonts/font = ExtResource("2_title_jp")
+NoxLocationLabel/font_sizes/font_size = 30
+NoxStoryText/base_type = &"RichTextLabel"
+NoxStoryText/colors/default_color = Color(0.76, 0.737, 0.682, 1)
+NoxStoryText/fonts/normal_font = ExtResource("3_body_jp")
+NoxStoryText/font_sizes/normal_font_size = 23
+NoxStoryText/constants/line_separation = 12

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#202936"/><stop offset="1" stop-color="#101114"/></radialGradient>
+    <linearGradient id="metal"><stop stop-color="#b8c0c5"/><stop offset=".5" stop-color="#667889"/><stop offset="1" stop-color="#354454"/></linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="101" fill="url(#bg)" stroke="#293846" stroke-width="8"/>
+  <circle cx="128" cy="128" r="88" fill="none" stroke="url(#metal)" stroke-width="6"/>
+  <circle cx="128" cy="128" r="69" fill="none" stroke="#52697d" stroke-width="3" stroke-dasharray="58 10"/>
+  <path d="M128 72 181 128 128 184 75 128Z" fill="#40556b" fill-opacity=".42" stroke="#b8c0c5" stroke-width="5"/>
+  <path d="m128 91 9 28 28 9-28 9-9 28-9-28-28-9 28-9Z" fill="#c0c8cb"/>
+</svg>

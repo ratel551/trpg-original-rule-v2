@@ -1,0 +1,22 @@
+[gd_resource type="Theme" format=3]
+
+[resource]
+default_font_size = 20
+Label/font_sizes/font_size = 20
+Button/font_sizes/font_size = 19
+LineEdit/font_sizes/font_size = 20
+RichTextLabel/font_sizes/normal_font_size = 21
+RichTextLabel/font_sizes/bold_font_size = 21
+HeadingLabel/base_type = &"Label"
+HeadingLabel/font_sizes/font_size = 32
+SectionLabel/base_type = &"Label"
+SectionLabel/font_sizes/font_size = 17
+CaptionLabel/base_type = &"Label"
+CaptionLabel/font_sizes/font_size = 16
+MetricLabel/base_type = &"Label"
+MetricLabel/font_sizes/font_size = 23
+ChoiceButton/base_type = &"Button"
+ChoiceButton/font_sizes/font_size = 20
+EndingTitle/base_type = &"Label"
+EndingTitle/font_sizes/font_size = 32
+

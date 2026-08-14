@@ -1,0 +1,26 @@
+{
+  "asset_id": "bg_scn001_room_305",
+  "iteration": 1,
+  "tool": "FFmpeg 2026-03-15 build",
+  "model": null,
+  "generated_at": "2026-08-15T00:00:00+09:00",
+  "prompt": "No generative prompt was used in this production pass. The existing SCN_001 living-room candidate was promoted and normalized to the formal 2560x1440 master contract.",
+  "negative_prompt": "No repainting, no embedded UI, no text, no new clues, no change to scene composition.",
+  "seed": null,
+  "reference_assets": [
+    "art_source/backgrounds/scn001/bg_scn001_room_305_candidate_v1.png"
+  ],
+  "source_output": "art_source/backgrounds/scn001/bg_scn001_room_305_master.png",
+  "post_process": [
+    "Lanczos resize to 2560x1440",
+    "PC and centered mobile cover-crop review"
+  ],
+  "rights": {
+    "source": "internal_derived",
+    "license": "project_owned"
+  },
+  "qc": {
+    "decision": "approved",
+    "notes": "Correctly depicts the lived-in 305 living room with interrupted daily life. No scenario answer or UI text is baked into the image."
+  }
+}

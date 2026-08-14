@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "categories": [
+    {"category_id": "investigation", "display_name": "調査"},
+    {"category_id": "interpersonal", "display_name": "対人"},
+    {"category_id": "knowledge", "display_name": "知識"},
+    {"category_id": "action", "display_name": "行動"},
+    {"category_id": "medical", "display_name": "医療"},
+    {"category_id": "technical", "display_name": "技術"},
+    {"category_id": "combat", "display_name": "戦闘"},
+    {"category_id": "language", "display_name": "言語"},
+    {"category_id": "special", "display_name": "特殊"}
+  ],
+  "skills": [
+    {"skill_id": "spot_hidden", "display_name": "目星", "category": "investigation", "description": "視界の中にある違和感や、隠された痕跡を見つける。", "base_value_type": "fixed", "base_value": 25, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "listen", "display_name": "聞き耳", "category": "investigation", "description": "小さな音を聞き分け、その方向や意味を推測する。", "base_value_type": "fixed", "base_value": 25, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "library_use", "display_name": "図書館", "category": "investigation", "description": "大量の資料から必要な記述や関連情報を探し出す。", "base_value_type": "fixed", "base_value": 25, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "tracking", "display_name": "追跡", "category": "investigation", "description": "足跡や移動の痕跡を読み、対象の行方を追う。", "base_value_type": "fixed", "base_value": 10, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "photography", "display_name": "写真術", "category": "investigation", "description": "機材と光を扱い、検証に耐える像を記録する。", "base_value_type": "fixed", "base_value": 10, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+
+    {"skill_id": "persuade", "display_name": "説得", "category": "interpersonal", "description": "筋道と誠意を示し、相手の判断を変える。", "base_value_type": "fixed", "base_value": 15, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "fast_talk", "display_name": "言いくるめ", "category": "interpersonal", "description": "即興の説明で、その場の疑念や追及をかわす。", "base_value_type": "fixed", "base_value": 5, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "psychology", "display_name": "心理学", "category": "interpersonal", "description": "態度や言葉から、感情と意図の揺れを読む。", "base_value_type": "fixed", "base_value": 10, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "intimidate", "display_name": "威圧", "category": "interpersonal", "description": "存在感や圧力によって、相手の抵抗を鈍らせる。", "base_value_type": "fixed", "base_value": 15, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "credit_rating", "display_name": "信用", "category": "interpersonal", "description": "社会的な評判や身なりを用いて信頼を得る。", "base_value_type": "fixed", "base_value": 15, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+
+    {"skill_id": "accounting", "display_name": "会計", "category": "knowledge", "description": "帳簿や金銭の流れから、不自然な点を見抜く。", "base_value_type": "fixed", "base_value": 10, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "law", "display_name": "法律", "category": "knowledge", "description": "制度と手続きを理解し、必要な手段を選ぶ。", "base_value_type": "fixed", "base_value": 5, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "history", "display_name": "歴史", "category": "knowledge", "description": "過去の出来事や地域の変遷を知識として結びつける。", "base_value_type": "fixed", "base_value": 20, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "anthropology", "display_name": "人類学", "category": "knowledge", "description": "文化、慣習、共同体の行動を比較して理解する。", "base_value_type": "fixed", "base_value": 1, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "archaeology", "display_name": "考古学", "category": "knowledge", "description": "遺物と地層から、過去の活動を復元する。", "base_value_type": "fixed", "base_value": 1, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "natural_science", "display_name": "自然科学", "category": "knowledge", "description": "自然現象を観察し、再現可能な説明を組み立てる。", "base_value_type": "fixed", "base_value": 10, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "occult", "display_name": "オカルト", "category": "knowledge", "description": "民間伝承、秘教、儀式の象徴を照合する。", "base_value_type": "fixed", "base_value": 5, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+
+    {"skill_id": "dodge", "display_name": "回避", "category": "action", "description": "危険の軌道を読み、身をかわす。", "base_value_type": "formula", "formula": "DEX*2", "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "stealth", "display_name": "隠密", "category": "action", "description": "音や姿を抑え、気づかれずに行動する。", "base_value_type": "fixed", "base_value": 10, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "climb", "display_name": "登攀", "category": "action", "description": "不安定な場所を支点を選びながら登る。", "base_value_type": "fixed", "base_value": 40, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "swim", "display_name": "水泳", "category": "action", "description": "水中で姿勢と呼吸を保ち、目的地へ進む。", "base_value_type": "fixed", "base_value": 25, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "drive_auto", "display_name": "自動車運転", "category": "action", "description": "車両を安全かつ意図どおりに操作する。", "base_value_type": "fixed", "base_value": 20, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+
+    {"skill_id": "first_aid", "display_name": "応急手当", "category": "medical", "description": "負傷を評価し、悪化を防ぐための処置を行う。", "base_value_type": "fixed", "base_value": 30, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "medicine", "display_name": "医学", "category": "medical", "description": "症状と身体所見から、病態と治療を判断する。", "base_value_type": "fixed", "base_value": 5, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "pharmacy", "display_name": "薬学", "category": "medical", "description": "薬品の作用、危険性、扱い方を理解する。", "base_value_type": "fixed", "base_value": 1, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+
+    {"skill_id": "mechanical_repair", "display_name": "機械修理", "category": "technical", "description": "機構を調べ、故障箇所を直して動作を戻す。", "base_value_type": "fixed", "base_value": 20, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "electrical_repair", "display_name": "電気修理", "category": "technical", "description": "配線と電気機器の異常を特定し、安全に修復する。", "base_value_type": "fixed", "base_value": 10, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "computer_use", "display_name": "コンピューター", "category": "technical", "description": "端末やデータを扱い、必要な処理と調査を行う。", "base_value_type": "fixed", "base_value": 10, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "locksmith", "display_name": "鍵開け", "category": "technical", "description": "錠の構造を読み、適切な工具で解錠する。", "base_value_type": "fixed", "base_value": 1, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+
+    {"skill_id": "brawl", "display_name": "こぶし", "category": "combat", "description": "近距離で身体を使って攻撃し、身を守る。", "base_value_type": "fixed", "base_value": 50, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+    {"skill_id": "handgun", "display_name": "拳銃", "category": "combat", "description": "短銃身の銃器を安全に扱い、狙いを定める。", "base_value_type": "fixed", "base_value": 20, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+
+    {"skill_id": "other_language", "display_name": "外国語", "category": "language", "description": "母語以外の言語を読み、聞き、意思を伝える。", "base_value_type": "fixed", "base_value": 1, "creation_cap": 80, "absolute_cap": 99, "allocation_allowed": true, "occupation_allowed": true, "interest_allowed": true, "growth_allowed": true},
+
+    {"skill_id": "cthulhu_mythos", "display_name": "クトゥルフ神話", "category": "special", "description": "人間の常識の外側にある体系への理解。作成ポイントや通常成長では増加しない。", "base_value_type": "fixed", "base_value": 0, "creation_cap": 0, "absolute_cap": 99, "allocation_allowed": false, "occupation_allowed": false, "interest_allowed": false, "growth_allowed": false}
+  ]
+}

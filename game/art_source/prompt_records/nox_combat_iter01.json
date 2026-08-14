@@ -1,0 +1,27 @@
+{
+  "asset_id": "nox_combat",
+  "iteration": 1,
+  "tool": "Pillow 12.2.0",
+  "model": null,
+  "generated_at": "2026-08-15T00:00:00+09:00",
+  "prompt": "No generative prompt was used in this production pass. The user-approved transparent combat illustration was normalized for the formal portrait contract.",
+  "negative_prompt": "No repainting, no facial change, no body-proportion change, no prop change, no added text.",
+  "seed": null,
+  "reference_assets": [
+    "art_source/characters/nox/legacy_candidates/nox_combat_candidate.png"
+  ],
+  "source_output": "art_source/characters/nox/masters/nox_combat.png",
+  "post_process": [
+    "transparent 1024x1536 canvas normalization",
+    "Lanczos fit without identity repainting",
+    "alpha values 250-255 normalized to fully opaque"
+  ],
+  "rights": {
+    "source": "internal_derived",
+    "license": "project_owned"
+  },
+  "qc": {
+    "decision": "approved",
+    "notes": "Identity and combat props match the user-selected battle Nox. Original alpha was preserved."
+  }
+}

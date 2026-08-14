@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nox-talis.local/schema/scenario-v2.0.json",
+  "title": "Nox Talis canonical scenario schema 2.0 (draft)",
+  "type": "object",
+  "required": [
+    "schema_version", "schema_major", "ruleset_id", "scenario_id",
+    "scenario_version", "title", "summary", "initial_scene_id",
+    "scenes", "checks", "endings"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "schema_major": {"const": 2},
+    "ruleset_id": {"const": "original_rule_system_v1"},
+    "scenario_id": {"$ref": "#/$defs/id"},
+    "scenario_version": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "development_only": {"type": "boolean", "default": false},
+    "initial_scene_id": {"$ref": "#/$defs/id"},
+    "scenes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/scene"}},
+    "checks": {"type": "array", "items": {"$ref": "#/$defs/check"}},
+    "endings": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ending"}},
+    "statuses": {"type": "array", "default": [], "items": {"$ref": "#/$defs/status"}},
+    "items": {"type": "array", "default": [], "items": {"$ref": "#/$defs/item"}},
+    "magic": {"type": "array", "default": [], "items": {"$ref": "#/$defs/magic"}},
+    "erosion_breakpoint": {
+      "type": "object",
+      "properties": {"effects": {"$ref": "#/$defs/effects"}},
+      "required": ["effects"],
+      "additionalProperties": false
+    },
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_:-]*$"},
+    "ability": {"enum": ["body", "agility", "sense", "intellect", "will", "social"]},
+    "difficulty": {"enum": ["easy", "normal", "hard", "extreme", "anomalous"]},
+    "effects": {"type": "array", "items": {"$ref": "#/$defs/effect"}},
+    "conditions": {"type": "array", "items": {"$ref": "#/$defs/condition"}},
+    "scene": {
+      "type": "object",
+      "required": ["scene_id", "title", "text", "choices"],
+      "properties": {
+        "scene_id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string", "minLength": 1},
+        "text": {"type": "string"},
+        "conditions": {"$ref": "#/$defs/conditions"},
+        "enter_effects": {"$ref": "#/$defs/effects"},
+        "choices": {"type": "array", "items": {"$ref": "#/$defs/choice"}},
+        "metadata": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "choice": {
+      "type": "object",
+      "required": ["choice_id", "text"],
+      "properties": {
+        "choice_id": {"$ref": "#/$defs/id"},
+        "text": {"type": "string", "minLength": 1},
+        "conditions": {"$ref": "#/$defs/conditions"},
+        "effects": {"$ref": "#/$defs/effects"},
+        "check_id": {"$ref": "#/$defs/id"},
+        "next_scene_id": {"$ref": "#/$defs/id"},
+        "ending_id": {"$ref": "#/$defs/id"},
+        "return_to_previous_scene": {"type": "boolean", "default": false},
+        "metadata": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "required": ["check_id", "type", "difficulty", "outcomes"],
+      "properties": {
+        "check_id": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["original_check", "skill_any", "automatic_success", "automatic_failure"]},
+        "ability_id": {"$ref": "#/$defs/ability"},
+        "skill_id": {"$ref": "#/$defs/id"},
+        "skill_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "difficulty": {"$ref": "#/$defs/difficulty"},
+        "scenario_modifier": {"type": "integer", "default": 0},
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "amount"],
+            "properties": {
+              "source": {"enum": ["equipment", "status", "scenario"]},
+              "amount": {"type": "integer"},
+              "reason": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "records_skill_use": {"type": "boolean", "default": true},
+        "critical_margin_presentation": {"type": "object"},
+        "outcomes": {
+          "type": "object",
+          "required": ["resonance", "connection", "severance", "erosion"],
+          "properties": {
+            "resonance": {"$ref": "#/$defs/outcome"},
+            "connection": {"$ref": "#/$defs/outcome"},
+            "severance": {"$ref": "#/$defs/outcome"},
+            "erosion": {"$ref": "#/$defs/outcome"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": {"type": "string"},
+        "effects": {"$ref": "#/$defs/effects"},
+        "next_scene_id": {"$ref": "#/$defs/id"},
+        "ending_id": {"$ref": "#/$defs/id"},
+        "return_to_previous_scene": {"type": "boolean", "default": false},
+        "metadata": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "condition": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["all", "any", "not", "flag_equals", "resource_compare", "status_present", "item_present", "used_skill", "investigator_active"]},
+        "conditions": {"$ref": "#/$defs/conditions"},
+        "condition": {"$ref": "#/$defs/condition"},
+        "flag_id": {"$ref": "#/$defs/id"},
+        "resource": {"enum": ["vitality", "focus", "erosion", "boundary_knowledge", "growth_points"]},
+        "operator": {"enum": ["eq", "ne", "gt", "gte", "lt", "lte"]},
+        "value": {},
+        "status_id": {"$ref": "#/$defs/id"},
+        "item_id": {"$ref": "#/$defs/id"},
+        "skill_id": {"$ref": "#/$defs/id"}
+      },
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["modify_vitality", "modify_focus", "modify_erosion", "modify_boundary_knowledge", "add_status", "remove_status", "add_item", "remove_item", "learn_magic", "add_growth_points", "set_flag", "unset_flag", "set_scenario_state", "apply_loss", "recover_downed", "page_fragment_hook", "modify_nox_affinity", "ending_archive_hook"]},
+        "amount": {"type": "integer"},
+        "status_id": {"$ref": "#/$defs/id"},
+        "item_id": {"$ref": "#/$defs/id"},
+		"inventory_slot": {"enum": ["weapon", "armor", "relic", "tools", "consumables", "scenario"]},
+        "magic_id": {"$ref": "#/$defs/id"},
+        "flag_id": {"$ref": "#/$defs/id"},
+        "value": {},
+        "state": {"type": "string"},
+        "add_critical_injury": {"type": "boolean"},
+        "loss_reason": {"enum": ["death", "mental_collapse", "erosion_transformation", "disappearance", "otherworld_remaining", "scenario_specific"]},
+        "hook_id": {"$ref": "#/$defs/id"},
+        "reason": {"type": "string"},
+        "metadata": {"type": "object"},
+		"once_per_session": {"type": "boolean", "default": false},
+		"effect_once_key": {"$ref": "#/$defs/id"}
+      },
+      "additionalProperties": false
+    },
+    "ending": {
+      "type": "object",
+      "required": ["ending_id", "title", "text", "lost"],
+      "properties": {
+        "ending_id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string", "minLength": 1},
+        "text": {"type": "string"},
+        "lost": {"type": "boolean"},
+        "loss_reason": {"enum": ["death", "mental_collapse", "erosion_transformation", "disappearance", "otherworld_remaining", "scenario_specific"]},
+        "conditions": {"$ref": "#/$defs/conditions"},
+        "effects": {"$ref": "#/$defs/effects"},
+        "metadata": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "object",
+      "required": ["status_id", "name", "persistence"],
+      "properties": {
+        "status_id": {"$ref": "#/$defs/id"}, "name": {"type": "string"},
+        "persistence": {"enum": ["temporary", "persistent"]}, "description": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object", "required": ["item_id", "name"],
+      "properties": {
+        "item_id": {"$ref": "#/$defs/id"}, "name": {"type": "string"}, "description": {"type": "string"},
+        "item_type": {"enum": ["scenario", "tool", "consumable", "weapon", "armor", "relic"]},
+        "display_name": {"type": "string"}, "rarity": {"enum": ["N", "R", "SR", "SSR", "EX"]},
+        "effect": {"type": "object"}, "source_scenario": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "magic": {
+      "type": "object", "required": ["magic_id", "name"],
+      "properties": {"magic_id": {"$ref": "#/$defs/id"}, "name": {"type": "string"}, "description": {"type": "string"}},
+      "additionalProperties": false
+    }
+  }
+}

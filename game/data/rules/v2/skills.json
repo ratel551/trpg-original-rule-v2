@@ -1,0 +1,27 @@
+{
+  "schema_major": 2,
+  "master_version": "1.0",
+  "skills": [
+    {"id":"observation","display_name":"観察","ability_id":"sense","category":"sense","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"視覚を中心に、隠された物や場の不自然さを見つける。"},
+    {"id":"listening","display_name":"聴取","ability_id":"sense","category":"sense","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"微かな音、声の調子、音の発生源を聞き分ける。"},
+    {"id":"tracking","display_name":"追跡","ability_id":"sense","category":"sense","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"痕跡から対象の移動経路や行動を推定する。"},
+    {"id":"intuition","display_name":"直感","ability_id":"sense","category":"sense","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"断片的な兆候から危険や違和感を素早く察する。"},
+    {"id":"investigation","display_name":"調査","ability_id":"intellect","category":"intellect","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"資料や証言を整理し、事件の構造と手掛かりを結びつける。"},
+    {"id":"medicine","display_name":"医療","ability_id":"intellect","category":"intellect","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"負傷や疾病を診断し、適切な処置を判断する。"},
+    {"id":"technology","display_name":"技術","ability_id":"intellect","category":"intellect","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"機械、電気、情報機器などの仕組みを理解し扱う。"},
+    {"id":"academics","display_name":"学術","ability_id":"intellect","category":"intellect","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"専門文献や歴史的背景を体系的な知識から読み解く。"},
+    {"id":"occult","display_name":"オカルト","ability_id":"intellect","category":"intellect","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"民間伝承、儀式、秘教上の象徴を人間文化の知識として扱う。"},
+    {"id":"appraisal","display_name":"鑑定","ability_id":"intellect","category":"intellect","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"物品の年代、用途、価値、偽装の兆候を見極める。"},
+    {"id":"stealth","display_name":"隠密","ability_id":"agility","category":"agility","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"気配と音を抑え、発見されずに移動する。"},
+    {"id":"craft","display_name":"工作","ability_id":"agility","category":"agility","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"道具を使って機構を操作、修理、即席加工する。"},
+    {"id":"shooting","display_name":"射撃","ability_id":"agility","category":"agility","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"銃器や射出武器を安全かつ正確に扱う。"},
+    {"id":"evasion","display_name":"回避","ability_id":"agility","category":"agility","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"攻撃、落下物、危険な範囲から瞬時に退く。"},
+    {"id":"melee","display_name":"格闘","ability_id":"body","category":"body","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"素手や近接武器で戦い、相手を制圧する。"},
+    {"id":"athletics","display_name":"運動","ability_id":"body","category":"body","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"走る、登る、泳ぐ、跳ぶなど全身を使う行動を行う。"},
+    {"id":"endurance","display_name":"耐久","ability_id":"body","category":"body","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"疲労、環境負荷、継続的な苦痛に耐える。"},
+    {"id":"persuasion","display_name":"説得","ability_id":"social","category":"social","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"筋道と信頼によって相手の判断を動かす。"},
+    {"id":"deception","display_name":"欺瞞","ability_id":"social","category":"social","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"嘘、はぐらかし、演技によって意図を隠す。"},
+    {"id":"psychology","display_name":"心理","ability_id":"social","category":"social","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"言動から感情、動機、ためらいを読み取る。"},
+    {"id":"intimidation","display_name":"威圧","ability_id":"social","category":"social","min_level":0,"max_level":5,"creation_allowed":true,"growth_allowed":true,"description":"態度や言葉で圧力をかけ、相手の行動を抑える。"}
+  ]
+}

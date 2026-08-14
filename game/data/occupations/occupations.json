@@ -1,0 +1,107 @@
+[
+  {
+    "occupation_id": "investigator",
+    "display_name": "現地調査員",
+    "description": "依頼を受け、現場観察と資料照合を往復しながら事実を組み立てる実務者。",
+    "occupation_skill_ids": ["spot_hidden", "listen", "library_use", "psychology", "tracking"],
+    "selectable_skill_groups": [{"count": 3, "skill_ids": ["persuade", "fast_talk", "law", "photography", "locksmith", "computer_use"]}],
+    "free_choice_count": 0,
+    "recommended_skills": ["spot_hidden", "library_use", "listen", "psychology"]
+  },
+  {
+    "occupation_id": "medical",
+    "display_name": "臨床医",
+    "description": "限られた情報から身体の異常を見極め、処置と説明の責任を引き受ける医療者。",
+    "occupation_skill_ids": ["medicine", "first_aid", "pharmacy", "psychology", "persuade"],
+    "selectable_skill_groups": [{"count": 3, "skill_ids": ["natural_science", "library_use", "other_language", "computer_use", "accounting", "listen"]}],
+    "free_choice_count": 0,
+    "recommended_skills": ["medicine", "first_aid", "psychology", "natural_science"]
+  },
+  {
+    "occupation_id": "private_detective",
+    "display_name": "私立調査員",
+    "description": "人と場所を静かに追い、依頼人が見落とした関係を証拠へ変える調査業者。",
+    "occupation_skill_ids": ["spot_hidden", "listen", "tracking", "psychology", "stealth"],
+    "selectable_skill_groups": [{"count": 3, "skill_ids": ["locksmith", "photography", "law", "fast_talk", "persuade", "drive_auto"]}],
+    "free_choice_count": 0,
+    "recommended_skills": ["spot_hidden", "tracking", "psychology", "stealth"]
+  },
+  {
+    "occupation_id": "university_researcher",
+    "display_name": "大学研究者",
+    "description": "資料と観察を積み重ね、まだ名前のない問題へ検証可能な説明を与える研究者。",
+    "occupation_skill_ids": ["library_use", "other_language", "natural_science", "history"],
+    "selectable_skill_groups": [
+      {"count": 2, "skill_ids": ["anthropology", "archaeology", "medicine", "psychology", "accounting"]},
+      {"count": 2, "skill_ids": ["persuade", "computer_use", "photography", "occult", "law"]}
+    ],
+    "free_choice_count": 0,
+    "recommended_skills": ["library_use", "other_language", "natural_science", "history"]
+  },
+  {
+    "occupation_id": "engineer",
+    "display_name": "設備技術者",
+    "description": "機械、電気、建物の癖を読み、止まった仕組みを現場で動かし直す技術者。",
+    "occupation_skill_ids": ["mechanical_repair", "electrical_repair", "computer_use", "spot_hidden", "drive_auto"],
+    "selectable_skill_groups": [{"count": 3, "skill_ids": ["locksmith", "natural_science", "climb", "first_aid", "accounting", "photography"]}],
+    "free_choice_count": 0,
+    "recommended_skills": ["mechanical_repair", "electrical_repair", "spot_hidden", "computer_use"]
+  },
+  {
+    "occupation_id": "security_officer",
+    "display_name": "施設警備員",
+    "description": "人の流れと建物の異常を監視し、危険が広がる前に判断して動く警備担当。",
+    "occupation_skill_ids": ["spot_hidden", "listen", "intimidate", "first_aid", "dodge"],
+    "selectable_skill_groups": [{"count": 3, "skill_ids": ["brawl", "handgun", "drive_auto", "persuade", "stealth", "climb"]}],
+    "free_choice_count": 0,
+    "recommended_skills": ["spot_hidden", "listen", "first_aid", "dodge"]
+  },
+  {
+    "occupation_id": "writer",
+    "display_name": "作家",
+    "description": "取材と想像を行き来し、人が語りたがらない経験を言葉の形へ整える書き手。",
+    "occupation_skill_ids": ["library_use", "psychology", "history", "persuade"],
+    "selectable_skill_groups": [
+      {"count": 2, "skill_ids": ["occult", "anthropology", "other_language", "fast_talk", "photography"]},
+      {"count": 2, "skill_ids": ["spot_hidden", "listen", "law", "natural_science", "computer_use"]}
+    ],
+    "free_choice_count": 0,
+    "recommended_skills": ["library_use", "psychology", "history", "persuade"]
+  },
+  {
+    "occupation_id": "photographer",
+    "display_name": "記録写真家",
+    "description": "光景の意味を一枚へ定着させ、言葉だけでは残らない証拠を持ち帰る撮影者。",
+    "occupation_skill_ids": ["photography", "spot_hidden", "psychology", "stealth", "computer_use"],
+    "selectable_skill_groups": [{"count": 3, "skill_ids": ["persuade", "fast_talk", "climb", "drive_auto", "natural_science", "history"]}],
+    "free_choice_count": 0,
+    "recommended_skills": ["photography", "spot_hidden", "stealth", "computer_use"]
+  },
+  {
+    "occupation_id": "civil_servant",
+    "display_name": "地域行政職",
+    "description": "制度と生活現場の間に立ち、記録、調整、説明を通して地域の問題を解く職員。",
+    "occupation_skill_ids": ["law", "accounting", "persuade", "psychology", "library_use"],
+    "selectable_skill_groups": [{"count": 3, "skill_ids": ["history", "computer_use", "credit_rating", "fast_talk", "spot_hidden", "other_language"]}],
+    "free_choice_count": 0,
+    "recommended_skills": ["law", "persuade", "library_use", "psychology"]
+  },
+  {
+    "occupation_id": "antiquarian",
+    "display_name": "古物商",
+    "description": "品物の来歴と人の欲を見比べ、価値と危険を同時に見積もる古物の取扱人。",
+    "occupation_skill_ids": ["history", "accounting", "credit_rating", "psychology", "spot_hidden"],
+    "selectable_skill_groups": [{"count": 3, "skill_ids": ["occult", "archaeology", "other_language", "persuade", "fast_talk", "library_use"]}],
+    "free_choice_count": 0,
+    "recommended_skills": ["history", "accounting", "psychology", "spot_hidden"]
+  },
+  {
+    "occupation_id": "freelancer",
+    "display_name": "自由業",
+    "description": "単一の肩書きに収まらず、自分の経歴に必要だった技能を組み合わせて働く。",
+    "occupation_skill_ids": [],
+    "selectable_skill_groups": [],
+    "free_choice_count": 8,
+    "recommended_skills": ["spot_hidden", "listen", "library_use", "persuade"]
+  }
+]
