@@ -56,6 +56,7 @@ func _init() -> void:
 	var resumed := make_flow()
 	var load_result := resumed.load_game()
 	expect(bool(load_result.success) and bool(load_result.resumed), "active v2 scenario resumes")
+	resumed.runtime.rule_runtime.random_source = FixedRandom.new([1, 1])
 	expect(str(resumed.runtime.current_scene().scene_id) == "scene_manager", "resume current scene")
 	expect(resumed.runtime.session.resolved_checks.has("chk_manager_key"), "resolved check survives reload")
 	var repeat := resumed.choose("choice_manager_key", "deception")

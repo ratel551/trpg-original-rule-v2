@@ -1,0 +1,8 @@
+{
+  "enemies": [
+    {"id":"enemy_boundary_hound","name":"境界を嗅ぐ獣","max_hp":28,"attack":9,"defense":2,"magic_defense":1,"speed":48,"evasion":8,"accuracy":84,"xp":18,"portrait":""},
+    {"id":"enemy_hollow_scholar","name":"頁を失った学徒","max_hp":24,"attack":8,"defense":1,"magic_defense":4,"speed":36,"evasion":6,"accuracy":82,"xp":17,"portrait":""},
+    {"id":"enemy_lantern_mite","name":"灯喰らい","max_hp":16,"attack":6,"defense":0,"magic_defense":1,"speed":58,"evasion":12,"accuracy":80,"xp":11,"portrait":""},
+    {"id":"boss_first_gate","name":"第一境界の番人","max_hp":82,"attack":13,"defense":4,"magic_defense":4,"speed":46,"evasion":7,"accuracy":88,"xp":55,"boss":true,"telegraph_every":3,"portrait":""}
+  ]
+}

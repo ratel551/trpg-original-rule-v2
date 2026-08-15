@@ -48,6 +48,7 @@
 | `game/scripts/scenario/` | scenario repository、runner、effect・condition処理 |
 | `game/scripts/services/` | 抽選や音響など、複数画面から利用するサービス |
 | `game/scripts/ui/` | 画面、共通UI部品、Theme補助、演出 |
+| `game/scripts/v3/` | Original Rule v3専用。rule、model、Journey、戦闘、save、flow、UIをv1/v2から分離 |
 
 重要原則は、UI側でゲームロジックを再実装しないことです。判定、報酬、保存、抽選の正は各runtime/service側に置きます。
 
@@ -63,6 +64,7 @@
 | `game/data/assets/` | 正式アセットmanifestとschema |
 | `game/data/ui/visual_mappings.json` | scenario IDと背景・立ち絵・音響の対応。scenario schemaへ表示都合を混入させないための層 |
 | `game/data/occupations/`, `game/data/skills/` | 旧系統を含む職業・技能マスター |
+| `game/data/v3/` | Original Rule v3専用のrules、equipment、spells、enemies、events |
 
 `game/data/scenarios/`は取込生成物です。シナリオ本文を直す場合は、原則として先に`シナリオ/03_完成/`の正式原本を更新し、validator/importerを通します。
 
@@ -99,8 +101,12 @@
 - `save_system_v2_spec.md`: save v2仕様
 - `original_rule_v2_midgame_loop_report.md`: 頁、記録抽選、SCN_002、遺物までの中期ループ
 - `original_rule_v2_pc_visual_finish_report.md`: 最新PC UI仕上げと825 assertionsの検証記録
+- `original_rule_v3_game_design.md`: 一本道Journeyを正とするOriginal Rule v3仕様
+- `original_rule_v2_to_v3_migration_plan.md`: 独立game modeとしての共存・移行境界
+- `original_rule_v3_vertical_slice_report.md`: v3実装内容、データ、画面、検証、未実装項目
 - `scn001_integration_report.md`〜`scn003_integration_report.md`: canonical v1側の各統合結果
 - `screenshots/pc_visual_finish_2026-08-15/after/`: Git共有している最新PC UI 5画面
+- `screenshots/original_rule_v3_vertical_slice_2026-08-15/`: v3 PC 1600×900レビュー画像13枚（ローカル撮影成果物）
 
 過去の大量スクリーンショットはローカルに残っていますが、共有リポジトリの容量を抑えるためGitでは除外しています。
 

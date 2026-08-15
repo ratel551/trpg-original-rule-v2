@@ -1,0 +1,7 @@
+{
+  "spells": [
+    {"id":"spell_ember_lance","name":"熾火の槍","kind":"damage","mp_cost":3,"power":13,"scaling":{"intelligence":2.0},"erosion":0},
+    {"id":"spell_mending_word","name":"縫合の言葉","kind":"heal","mp_cost":3,"power":11,"scaling":{"willpower":2.0},"erosion":0},
+    {"id":"spell_black_page","name":"黒頁の開示","kind":"damage","mp_cost":5,"power":24,"scaling":{"intelligence":1.5,"willpower":1.5},"erosion":8,"forbidden":true}
+  ]
+}

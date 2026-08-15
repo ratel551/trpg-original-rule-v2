@@ -8,6 +8,7 @@ const PageRestorationOverlayScript = preload("res://scripts/ui/components/page_r
 const OriginalHubScreenScript = preload("res://scripts/ui/screens/original_hub_screen.gd")
 const OriginalInvestigatorRecordScreenScript = preload("res://scripts/ui/screens/original_investigator_record_screen.gd")
 const OriginalGrimoireScreenScript = preload("res://scripts/ui/screens/original_grimoire_screen.gd")
+const V3GameScreenScript = preload("res://scripts/v3/ui/v3_game_screen.gd")
 
 const VERSION_LABEL := (
 	"v0.2.0"
@@ -80,6 +81,7 @@ var _last_short_layout := false
 var _responsive_rebuild_pending := false
 var _tutorial_overlay: TutorialOverlay
 var _last_voice_context := ""
+var _active_v3_screen: V3GameScreen
 
 func _ready() -> void:
 	_sync_content_scale()
@@ -190,6 +192,7 @@ func _clear_screen() -> void:
 	_choice_panel = null
 	_active_story_panel = null
 	_active_creation_screen = null
+	_active_v3_screen = null
 	_back_action = Callable()
 	_input_locked = false
 	_root_scroll.scroll_vertical = 0
@@ -500,6 +503,9 @@ func _show_title() -> void:
 	menu.add_theme_constant_override("separation", UIPalette.SPACE_XS)
 	_screen.add_child(menu)
 	menu.add_child(UIFactory.label("調査記録", &"NoxSectionLabel", false))
+	var v3_game := NoxMenuButton.new()
+	v3_game.setup("ORIGINAL RULE v3  /  一本の旅", _show_v3_mode)
+	menu.add_child(v3_game)
 	var new_game := NoxMenuButton.new()
 	new_game.setup("はじめから", _show_player_creation)
 	menu.add_child(new_game)
@@ -523,7 +529,21 @@ func _show_title() -> void:
 	_screen.add_child(page_space)
 	var version := UIFactory.label(VERSION_LABEL, &"NoxCaptionLabel", false)
 	_screen.add_child(version)
-	new_game.grab_focus()
+	v3_game.grab_focus()
+
+func _show_v3_mode() -> void:
+	_clear_screen()
+	_responsive_rebuild = Callable()
+	_back_action = _show_title
+	_activate_nox_backdrop(NOX_TITLE_BACKGROUND, 0.14)
+	_active_v3_screen = V3GameScreenScript.new()
+	_active_v3_screen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_active_v3_screen.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_active_v3_screen.exit_requested.connect(_show_title)
+	_active_v3_screen.backdrop_requested.connect(func(path: String, darkness: float) -> void:
+		_activate_nox_backdrop(path, darkness)
+	)
+	_screen.add_child(_active_v3_screen)
 
 func _show_save_select() -> void:
 	# Prefer the legacy slot while a legacy player is already active.  The two

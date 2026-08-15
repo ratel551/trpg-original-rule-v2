@@ -1,0 +1,17 @@
+{
+  "weapons": [
+    {"id":"weapon_sword","name":"境界鋼の剣","category":"sword","power":11,"accuracy_modifier":5,"speed_modifier":0,"critical_bonus":0,"scaling":{"strength":2.0}},
+    {"id":"weapon_dagger","name":"薄明の短剣","category":"dagger","power":7,"accuracy_modifier":10,"speed_modifier":18,"critical_bonus":8,"scaling":{"agility":1.5}},
+    {"id":"weapon_staff","name":"綴じ木の杖","category":"staff","power":5,"accuracy_modifier":0,"speed_modifier":-4,"critical_bonus":0,"scaling":{"intelligence":1.6}}
+  ],
+  "armors": [
+    {"id":"armor_travel_coat","name":"旅人の外套","defense":2,"magic_defense":2,"speed_modifier":0}
+  ],
+  "relics": [
+    {"id":"relic_empty_frame","name":"空白の額縁","description":"まだ何も記されていない。","persistent":true}
+  ],
+  "items": [
+    {"id":"item_red_tincture","name":"赤い薬液","kind":"heal","power":24},
+    {"id":"item_blue_tincture","name":"青い薬液","kind":"restore_mp","power":14}
+  ]
+}

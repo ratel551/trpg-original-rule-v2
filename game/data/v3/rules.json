@@ -1,0 +1,13 @@
+{
+  "ruleset_id": "original_rule_v3",
+  "version": 3,
+  "ability_ids": ["strength", "constitution", "willpower", "agility", "appearance", "size", "intelligence", "knowledge"],
+  "ability_labels": {
+    "strength": "筋力", "constitution": "体力", "willpower": "精神力", "agility": "敏捷性",
+    "appearance": "外見", "size": "体格", "intelligence": "知性", "knowledge": "知識"
+  },
+  "creation": {"base": 3, "points": 12, "minimum": 3, "maximum": 8, "total": 36},
+  "difficulty": {"easy": 0, "normal": 10, "hard": 20, "extreme": 30},
+  "level": {"xp_thresholds": [0, 25, 60, 105, 165, 240, 330, 435, 555, 690]},
+  "battle": {"base_hit": 90, "minimum_rate": 5, "maximum_rate": 95, "critical_rate": 5, "critical_multiplier": 1.5, "defend_speed": 30, "defend_damage_multiplier": 0.5}
+}

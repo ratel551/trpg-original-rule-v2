@@ -1,4 +1,4 @@
-# TRPG Original Rule v2
+# TRPG Original Rule
 
 Godotで制作中の、静かな宇宙的ホラーADV／TRPGプロジェクトです。
 
@@ -13,10 +13,13 @@ Godotで制作中の、静かな宇宙的ホラーADV／TRPGプロジェクト�
 
 - canonical schema 1.0
 - Original Rule v2 runtime
+- Original Rule v3 vertical slice（一本道Journey、能力判定、戦闘、死亡再構成）
 - SCN_001「空室の灯」
 - SCN_002「蒐集家の家」
 - SCN_003「凪の鐘」
 - 拠点、探索、探索者／成長、魔導書、帰還報酬のUI
+
+v3はv1/v2を置き換えず、独立したデータ、runtime、`save_v3.json`で共存しています。タイトルの`ORIGINAL RULE v3 / 一本の旅`から開始できます。
 
 Godotプロジェクトは `game/project.godot` から開けます。
 

@@ -12,6 +12,15 @@
 
 ## 現在の状態
 
+### Original Rule v3 Vertical Slice
+
+- 戦闘主体・周回型TRPG/RPGの最初のvertical sliceを2026-08-15に実装済み。
+- 主ループは`Noxの部屋 → 主人公作成 → 出発 → 先へ進む → 必ず1イベント → 解決`の一本道Journey。深度10固定Boss撃破後、深度11へ進行できる。
+- v3は8能力、能力判定、速度順戦闘、Lv、死亡後の再構成、persistent/run分離を持つ独立game mode。
+- `save_v3.json`、`game/data/v3/`、`game/scripts/v3/`を新設。canonical v1／Original Rule v2へ混在させていない。
+- 仕様: `game/docs/original_rule_v3_game_design.md`
+- 移行計画: `game/docs/original_rule_v2_to_v3_migration_plan.md`
+
 ### シナリオとschema
 
 - canonical scenario schema 1.0は凍結済み。破壊的変更は禁止。
@@ -55,6 +64,7 @@
 
 | 日付 | 対象 | 結果 |
 |---|---|---|
+| 2026-08-15 | Original Rule v3 Vertical Slice＋全回帰 | v3 279 assertions / 失敗0、全33 suites 5,153 assertions / 失敗0、1600×900画像13枚 |
 | 2026-08-15 | PC UI仕上げ対象回帰 | 825 assertions / 失敗0、1600x900画像5枚 |
 | 2026-08-14 | Original Rule v2中期ループ総合 | Godot 25 suites・4,870 assertions / 失敗0、Python importer 13 assertions / 失敗0 |
 | 2026-08-11 | canonical v1 SCN_003統合回帰 | 2,718 assertions / 失敗0、Windows Debug Export・起動成功 |
@@ -73,11 +83,11 @@
 
 優先度は今後のユーザー判断で確定します。
 
-1. SCN_003をOriginal Rule v2へ変換し、中期ループの次の正式コンテンツへ接続する。
-2. Investigator/Growthで下端の「拠点へ戻る」が初期表示外になるPC導線を改善する。
-3. 境界円環を512px以上の透過masterへ更新し、1600x900での輪郭を改善する。
-4. 魔導書で記録を開く前後のNox反応と、遺物初回獲得演出を強化する。
-5. Mobile 430x932について、最新正式asset適用後の全画面visual・操作回帰を改めて行う。
+1. v3の通常イベント、敵、装備、魔法、恒久成長を増やし、複数runでのビルド差を作る。
+2. v3の最終Boss、複数地域、production背景・敵立ち絵・音響を制作する。
+3. v3 vertical sliceを実機で手動プレイし、戦闘テンポ、回復量、敵強度、深度10までの所要時間を調整する。
+4. SCN_003をOriginal Rule v2へ変換する場合は、v3と混在させずLegacy側の独立作業として扱う。
+5. Mobile 430x932はv3では未対応。PC版完成後に別checkpointとして設計する。
 6. 人間らしく自然な日本語の台詞音声は、権利処理済みの人間収録素材または専用話者制作方針を確定してから進める。
 7. 正式リリース前に、全テスト、実機手動プレイ、Windows Release Export、権利・ライセンス一覧を再検証する。
 
@@ -93,6 +103,25 @@ GitHubには、ソース、正式アセット、仕様書、シナリオ原本�
 ## 作業履歴
 
 新しい記録をこの見出しの直下へ追加し、常に新しいものを上にします。
+
+### 2026-08-15 — v3 review前の旧v2回帰フレーク切り分け
+
+- `original_vertical_slice_test_runner.gd`が終盤の能力判定結果により非決定的に失敗する現象を調査。
+- 現ブランチは修正前10回中8回失敗、main相当`4080189`は10回中9回失敗。v3導入前から存在するテストフレークと判定。
+- save再開後にテスト用固定乱数が失われ、既定乱数へ戻っていたことが原因。再開直後に固定乱数を再注入する1行のみを追加。
+- 期待値、canonical schema、scenario、v1/v2 runtime/save仕様は変更なし。
+- 修正後: 問題の単体20回連続成功、v3専用279 assertions／失敗0、全33 suites 5,153 assertions／失敗0。
+- commit／pushは禁止継続中のため未実施。
+
+### 2026-08-15 — Original Rule v3正式仕様・移行設計
+
+- 現行v2のrules、save、scenario、UI実装を確認し、戦闘主体・周回型v3のゲームデザインを文書化。
+- 8能力、派生式、速度順戦闘、命中、damage、武器、防具、魔法、侵食、状態、Lv、死亡再構成、永続進行、node map、Boss、最終門、UIを定義。
+- v2の各systemをA継続／B改修／C Legacy／D廃止候補／E新規に分類し、Phase 0〜12と最初のvertical sliceを設計。
+- v3は独立save／runtime／content schemaを使用し、v1/v2をvertical slice完成まで保持する方針。
+- 変更: `game/docs/original_rule_v3_game_design.md`、`game/docs/original_rule_v2_to_v3_migration_plan.md`、本報告書。
+- runtime、schema、save、scenario、assetへの変更なし。設計文書のみのためテスト未実行。
+- commit／push未実施。
 
 ### 2026-08-15 — GPT向け継続共有文書を整備
 
@@ -120,6 +149,20 @@ GitHubには、ソース、正式アセット、仕様書、シナリオ原本�
 - schema、save、scenario本文、reward logic、Mobileは変更なし。
 - 対象回帰: 825 assertions / 失敗0。1600x900画像5枚を生成。
 - 詳細: `game/docs/original_rule_v2_pc_visual_finish_report.md`
+
+### 2026-08-15 — Original Rule v3 Vertical Slice実装
+
+- 正式仕様を旧エリア／ノード方式から「一本のJourney」へ更新。`先へ進む`たびに必ず1イベント、深度10固定Boss、撃破後の深度11を実装。
+- v3専用の8能力、派生値、能力判定、再現可能D100、Event Director、effects、戦闘、XP/level、死亡／再構成、persistent/run境界を追加。
+- 武器3種、魔法3種、敵3種＋Boss、battle/treasure/library/town/anomaly/bossの6カテゴリをdata-drivenで実装。
+- `save_v3.json`を独立実装。atomic write、validation、3世代backup、Journey/battle/RNG snapshot、transaction二重適用防止を含む。v1/v2 migrationは行わない。
+- Titleへ`ORIGINAL RULE v3 / 一本の旅`を追加。v3 UIは`V3GameScreen`へ分離し、Nox Introduction、能力配分、診断、Hub、Journey、通常Event、Ability Check、Battle、Treasure、Library、Town、Boss、Death/Reconstructionの13画面を実装。
+- 1600×900 screenshot 13枚: `game/docs/screenshots/original_rule_v3_vertical_slice_2026-08-15/`。
+- v3テスト: 279 assertions / 失敗0（rule 34、Journey 94、battle 17、save/flow 24、UI 44、完走66）。一本道完走runnerは深度1～10、Boss撃破、深度11を実証。
+- v1/v2を含む全33 suites: 5,153 assertions / 失敗0。通常起動smokeも成功。
+- 詳細: `game/docs/original_rule_v3_vertical_slice_report.md`
+- canonical schema 1.0、SCN本文、v1/v2 runtime/save identityは変更なし。Mobile、最終Boss、全地域は未実装。
+- commit/push未実施。
 
 ## 今後の追記テンプレート
 
